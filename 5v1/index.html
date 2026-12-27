@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>나는 보스다 2D</title>
 <style>
 :root{color-scheme:dark}
@@ -14,6 +14,17 @@ html,body{margin:0;height:100%;background:#14302b;color:#f3ead2;overflow:hidden;
 h1{margin:0;font-size:36px;line-height:1.1;color:#ffd45c}
 p{margin:0}
 progress{width:min(280px,70vw);height:10px;accent-color:#ffd45c}
+</style>
+<style id="5v1-landscape-lock">
+#canvas{touch-action:none}
+html.forced-land,html.forced-land body{width:100%;height:100%;overflow:hidden}
+html.forced-land #stage,html.forced-land #load{
+  position:fixed; inset:auto; left:0; top:0;
+  width:100vh; height:100vw;
+  transform-origin:0 0;
+  transform: rotate(90deg) translateY(-100%);
+  overflow:hidden;
+}
 </style>
 </head>
 <body>
@@ -1008,6 +1019,74 @@ const Engine = (function () {
 if (typeof window !== 'undefined') {
 	window['Engine'] = Engine;
 }
+</script>
+<script id="5v1-landscape-lock">
+(function(){
+  var de=document.documentElement;
+  var canvas=document.getElementById('canvas');
+  var ROT=false, CW=0, CH=0;
+  function realSize(){
+    var vv=window.visualViewport;
+    CW=de.clientWidth||(vv&&Math.round(vv.width))||window.innerWidth;
+    CH=de.clientHeight||(vv&&Math.round(vv.height))||window.innerHeight;
+  }
+  function touchy(){
+    return ('ontouchstart' in window) || (navigator.maxTouchPoints||0)>0 || !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+  function measure(){
+    realSize();
+    var want=touchy() && CH>CW;
+    if(want!==ROT){
+      ROT=want;
+      de.classList.toggle('forced-land', ROT);
+    }
+    return ROT;
+  }
+  measure();
+  // Godot Web sizes its canvas from window.innerWidth/innerHeight. While rotated, report the landscape size.
+  try{
+    Object.defineProperty(window,'innerWidth',{configurable:true,get:function(){ return ROT ? CH : CW; }});
+    Object.defineProperty(window,'innerHeight',{configurable:true,get:function(){ return ROT ? CW : CH; }});
+  }catch(e){}
+  // Rotated stage: viewport (realX, realY) -> stage (u=realY, v=CW-realX). Godot reads evt.clientX/clientY.
+  function patchProto(proto){
+    var dx=Object.getOwnPropertyDescriptor(proto,'clientX');
+    var dy=Object.getOwnPropertyDescriptor(proto,'clientY');
+    if(!dx||!dy||!dx.get||!dy.get||!dx.configurable||!dy.configurable) return;
+    Object.defineProperty(proto,'clientX',{configurable:true,get:function(){ var x=dx.get.call(this), y=dy.get.call(this); return ROT ? y : x; }});
+    Object.defineProperty(proto,'clientY',{configurable:true,get:function(){ var x=dx.get.call(this), y=dy.get.call(this); return ROT ? CW-x : y; }});
+  }
+  if(typeof Touch!=='undefined') patchProto(Touch.prototype);
+  if(typeof MouseEvent!=='undefined') patchProto(MouseEvent.prototype);
+  // Godot's computePosition() multiplies by canvas.width/rect.width. Feed it the unrotated stage rect (CH x CW CSS px).
+  if(canvas){
+    var origRect=canvas.getBoundingClientRect.bind(canvas);
+    canvas.getBoundingClientRect=function(){
+      if(ROT) return {x:0,y:0,width:CH,height:CW,top:0,left:0,right:CH,bottom:CW,toJSON:function(){return {x:0,y:0,width:CH,height:CW,top:0,left:0,right:CH,bottom:CW};}};
+      return origRect();
+    };
+  }
+  function relayout(){
+    var before=ROT;
+    measure();
+    if(before!==ROT){
+      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    }
+  }
+  window.addEventListener('resize', relayout, {passive:true});
+  window.addEventListener('orientationchange', function(){ setTimeout(relayout, 60); setTimeout(relayout, 350); }, {passive:true});
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', relayout, {passive:true});
+  // Ask the browser to lock landscape on first user tap (may reject without fullscreen; CSS rotation above still holds).
+  var asked=false;
+  function lockLandscape(){
+    if(asked) return; asked=true;
+    try{
+      if(screen.orientation && screen.orientation.lock){ var p=screen.orientation.lock('landscape'); if(p&&p.catch) p.catch(function(){}); }
+      else if(screen.lockOrientation){ screen.lockOrientation('landscape'); }
+    }catch(e){}
+  }
+  ['pointerdown','touchstart','click'].forEach(function(t){ window.addEventListener(t, lockLandscape, {passive:true}); });
+})();
 </script>
 <script>
 {
