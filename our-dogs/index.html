@@ -522,6 +522,39 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
 .coinBal { display: inline-flex; align-items: center; gap: 4px; font-family: var(--disp); font-size: 12.5px; color: #8A5A12;
   background: #FFF4CE; border: 1.5px solid #F0D48A; border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
 
+/* ══════════════════════════════════════════════════════════════
+   v4.1 💌 서버 0원 친구 강아지 초대 링크
+   ══════════════════════════════════════════════════════════════ */
+.inviteShareBtn { margin-top: 10px; }
+.shareCard { display: flex; align-items: center; gap: 12px; background: #FFF6E9; border: 2px solid #FFE3C2; border-radius: 20px; padding: 10px 12px; margin: 4px 0 4px; }
+.shareCard canvas { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 50%; background: #FFF1D9; }
+.shareMeta { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 12px; color: #7B5A44; line-height: 1.35; }
+.shareMeta b { font-family: var(--disp); font-weight: 400; font-size: 17px; color: #5B3A28; }
+.shareGreet { color: #C5563A; font-weight: 700; }
+.shareBox { display: block; width: 100%; box-sizing: border-box; border-radius: 14px; border: 2.5px solid #F1D9BD; background: #FFFDF8; padding: 10px 12px;
+  font-family: Pretendard, "Noto Sans CJK KR", sans-serif; font-size: 11.5px; color: #6B4A34; line-height: 1.45; resize: none; outline: none; word-break: break-all; overflow-wrap: anywhere; }
+.shareBox.code { font-size: 11px; }
+.shareBox:focus { border-color: #FF8A6B; background: #FFF8F2; }
+.shareNote { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: #2E9E82; text-align: center; line-height: 1.45; }
+.shareNote.warn { color: #C5563A; }
+.pasteBox { margin-top: 4px; }
+.pasteRow { display: flex; gap: 8px; align-items: stretch; }
+.pasteInput { flex: 1; min-width: 0; font-size: 13px; height: 48px; padding: 0 12px; }
+.pasteBtn { flex: 0 0 auto; width: auto; padding: 0 14px; font-size: 14px; height: 48px; margin-top: 0; white-space: nowrap; }
+.pasteMsg { margin-top: 6px; font-size: 12px; font-weight: 700; color: #C5563A; line-height: 1.4; }
+.invFriend { display: flex; align-items: center; gap: 10px; background: #FFF8EE; border: 2px solid #FFE7CC; border-radius: 16px; padding: 8px 10px; margin-bottom: 8px; }
+.invFace { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: #FFF1D9; }
+.invInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.invInfo b { font-family: var(--disp); font-weight: 400; font-size: 15px; color: #5B3A28; }
+.invInfo small { font-size: 10.5px; color: #8A6E5A; line-height: 1.35; }
+.invDel { flex: 0 0 auto; min-height: 44px; min-width: 52px; padding: 0 12px; border-radius: 13px; border: 2px solid #F3C7BD; background: #FFF6F3;
+  font-family: var(--disp); font-size: 13px; color: #B0523E; cursor: pointer; }
+.invDel:active { transform: scale(.95); }
+.biInv { font-size: 10px; font-weight: 700; color: #fff; background: #AE8CFF; border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+.boardItem.invited { background: #F6F1FF; border-color: #DCCBFF; }
+.shareBox { user-select: text; -webkit-user-select: text; }
+.shareNote, .pasteMsg { user-select: text; -webkit-user-select: text; }
+
 </style>
 </head>
 <body>
@@ -948,6 +981,7 @@ V.hoodBoard = () => {
   push({ name: '보리', time: '18:00', st: 3, isMe: false, tag: '친구' });
   push({ name: '구름', time: '21:00', st: 2, isMe: false, tag: '친구' });
   hood.pups.forEach(p => push({ name: p.name, time: p.hour, st: p.st, isMe: false, tag: hood.name }));
+  V.invited.forEach(f => push({ name: f.name, time: f.time, st: f.status, isMe: false, tag: '💌 초대', greet: GREETS[f.greet], invited: true }));
   if (S.rsvp.on) push({ name: V.playerName(), time: S.walkHour, st: S.rsvp.status, isMe: true, tag: '나', greet: GREETS[S.rsvp.greet] });
   buckets.sort();
   const groups = buckets.map(b => ({
@@ -956,6 +990,83 @@ V.hoodBoard = () => {
   }));
   return { hood, on: S.rsvp.on, status: RSVP_STATUSES[S.rsvp.status], greet: GREETS[S.rsvp.greet], myTime: S.walkHour, groups, total: entries.length };
 };
+
+/* ── 💌 v4.1 친구 강아지 초대 (localStorage odv_friends_invited · 최대 5마리 · 이름 중복 제거) ── */
+V.MAX_INVITED = 5;            // 저장 가능한 친구 강아지 수
+V.MAX_INVITED_PLAZA = 3;      // 광장에 함께 걷는 친구 강아지 수 (나머지는 산책 보드에만)
+V.ACCESSORIES = ['crown', 'shades', 'flower', 'bow'];
+V.ACC_NAMES = { crown: '👑 왕관', shades: '🕶️ 선글라스', flower: '🌸 꽃화관', bow: '🎀 나비 리본' };
+V.invited = [];
+V._invImgs = {};
+V.cleanInviteName = (raw) => String(raw == null ? '' : raw).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 10);
+V.sanitizeInvited = (o) => {
+  if (!o || typeof o !== 'object') return null;
+  const name = V.cleanInviteName(o.name);
+  if (!name) return null;
+  const idx = (v, len, def) => { const n = parseInt(v, 10); return Number.isFinite(n) && n >= 0 && n < len ? n : def; };
+  const preset = ['mango', 'toto', 'custom'].includes(o.preset) ? o.preset : 'custom';
+  const thumb = (typeof o.thumb === 'string' && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(o.thumb) && o.thumb.length <= 24000) ? o.thumb : '';
+  return {
+    name, preset,
+    coat: idx(o.coat, OPTIONS.coats.length, 0),
+    collar: idx(o.collar, OPTIONS.collars.length, 0),
+    time: validHHMM(o.time) ? o.time : '19:00',
+    status: idx(o.status, RSVP_STATUSES.length, 0),
+    greet: idx(o.greet, GREETS.length, 0),
+    acc: V.ACCESSORIES.includes(o.acc) ? o.acc : '',
+    thumb: preset === 'custom' ? thumb : '',
+    ts: Number.isFinite(+o.ts) ? +o.ts : Date.now(),
+  };
+};
+V.loadInvited = () => {
+  V.invited = parseList(STORE.get('friends_invited', '[]')).map(V.sanitizeInvited).filter(Boolean).slice(0, V.MAX_INVITED);
+};
+V.saveInvited = () => { STORE.set('friends_invited', JSON.stringify(V.invited)); };
+V.invitedSig = () => V.invited.map(f => [f.name, f.preset, f.coat, f.collar, f.time, f.status, f.greet, f.acc, (f.thumb || '').length].join('|')).join(';');
+V.addInvited = (inv) => {
+  const f = V.sanitizeInvited(inv);
+  if (!f) return { ok: false, reason: 'invalid' };
+  const i = V.invited.findIndex(x => x.name === f.name);
+  if (i >= 0) { f.ts = V.invited[i].ts || Date.now(); V.invited[i] = f; V.saveInvited(); return { ok: true, updated: true, friend: f }; }
+  if (V.invited.length >= V.MAX_INVITED) return { ok: false, reason: 'full' };
+  V.invited.push(f); V.saveInvited(); return { ok: true, updated: false, friend: f };
+};
+V.removeInvited = (name) => {
+  const n = V.invited.length;
+  V.invited = V.invited.filter(x => x.name !== name);
+  if (V.invited.length !== n) { V.saveInvited(); return true; }
+  return false;
+};
+V.invitedPhoto = (f) => {
+  if (!f || !f.thumb) return null;
+  const key = f.name + '|' + f.thumb.length + '|' + f.thumb.slice(-16);
+  let rec = V._invImgs[key];
+  if (!rec) { const im = new Image(); rec = { img: im }; V._invImgs[key] = rec; im.src = f.thumb; }
+  return (rec.img && rec.img.naturalWidth) ? rec.img : null;
+};
+V.invitedLook = (f) => {
+  const acc = V.ACCESSORIES.includes(f.acc) ? f.acc : null;
+  if (f.preset === 'toto') return { kind: 'toto', name: f.name, accessory: acc, accent: '#3FBFAD' };
+  if (f.preset === 'mango') return { kind: 'mango', name: f.name, accessory: acc, accent: '#FF8A6B' };
+  const c = OPTIONS.coats[f.coat] || OPTIONS.coats[0], col = OPTIONS.collars[f.collar] || OPTIONS.collars[0];
+  return {
+    kind: 'custom', name: f.name, accessory: acc, accent: col.color,
+    style: { body: c.body, shade: c.shade, belly: c.belly, outline: c.outline, collar: col.color, dark: col.dark, paw: c.paw },
+    headCfg: c, outline: c.outline, ear: c.ear, photoImg: V.invitedPhoto(f),
+  };
+};
+V.invitedDesc = (f) => {
+  const look = V.invitedLook(f);
+  const st = RSVP_STATUSES[f.status] || RSVP_STATUSES[0];
+  const coatName = f.preset === 'custom' ? (OPTIONS.coats[f.coat] || OPTIONS.coats[0]).name : (f.preset === 'toto' ? '토토' : '망고');
+  const collarName = f.preset === 'custom' ? (OPTIONS.collars[f.collar] || OPTIONS.collars[0]).name : (f.preset === 'toto' ? '민트' : '빨강');
+  return {
+    st, coatName, collarName, accName: V.ACC_NAMES[f.acc] || '',
+    greet: GREETS[f.greet] || GREETS[0],
+    pill: `💌 ${f.name} · ${f.time}`, accent: look.accent,
+  };
+};
+V.loadInvited();
 
 /* ── 🦴 코인 (localStorage odv_coins) ── */
 V.COIN_BONE = 15;       // 광장 숨은 황금 뼈다귀 1개 = +15 🦴
@@ -1760,6 +1871,35 @@ const PLAZA = (() => {
     gx: 0, gy: 0, atBone: false, excited: false, spark: 0, happy: 0, say: null, sayT: 0, greetCd: 1.5 + i * 1.3,
   }, d));
   function syncFriends() { const k = V.friendKinds(); FRIENDS.forEach((f, i) => { f.kind = k[i]; }); }
+  /* ── 💌 v4.1 초대받은 친구 강아지 (최대 3마리 · 광장을 같이 산책) ── */
+  const INVITED = [];
+  const INV_SPAWN = [{ wx: 2.7, wy: 2.5 }, { wx: -2.3, wy: 1.5 }, { wx: 1.6, wy: 3.6 }];
+  let invitedSig = '';
+  const ACTS = () => (INVITED.length ? FRIENDS.concat(INVITED) : FRIENDS);
+  function invitedGreet(inv) { const st = RSVP_STATUSES[inv.status] || RSVP_STATUSES[0]; return `${st.emoji} ${GREETS[inv.greet] || GREETS[0]}`; }
+  function syncInvited() {
+    const list = (V.invited || []).slice(0, V.MAX_INVITED_PLAZA);
+    const sig = (V.invitedSig ? V.invitedSig() : '') + '||' + list.length;
+    if (sig === invitedSig) return false;
+    invitedSig = sig;
+    const old = {};
+    INVITED.forEach(a => { old[a.name] = a; });
+    INVITED.length = 0;
+    list.forEach((inv, i) => {
+      const sp = INV_SPAWN[i % INV_SPAWN.length];
+      const c = collide(sp.wx, sp.wy);
+      const a = {
+        inv, kind: 'inv', name: inv.name, seed: 7 + i * 1.7, speed: 1.05 + (i % 3) * 0.12,
+        wx: c.wx, wy: c.wy, dir: i % 2 ? -1 : 1, phase: i * 1.4, walk: 0, state: 'idle', timer: 0.6 + i * 0.8,
+        tx: 0, ty: 0, bubble: null, bubbleT: 0, wave: 0, dance: 0, hop: 0, gx: 0, gy: 0, atBone: false, excited: false,
+        spark: 0, happy: 0, say: null, sayT: 0, greetCd: 2.2 + i * 1.7, _scr: null,
+      };
+      const prev = old[inv.name];
+      if (prev) Object.assign(a, { wx: prev.wx, wy: prev.wy, dir: prev.dir, phase: prev.phase, state: prev.state, timer: prev.timer, tx: prev.tx, ty: prev.ty, bubble: prev.bubble, bubbleT: prev.bubbleT, gx: prev.gx, gy: prev.gy, atBone: prev.atBone, excited: prev.excited, wave: prev.wave || 0, dance: prev.dance || 0, hop: prev.hop || 0 });
+      INVITED.push(a);
+    });
+    return true;
+  }
   const cam = { x: (START.wx - START.wy) * TW / 2, y: (START.wx + START.wy) * TH / 2 };
   const joy = { down: false, moved: false, ox: 0, oy: 0, dx: 0, dy: 0, sx: 0, sy: 0, t0: 0 };
   const bone = { active: false, t: 0, dur: 0.55, sx: 0, sy: 0, ex: 0, ey: 0, landed: false, life: 0 };
@@ -2897,11 +3037,12 @@ const PLAZA = (() => {
     bokeh.length = 0;
     for (let i = 0; i < 10; i++) bokeh.push({ x: R() * V.W, y: 130 + R() * (V.H - 160), r: 26 + R() * 44, ph: R() * TAU, sp: 3 + R() * 7, a: 0.10 + R() * 0.12 });
     syncFriends();
+    syncInvited();
     const mm = document.getElementById('minimap');
     if (mm) mmCtx = mm.getContext('2d');
     cam.x = (P.wx - P.wy) * TW / 2; cam.y = (P.wx + P.wy) * TH / 2;
   }
-  function refresh() { syncFriends(); blitRefresh(); }
+  function refresh() { syncFriends(); syncInvited(); blitRefresh(); }
   function resize() { for (const k in bgCache) delete bgCache[k]; bgCv = getBg(curTod); if (mmCtx && mmCtx.canvas) { /* fixed 148 */ } }
   function setTod(tod) {
     if (!['day', 'sunset', 'night'].includes(tod)) return;
@@ -2961,7 +3102,7 @@ const PLAZA = (() => {
       P.action = 'wave'; P.actT = 0; P.actDur = 1.9; P.target = null;
       P.bubble = '👋'; P.bubbleT = 0; V.stats.waves++;
       let best = null, bd = 1e9;
-      for (const f of FRIENDS) { const d = Math.hypot(f.wx - P.wx, f.wy - P.wy); if (d < bd) { bd = d; best = f; } }
+      for (const f of ACTS()) { const d = Math.hypot(f.wx - P.wx, f.wy - P.wy); if (d < bd) { bd = d; best = f; } }
       if (best && bd < 14) {
         pendingWave = { f: best, delay: 0.32 };
         if (best.state !== 'excited') { best.state = 'idle'; best.timer = 99; }
@@ -2987,13 +3128,13 @@ const PLAZA = (() => {
       const c = collide(lx, ly); lx = c.wx; ly = c.wy;
       bone.active = true; bone.t = 0; bone.dur = 0.55; bone.sx = P.wx + vx * 0.3; bone.sy = P.wy + vy * 0.3;
       bone.ex = lx; bone.ey = ly; bone.landed = false; bone.life = 0;
-      FRIENDS.forEach(f => { f.atBone = false; });
+      ACTS().forEach(f => { f.atBone = false; });
       V.sfx('happy');
     } else if (name === 'dance') {
       V.stats.dances++;
       P.action = 'dance'; P.actT = 0; P.actDur = 2.6; P.target = null;
       P.bubble = '🎵'; P.bubbleT = 0; P.noteAcc = 0;
-      FRIENDS.forEach((f, i) => {
+      ACTS().forEach((f, i) => {
         const d = Math.hypot(f.wx - P.wx, f.wy - P.wy);
         if (d < 4.8) { f.state = 'dance'; f.timer = 2.2 + i * 0.1; f.dance = 0.01; f.excited = false; }
       });
@@ -3002,7 +3143,7 @@ const PLAZA = (() => {
       V.stats.jumps++;
       P.action = 'jump'; P.actT = 0; P.actDur = 0.66; P.target = null;
       P.bubble = '⬆️'; P.bubbleT = 0;
-      FRIENDS.forEach((f, i) => {
+      ACTS().forEach((f, i) => {
         if (f.state === 'walk' || f.state === 'idle') {
           const d = Math.hypot(f.wx - P.wx, f.wy - P.wy);
           if (d < 3.8) { f.state = 'jump'; f.timer = 0.12 + i * 0.12; f.hop = 0; }
@@ -3146,7 +3287,7 @@ const PLAZA = (() => {
         bone.t += dt;
         if (bone.t >= bone.dur) {
           bone.landed = true; bone.life = 0;
-          for (const f of FRIENDS) {
+          for (const f of ACTS()) {
             const d0 = Math.hypot(f.wx - bone.ex, f.wy - bone.ey);
             if (d0 > 11) continue;
             const ang = Math.atan2(f.wy - bone.ey, f.wx - bone.ex) + (Math.random() - 0.5) * 0.5;
@@ -3160,7 +3301,7 @@ const PLAZA = (() => {
         bone.life += dt;
         if (bone.life > 4.4) {
           bone.active = false;
-          for (const f of FRIENDS) { if (f.state === 'excited') { f.state = 'idle'; f.timer = 0.8 + Math.random() * 1.5; f.excited = false; f.atBone = false; } }
+          for (const f of ACTS()) { if (f.state === 'excited') { f.state = 'idle'; f.timer = 0.8 + Math.random() * 1.5; f.excited = false; f.atBone = false; } }
         }
       }
     }
@@ -3182,8 +3323,8 @@ const PLAZA = (() => {
       }
     }
 
-    // friends AI
-    for (const f of FRIENDS) {
+    // friends AI (+ 💌 초대받은 친구 강아지)
+    for (const f of ACTS()) {
       if (f.bubble) { f.bubbleT += dt; if (f.bubbleT > 1.5) f.bubble = null; }
       if (f.happy > 0) f.happy = Math.max(0, f.happy - dt * 1.1);
       const st = f.state;
@@ -3276,15 +3417,15 @@ const PLAZA = (() => {
     }
     // 👋 친구 가까이 걸어가면 인사 교환 (말풍선 + 하트)
     if (greetCd > 0) greetCd -= dt;
-    for (const f of FRIENDS) {
+    for (const f of ACTS()) {
       if (f.sayT > 0) { f.sayT -= dt; if (f.sayT <= 0) f.say = null; }
       if (f.greetCd > 0) f.greetCd -= dt;
     }
     if (greetCd <= 0 && P.walk > 0.3) {
-      for (const f of FRIENDS) {
+      for (const f of ACTS()) {
         if (f.greetCd > 0 || f.state === 'excited' || f.state === 'dance' || f.say) continue;
         if (Math.hypot(f.wx - P.wx, f.wy - P.wy) < 1.25) {
-          f.say = GREET_TEXTS[Math.floor(Math.random() * GREET_TEXTS.length)];
+          f.say = f.inv ? invitedGreet(f.inv) : GREET_TEXTS[Math.floor(Math.random() * GREET_TEXTS.length)];
           f.sayT = 2.0; f.greetCd = 11 + Math.random() * 4; greetCd = 3.2; f.happy = 1;
           if (f.state === 'idle' || f.state === 'walk') { f.state = 'wave'; f.timer = 1.4; f.wave = 0.01; }
           V.stats.friendGreets = (V.stats.friendGreets || 0) + 1;
@@ -3464,6 +3605,12 @@ const PLAZA = (() => {
       const [x, y] = M(f.wx, f.wy);
       g.beginPath(); g.arc(x, y, 2.2, 0, TAU); g.fillStyle = DOGMETA[f.kind].accent; g.fill();
       g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 0.8; g.stroke();
+    }
+    // 💌 초대 친구 점
+    for (const a of INVITED) {
+      const [x, y] = M(a.wx, a.wy);
+      g.beginPath(); g.arc(x, y, 2.6, 0, TAU); g.fillStyle = V.invitedDesc(a.inv).accent; g.fill();
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 1; g.stroke();
     }
     // 🦴 숨은 황금 뼈다귀 점
     for (const b of GBONES) {
@@ -3691,6 +3838,18 @@ const PLAZA = (() => {
         wave: f.wave || 0, dance: f.dance || 0, seed: f.seed, happy: f.happy || (f.excited ? 1 : 0) }) });
       f._scr = p; f._s = s;
     }
+    // 💌 초대받은 친구 강아지 (사진·털색·목걸이·액세서리 그대로)
+    for (const a of INVITED) {
+      const p = proj(a.wx, a.wy);
+      if (!onScreen(p)) { a._scr = null; continue; }
+      const s = DOG_S;
+      const lk = V.invitedLook(a.inv);
+      items.push({ d: a.wx + a.wy + 0.02, f: () => DOG.draw(ctx, {
+        kind: lk.kind, style: lk.style, headCfg: lk.headCfg, outline: lk.outline, ear: lk.ear, photoImg: lk.photoImg, accessory: lk.accessory || null,
+        x: p.x, y: p.y, s, dir: a.dir, t, walk: a.walk, phase: a.phase, hop: a.hop,
+        wave: a.wave || 0, dance: a.dance || 0, seed: a.seed, happy: a.happy || (a.excited ? 1 : 0) }) });
+      a._scr = p; a._s = s;
+    }
     {
       const p = proj(P.wx, P.wy); const s = DOG_S;
       const lk = V.playerLook();
@@ -3741,13 +3900,17 @@ const PLAZA = (() => {
     const pills = V.pills();
     const pillList = [];
     for (const f of FRIENDS) if (f._scr && f._scr.x > -70 && f._scr.x < W + 70 && f._scr.y > 40 && f._scr.y < H + 140) pillList.push({ scr: f._scr, kind: f.kind, text: pills[f.kind], bubble: f.bubble, say: f.say, hop: f.hop || 0 });
+    for (const a of INVITED) if (a._scr && a._scr.x > -70 && a._scr.x < W + 70 && a._scr.y > 40 && a._scr.y < H + 140) {
+      const d = V.invitedDesc(a.inv);
+      pillList.push({ scr: a._scr, kind: 'inv', accent: d.accent, text: d.pill, bubble: a.bubble, say: a.say, hop: a.hop || 0 });
+    }
     pillList.push({ scr: P._scr, kind: 'player', text: pills.me, bubble: P.bubble, hop: P.hop || 0, accent: V.playerLook().accent });
     pillList.sort((a, b) => a.scr.y - b.scr.y);
     const placed = [];
     const PH = 11 + 11;
     for (const it of pillList) {
       const scr = it.scr, s = DOG_S;
-      const meta = it.kind === 'player' ? { accent: it.accent || '#FF8A6B' } : (DOGMETA[it.kind] || DOGMETA.coco);
+      const meta = (it.kind === 'player' || it.kind === 'inv') ? { accent: it.accent || '#FF8A6B' } : (DOGMETA[it.kind] || DOGMETA.coco);
       const pw = DOG.pillWidth(ctx, it.text, 11);
       let y = scr.y - 90 * s;
       // 겹침 보정: 이미 놓인 알약과 실제 사각형이 겹치면 위로 쌓는다
@@ -3841,6 +4004,7 @@ const PLAZA = (() => {
       zones: ZONE_KEYS.map(k => ({ key: k, name: ZONES[k].name, emoji: ZONES[k].emoji, wx: ZONES[k].wx, wy: ZONES[k].wy })),
       mango: Object.assign(md(P), { dir: P.dir, walk: +P.walk.toFixed(2), action: P.action, hop: Math.round(P.hop), target: P.target ? { wx: +P.target.wx.toFixed(2), wy: +P.target.wy.toFixed(2) } : null, joyActive: !!(joy.down && joy.moved) }),
       friends: FRIENDS.map(f => Object.assign(md(f), { kind: f.kind, state: f.state, pill: pills[f.kind], atBone: f.atBone, role: DOGMETA[f.kind].role })),
+      invited: INVITED.map(a => Object.assign(md(a), { name: a.name, pill: V.invitedDesc(a.inv).pill, accent: V.invitedDesc(a.inv).accent, state: a.state, say: a.say || null, hasPhoto: !!V.invitedLook(a.inv).photoImg, preset: a.inv.preset, acc: a.inv.acc || '' })),
       pills, billboard: bb, bone: { active: bone.active, landed: bone.landed, wx: +bone.ex.toFixed(2), wy: +bone.ey.toFixed(2) },
       signs: SIGNS.map(s => Object.assign(signScreen(s.key), { key: s.key, label: s.label, emoji: s.emoji, full: s.full, pad: Object.assign(padScreen(s.key), { wx: s.pad.wx, wy: s.pad.wy }) })),
       pad: padNow ? padNow.key : null,
@@ -3857,7 +4021,7 @@ const PLAZA = (() => {
       landmarks: { cart: landmark('cart'), bridge: landmark('bridge'), pond: landmark('pond'), arch: landmark('arch') },
       creek: { water: inWater(P.wx, P.wy), onBridge: onBridge(P.wx, P.wy), bridgeLift: Math.round(P.bridgeLift || 0) },
       greets: V.stats.friendGreets || 0,
-      says: FRIENDS.map(f => f.say).filter(Boolean),
+      says: ACTS().map(f => f.say).filter(Boolean),
       player: { name: V.playerName(), kind: V.playerLook().kind, hasPhoto: !!V.playerLook().photoImg, accent: V.playerLook().accent },
       hood: { index: V.s.hood, name: OPTIONS.hoods[V.s.hood].name },
       stats: Object.assign({}, V.stats),
@@ -3970,6 +4134,10 @@ const PROFILE = (() => {
       <div class="timeRow"><span>직접 입력 (HH:MM)</span><input type="time" id="profWalkCustom" class="timeInput" aria-label="산책 시간 직접 입력"></div>
 
       <button class="bigBtn" id="profSave">🐾 이 강아지로 저장!</button>
+      <button class="bigBtn ghost inviteShareBtn" id="profShareInvite">🔗 내 강아지 초대 링크 보내기</button>
+      ${typeof INVITE !== 'undefined' ? INVITE.pasteBoxHtml('profile') + `
+      <div class="secLabel">받은 친구 강아지 <small id="invCount">${V.invited.length}/${V.MAX_INVITED}</small></div>
+      <div id="invitedList">${INVITE.friendsListHtml()}</div>` : ''}
 
       <div class="profPrivacy">
         <button class="delBtn" id="profDelete">🗑 내 사진·데이터 삭제</button>
@@ -4038,6 +4206,9 @@ const PROFILE = (() => {
     $('cropCancel').addEventListener('click', () => { CR.img = null; $('cropStage').classList.add('hidden'); });
 
     $('profSave').addEventListener('click', save);
+    const psi = $('profShareInvite');
+    if (psi) psi.addEventListener('click', () => { if (typeof INVITE !== 'undefined') INVITE.openShare(); });
+    if (typeof INVITE !== 'undefined') { INVITE.bindPaste('profile'); INVITE.bindFriendsList(); INVITE.drawFriendFaces(); }
 
     $('profDelete').addEventListener('click', () => {
       V.sfx('tap');
@@ -4301,6 +4472,379 @@ const PROFILE = (() => {
 })();
 
 
+/* ── 27-invite.js ── */
+/* ══════════════════════════════════════════════════════════════
+   💌 v4.1 서버 0원 친구 강아지 초대 링크
+   · 내 강아지(이름·털색·목걸이·시간·상태·인사말·액세서리·프리셋 + 64×64 썸네일)를
+     UTF-8 Base64URL 페이로드로 묶어 #invite=<payload> 링크 · ODV1:<payload> 코드로 만든다
+   · 클립보드 복사(폴백 포함) · Web Share API · 코드 붙여넣기로 받기
+   · #invite= 링크 열기 → 💌 환영 카드 → odv_friends_invited (최대 5 · 이름 중복 제거)
+   ══════════════════════════════════════════════════════════════ */
+const INVITE = (() => {
+  const $ = (id) => document.getElementById(id);
+  // GitHub Pages 정본 주소 (Pickle srcdoc · about:blank · file:// 에서는 이 주소를 씀)
+  const CANON = ['https:', '', 'whdydgus1205-cloud.github.io', 'boss-2d', 'our-dogs', ''].join('/');
+  const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const FULL = `🐾 친구 강아지는 최대 ${V.MAX_INVITED}마리까지 받을 수 있어요. 먼저 받은 친구를 삭제해 주세요.`;
+
+  /* ── UTF-8 safe Base64URL ── */
+  function b64url(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64url(s) {
+    s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    const bin = atob(s);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function encodePayload(obj) { return b64url(new TextEncoder().encode(JSON.stringify(obj))); }
+  function decodePayload(b64) { return JSON.parse(new TextDecoder().decode(unb64url(b64))); }
+
+  /* ── 링크 기본 주소 ── */
+  function baseUrl() {
+    try {
+      const h = String(location.hostname || '').toLowerCase();
+      if (/github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1' || h === '::1') {
+        let p = location.pathname || '/';
+        p = p.replace(/index\.html?$/i, '');
+        if (!p.endsWith('/')) p += '/';
+        return location.origin + p;
+      }
+    } catch (e) {}
+    return CANON;
+  }
+
+  /* ── 64×64 초소형 썸네일 (WebP 우선, 실패 시 JPEG · 길이 보고 화질 자동 조절) ── */
+  function makeThumb() {
+    const src = S.profile.img;
+    if (S.profile.preset !== 'custom' || !src || !src.naturalWidth) return '';
+    try {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const g = c.getContext('2d');
+      g.fillStyle = '#FFF3DF'; g.fillRect(0, 0, 64, 64);
+      g.drawImage(src, 0, 0, 64, 64);
+      let best = '';
+      for (const q of [0.62, 0.5, 0.4, 0.32]) {
+        let u = '';
+        try { u = c.toDataURL('image/webp', q); } catch (e) {}
+        if (!u || u.indexOf('data:image/') !== 0) { try { u = c.toDataURL('image/jpeg', q); } catch (e) {} }
+        if (u && u.length > 40) { best = u; if (u.length <= 1300) break; }
+      }
+      return best.length <= 12000 ? best : '';
+    } catch (e) { return ''; }
+  }
+
+  /* ── 보낼 페이로드 만들기 ── */
+  function buildPayload() {
+    const preset = S.profile.preset;
+    const pay = {
+      v: 1, p: preset, n: V.cleanInviteName(V.playerName()) || '내 강아지',
+      c: S.profile.coat, l: S.profile.collar, t: S.walkHour,
+      s: S.rsvp.status, g: S.rsvp.greet, a: V.ACCESSORIES.includes(S.accessory) ? S.accessory : '',
+    };
+    if (preset === 'custom') { const th = makeThumb(); if (th) pay.th = th; }
+    return pay;
+  }
+  function buildShare() {
+    const payload = encodePayload(buildPayload());
+    return { payload, code: 'ODV1:' + payload, url: baseUrl() + '#invite=' + payload };
+  }
+
+  /* ── 받은 링크/코드 해석 (형식이 깨져도 예외 없이 null) ── */
+  function parseInvite(input) {
+    let s = String(input == null ? '' : input).trim();
+    if (!s) return null;
+    const hi = s.indexOf('#invite=');
+    if (hi >= 0) s = s.slice(hi + 8);
+    else if (s.indexOf('invite=') === 0) s = s.slice(7);
+    s = s.trim();
+    if (/^ODV1:/i.test(s)) s = s.slice(5);
+    s = s.replace(/^["'<]+|["'>]+$/g, '');
+    s = s.split(/[\s&#?]/)[0];
+    if (!s || s.length > 30000 || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
+    let obj;
+    try { obj = decodePayload(s); } catch (e) { return null; }
+    if (!obj || typeof obj !== 'object' || obj.v !== 1) return null;
+    return V.sanitizeInvited({ name: obj.n, preset: obj.p, coat: obj.c, collar: obj.l, time: obj.t, status: obj.s, greet: obj.g, acc: obj.a, thumb: obj.th, ts: Date.now() });
+  }
+
+  /* ── 클립보드 복사 (실패 시 선택 가능한 textarea 유지) ── */
+  function copyText(text) {
+    return new Promise(resolve => {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(fallback);
+        } else fallback();
+      } catch (e) { fallback(); }
+    });
+  }
+  function note(msg, warn) {
+    const n = $('shareNote'); if (!n) return;
+    n.textContent = msg; n.classList.remove('hidden'); n.classList.toggle('warn', !!warn);
+  }
+  function selectBox(id) {
+    const el = $(id); if (!el) return;
+    try { el.focus(); el.select(); el.setSelectionRange(0, el.value.length); } catch (e) {}
+  }
+
+  /* ── 내 강아지 얼굴 그리기 (공유 카드 미리보기) ── */
+  function drawSharePortrait() {
+    const cv = $('sharePrevCv'); if (!cv) return;
+    const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 88, 88);
+    DOG.drawHeadPortrait(g, 44, 44, 40, 0, V.playerLook());
+  }
+  function drawWelcome(f) {
+    const cv = $('invWelcomeCv');
+    if (!cv) { drawWelcome._n = 0; return; }
+    const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 120, 120);
+    const look = V.invitedLook(f);
+    DOG.drawHeadPortrait(g, 60, 60, 54, 0, look);
+    if (!look.photoImg && f.thumb && (drawWelcome._n = (drawWelcome._n || 0) + 1) < 24) {
+      setTimeout(() => { if ($('invWelcomeCv')) drawWelcome(f); else drawWelcome._n = 0; }, 120);
+    } else drawWelcome._n = 0;
+  }
+  function drawFriendFaces() {
+    let pending = false;
+    document.querySelectorAll('#invitedList canvas.invFace').forEach(cv => {
+      const i = parseInt(cv.dataset.face, 10), f = V.invited[i]; if (!f) return;
+      if (f.thumb && !V.invitedPhoto(f)) pending = true;
+      const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 44, 44);
+      DOG.drawHeadPortrait(g, 22, 22, 20, 0, V.invitedLook(f));
+    });
+    if (pending && (drawFriendFaces._n = (drawFriendFaces._n || 0) + 1) < 24) {
+      setTimeout(() => { if ($('invitedList')) drawFriendFaces(); else drawFriendFaces._n = 0; }, 120);
+    } else drawFriendFaces._n = 0;
+  }
+
+  /* ── 💌 환영 카드 (초대받은 강아지) ── */
+  function welcomeHtml(f) {
+    const d = V.invitedDesc(f);
+    return `
+      <h2 class="sheetTitle">💌 ${esc(f.name)} 강아지가 놀러 왔어요!</h2>
+      <p class="sheetSub">친구가 보낸 초대 링크로 도착했어요. 맞이하면 <b>우리 광장 · 오늘 산책 보드</b>에 친구 강아지가 함께해요!</p>
+      <div class="shareCard welcomeCard">
+        <canvas id="invWelcomeCv" width="240" height="240" aria-label="${esc(f.name)} 강아지 얼굴"></canvas>
+        <div class="shareMeta">
+          <b>${esc(f.name)}</b>
+          <span>${esc(d.coatName)} 털 · ${esc(d.collarName)} 목걸이${d.accName ? ' · ' + esc(d.accName) : ''}</span>
+          <span>🕐 ${esc(f.time)} 산책 · ${d.st.emoji} ${esc(d.st.label)}</span>
+          <span class="shareGreet">“${esc(d.greet)}”</span>
+        </div>
+      </div>
+      <div class="btnRow"><button class="bigBtn mint" id="inviteAccept">🐾 우리 광장에 맞이하기</button></div>
+      <button class="bigBtn ghost" id="inviteDecline">닫기</button>
+      <div class="shareNote warn hidden" id="inviteFullMsg">${esc(FULL)}</div>`;
+  }
+  function openWelcome(f) {
+    if (!f) return;
+    V.sfx('pop');
+    drawWelcome._n = 0;
+    V.welcomeFriend = f.name;
+    V.ui.openModal(welcomeHtml(f), { name: 'invite-welcome' });
+    drawWelcome(f);
+    const acc = $('inviteAccept');
+    if (acc) acc.addEventListener('click', () => {
+      const r = V.addInvited(f);
+      if (!r.ok) {
+        V.sfx('err');
+        const m = $('inviteFullMsg'); if (m) m.classList.remove('hidden');
+        V.ui.toast(FULL);
+        return;
+      }
+      V.sfx('happy');
+      V.ui.closeModal();
+      if (V.syncAll) V.syncAll();
+      V.ui.toast(r.updated ? `🐾 ${f.name} 강아지 정보를 새로 받았어요!` : `🐾 ${f.name} 강아지가 우리 광장에 놀러 왔어요!`);
+    });
+    const dec = $('inviteDecline');
+    if (dec) dec.addEventListener('click', () => { V.sfx('tap'); V.ui.closeModal(); });
+  }
+
+  /* ── 받은 친구 목록 + 삭제 ── */
+  function friendsListHtml() {
+    if (!V.invited.length) return `<div class="emptyNote">아직 받은 친구 강아지가 없어요.<br>위에서 내 초대 링크를 보내 보세요!</div>`;
+    return V.invited.map((f, i) => {
+      const d = V.invitedDesc(f);
+      const wait = i >= V.MAX_INVITED_PLAZA ? ' · 보드에만 표시' : '';
+      return `<div class="invFriend" data-name="${esc(f.name)}">
+        <canvas class="invFace" data-face="${i}" width="88" height="88" aria-hidden="true"></canvas>
+        <div class="invInfo">
+          <b>💌 ${esc(f.name)}</b>
+          <small>${esc(d.coatName)} 털 · ${esc(d.collarName)} 목걸이${d.accName ? ' · ' + esc(d.accName) : ''}</small>
+          <small>🕐 ${esc(f.time)} · ${d.st.emoji} ${esc(d.st.label)}${wait}</small>
+        </div>
+        <button class="invDel" data-inv-del="${esc(f.name)}" aria-label="${esc(f.name)} 삭제">삭제</button>
+      </div>`;
+    }).join('');
+  }
+  function renderFriendList() {
+    const box = $('invitedList'); if (!box) return;
+    box.innerHTML = friendsListHtml();
+    const c = $('invCount'); if (c) c.textContent = `${V.invited.length}/${V.MAX_INVITED}`;
+    drawFriendFaces();
+  }
+  function bindFriendsList() {
+    const box = $('invitedList'); if (!box) return;
+    box.onclick = (ev) => {
+      const t = ev.target;
+      const b = t && t.closest ? t.closest('[data-inv-del]') : null;
+      if (!b) return;
+      const nm = b.getAttribute('data-inv-del');
+      if (V.removeInvited(nm)) {
+        V.sfx('pop');
+        V.ui.toast(`🗑 ${nm} 강아지를 초대 목록에서 삭제했어요`);
+        if (V.syncAll) V.syncAll();
+        if (V.modal === 'hood' && typeof HOOD !== 'undefined' && HOOD.refresh) { HOOD.refresh(); return; }
+        renderFriendList();
+        bindFriendsList();
+      }
+    };
+  }
+
+  /* ── + 친구 초대 코드 붙여넣기 박스 (동네 보드 · 공유 시트 공용) ── */
+  function pasteBoxHtml(scope) {
+    const p = 'ipb_' + scope;
+    return `
+      <div class="pasteBox">
+        <div class="secLabel">+ 친구 초대 코드 붙여넣기 <small>ODV1:… 또는 초대 링크</small></div>
+        <div class="pasteRow">
+          <input class="profInput pasteInput" id="${p}_input" type="text" placeholder="ODV1:… 또는 초대 링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="친구 초대 코드 붙여넣기">
+          <button class="bigBtn mint pasteBtn" id="${p}_btn">🐾 받기</button>
+        </div>
+        <div class="pasteMsg hidden" id="${p}_msg"></div>
+      </div>`;
+  }
+  function bindPaste(scope) {
+    const inp = $('ipb_' + scope + '_input'), btn = $('ipb_' + scope + '_btn'), msg = $('ipb_' + scope + '_msg');
+    if (!btn || !inp) return;
+    const go = () => {
+      const raw = inp.value.trim();
+      if (!raw) {
+        V.sfx('err');
+        if (msg) { msg.textContent = '초대 코드나 초대 링크를 붙여넣어 주세요'; msg.classList.remove('hidden'); }
+        inp.focus(); return;
+      }
+      const f = parseInvite(raw);
+      if (!f) {
+        V.sfx('err');
+        if (msg) { msg.textContent = '초대 코드를 알아볼 수 없어요. 코드를 다시 확인해 주세요.'; msg.classList.remove('hidden'); }
+        V.ui.toast('초대 코드를 알아볼 수 없어요');
+        return;
+      }
+      inp.value = '';
+      if (msg) msg.classList.add('hidden');
+      openWelcome(f);
+    };
+    btn.addEventListener('click', go);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  }
+
+  /* ── 🔗 내 강아지 초대 링크 보내기 시트 ── */
+  function shareModalHtml(sh) {
+    const preset = S.profile.preset;
+    const coatName = preset === 'custom' ? OPTIONS.coats[S.profile.coat].name : (preset === 'toto' ? '토토' : '망고');
+    const collarName = preset === 'custom' ? OPTIONS.collars[S.profile.collar].name : (preset === 'toto' ? '민트' : '빨강');
+    const accName = V.ACC_NAMES[S.accessory] || '';
+    const st = RSVP_STATUSES[S.rsvp.status], greet = GREETS[S.rsvp.greet];
+    const hasShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+    const kb = Math.max(0.1, sh.url.length / 1024).toFixed(1);
+    return `
+      <h2 class="sheetTitle">🔗 내 강아지 초대 링크</h2>
+      <p class="sheetSub">친구에게 링크나 <b>초대 코드</b>를 보내면 친구 폰의 우리 광장에 내 강아지가 <b>💌 놀러 와요!</b><br>서버 0원 · 링크 안에만 담겨요 (${kb} KB)</p>
+      <div class="shareCard">
+        <canvas id="sharePrevCv" width="176" height="176" aria-label="내 강아지 얼굴"></canvas>
+        <div class="shareMeta">
+          <b>${esc(V.playerName())}</b>
+          <span>${esc(coatName)} 털 · ${esc(collarName)} 목걸이${accName ? ' · ' + esc(accName) : ''}</span>
+          <span>🕐 ${esc(S.walkHour)} 산책 · ${st.emoji} ${esc(st.label)}</span>
+          <span class="shareGreet">“${esc(greet)}”</span>
+        </div>
+      </div>
+      <div class="secLabel">초대 링크 <small>탭하면 전체 선택</small></div>
+      <textarea class="shareBox" id="inviteUrlBox" readonly rows="3" aria-label="초대 링크">${esc(sh.url)}</textarea>
+      <div class="btnRow">
+        <button class="bigBtn mint" id="btnCopyUrl">📋 복사</button>
+        ${hasShare ? '<button class="bigBtn" id="btnShareApi">📤 공유하기</button>' : ''}
+      </div>
+      <div class="secLabel">초대 코드 <small>메신저가 긴 링크를 자를 때</small></div>
+      <textarea class="shareBox code" id="inviteCodeBox" readonly rows="2" aria-label="초대 코드">${esc(sh.code)}</textarea>
+      <button class="bigBtn ghost" id="btnCopyCode">📋 초대 코드 복사</button>
+      <div class="shareNote hidden" id="shareNote"></div>
+      ${pasteBoxHtml('share')}
+      <div class="secLabel">받은 친구 강아지 <small id="invCount">${V.invited.length}/${V.MAX_INVITED}</small></div>
+      <div id="invitedList">${friendsListHtml()}</div>`;
+  }
+
+  function openShare() {
+    V.sfx('tap');
+    let sh;
+    try { sh = buildShare(); } catch (e) { V.ui.toast('초대 링크를 만들지 못했어요'); return null; }
+    V.linkInvite = { url: sh.url, code: sh.code, payload: sh.payload, urlLen: sh.url.length, codeLen: sh.code.length };
+    V.ui.openModal(shareModalHtml(sh), { name: 'invite-link' });
+    drawSharePortrait();
+    bindPaste('share');
+    bindFriendsList();
+    drawFriendFaces();
+    const urlBox = $('inviteUrlBox'), codeBox = $('inviteCodeBox');
+    if (urlBox) urlBox.addEventListener('focus', () => selectBox('inviteUrlBox'));
+    if (urlBox) urlBox.addEventListener('click', () => selectBox('inviteUrlBox'));
+    if (codeBox) codeBox.addEventListener('focus', () => selectBox('inviteCodeBox'));
+    if (codeBox) codeBox.addEventListener('click', () => selectBox('inviteCodeBox'));
+    const cu = $('btnCopyUrl');
+    if (cu) cu.addEventListener('click', () => {
+      copyText(sh.url).then(ok => {
+        if (ok) { V.sfx('pop'); note('✓ 초대 링크를 복사했어요! 친구에게 붙여넣어 보내세요.'); V.ui.toast('📋 초대 링크를 복사했어요!'); }
+        else { selectBox('inviteUrlBox'); V.sfx('err'); note('길게 눌러 전체 선택 → 복사 해 주세요', true); V.ui.toast('길게 눌러 전체 선택해서 복사해 주세요'); }
+      });
+    });
+    const cc = $('btnCopyCode');
+    if (cc) cc.addEventListener('click', () => {
+      copyText(sh.code).then(ok => {
+        if (ok) { V.sfx('pop'); note('✓ 초대 코드를 복사했어요! 짧게 보내기 좋아요.'); V.ui.toast('📋 초대 코드를 복사했어요!'); }
+        else { selectBox('inviteCodeBox'); V.sfx('err'); note('길게 눌러 전체 선택 → 복사 해 주세요', true); V.ui.toast('길게 눌러 전체 선택해서 복사해 주세요'); }
+      });
+    });
+    const sa = $('btnShareApi');
+    if (sa) sa.addEventListener('click', () => {
+      try {
+        navigator.share({ title: '우리집 강아지 마을 · 친구 강아지 초대', text: `${V.playerName()} 강아지가 우리 광장에 놀러 와요! 🐾\n${sh.url}` }).catch(() => {});
+      } catch (e) {}
+    });
+    return V.linkInvite;
+  }
+
+  /* ── #invite= 해시 처리 (한 번 처리 후 해시 제거) ── */
+  function checkHash() {
+    const h = String(location.hash || '');
+    if (h.indexOf('#invite=') !== 0) return;
+    const raw = h.slice(8);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { try { location.hash = ''; } catch (e2) {} }
+    const f = parseInvite('ODV1:' + raw);
+    if (!f) { V.ui.toast('초대 링크가 올바르지 않아요. 링크를 다시 확인해 주세요'); return; }
+    openWelcome(f);
+  }
+  function init() {
+    window.addEventListener('hashchange', checkHash);
+    checkHash();
+  }
+
+  return { init, openShare, openWelcome, parseInvite, buildShare, pasteBoxHtml, bindPaste, friendsListHtml, bindFriendsList, drawFriendFaces, renderFriendList, baseUrl };
+})();
+
+
 /* ── 28-hood.js ── */
 /* ══════════════════════════════════════════════════════════════
    📍 동네 채널 & 오늘 산책 모임 보드 (GPS 0% · 자유 채팅 없음)
@@ -4346,10 +4890,11 @@ const HOOD = (() => {
         <div class="boardItems">
           ${g.items.length ? g.items.map(it => {
             const st = RSVP_STATUSES[it.st];
-            return `<div class="boardItem ${it.isMe ? 'me' : ''}" data-name="${esc(it.name)}" data-time="${it.time}" data-st="${it.st}">
+            return `<div class="boardItem ${it.isMe ? 'me' : ''} ${it.invited ? 'invited' : ''}" data-name="${esc(it.name)}" data-time="${it.time}" data-st="${it.st}">
               <span class="biClock">${it.time}</span>
               <span class="biName">${esc(it.name)}</span>
               ${it.isMe ? '<span class="biMe">나</span>' : ''}
+              ${it.invited ? '<span class="biInv">💌 초대</span>' : ''}
               <span class="biBadge st-${it.st}">${st.emoji} ${st.label}</span>
               ${it.greet ? `<span class="biGreet">“${esc(it.greet)}”</span>` : ''}
             </div>`;
@@ -4383,7 +4928,12 @@ const HOOD = (() => {
       <div class="board" id="walkBoard">${groups}</div>
 
       <button class="bigBtn mint" id="btnInvite">💌 초대장 카드 만들기</button>
-      <div class="boardFoot">초대장 PNG를 저장해서 당근 동네생활 · 오픈채팅 · 인스타에 올려 보세요!</div>`;
+      <div class="boardFoot">초대장 PNG를 저장해서 당근 동네생활 · 오픈채팅 · 인스타에 올려 보세요!</div>
+
+      <button class="bigBtn ghost inviteShareBtn" id="hoodShareInvite">🔗 내 강아지 초대 링크 보내기</button>
+      ${typeof INVITE !== 'undefined' ? `
+      <div class="secLabel">받은 친구 강아지 <small id="invCount">${V.invited.length}/${V.MAX_INVITED}</small></div>
+      <div id="invitedList">${INVITE.friendsListHtml()}</div>` : ''}`;
   }
 
   function renderBoard() {
@@ -4442,6 +4992,9 @@ const HOOD = (() => {
     }));
     const inv = $('btnInvite');
     if (inv) inv.addEventListener('click', openInvite);
+    const hsi = $('hoodShareInvite');
+    if (hsi) hsi.addEventListener('click', () => { if (typeof INVITE !== 'undefined') INVITE.openShare(); });
+    if (typeof INVITE !== 'undefined') { INVITE.bindFriendsList(); INVITE.drawFriendFaces(); }
   }
   function ensureOn() { if (!S.rsvp.on) { S.rsvp.on = true; STORE.set('rsvp_on', '1'); } }
 
@@ -4561,7 +5114,7 @@ const HOOD = (() => {
     const cl = $('btnInviteClose'); if (cl) cl.addEventListener('click', V.ui.closeModal);
   }
 
-  return { init, open, syncLabel, buildInvite, state: () => ({ hood: S.hood, hoodName: OPTIONS.hoods[S.hood].name, rsvp: { on: S.rsvp.on, status: S.rsvp.status, greet: S.rsvp.greet } }) };
+  return { init, open, refresh: renderBoard, syncLabel, buildInvite, state: () => ({ hood: S.hood, hoodName: OPTIONS.hoods[S.hood].name, rsvp: { on: S.rsvp.on, status: S.rsvp.status, greet: S.rsvp.greet } }) };
 })();
 
 
@@ -7204,6 +7757,7 @@ const MG = (() => {
     if (x) x.addEventListener('click', closeModal);
   }
   function closeModal() {
+    if (V.modal === 'invite-welcome') V.welcomeFriend = null;
     V.modal = null;
     if (modalRoot) modalRoot.classList.add('hidden');
     if (sheet) sheet.innerHTML = '';
@@ -7484,6 +8038,9 @@ const MG = (() => {
         playerKind: lk.kind, accent: lk.accent, friends: V.friendKinds(),
       },
       hoodBoard: V.hoodBoard(), invite: V.invite,
+      invited: V.invited.map(f => { const d = V.invitedDesc(f); return { name: f.name, preset: f.preset, coat: f.coat, collar: f.collar, coatName: d.coatName, collarName: d.collarName, acc: f.acc, accName: d.accName, time: f.time, status: f.status, greet: f.greet, greetText: d.greet, pill: d.pill, accent: d.accent, hasThumb: !!f.thumb, thumbLen: (f.thumb || '').length }; }),
+      inviteLink: V.linkInvite || null,
+      welcomeFriend: V.welcomeFriend || null,
       modal: V.modal, toast: V.toastText,
       pills: V.pills(), billboard: V.billboard(), stats: Object.assign({}, V.stats),
       plaza: PLAZA.state(), room: ROOM.state(), shop: SHOP.state(), mg: MG.state(),
@@ -7492,6 +8049,9 @@ const MG = (() => {
   window.__village = {
     state: fullState,
     inviteUrl: () => V.inviteUrl,
+    inviteLink: () => (typeof INVITE !== 'undefined' ? INVITE.buildShare() : null),
+    parseInvite: (s) => (typeof INVITE !== 'undefined' ? INVITE.parseInvite(s) : null),
+    openShare: () => (typeof INVITE !== 'undefined' ? INVITE.openShare() : null),
     project: (wx, wy, h) => PLAZA.project(wx, wy, h),
     screenOf: (id) => {
       if (id === 'sign_hurdle' || id === 'sign_frisbee' || id === 'sign_race') return PLAZA.signScreen(id.replace('sign_', ''));
@@ -7528,6 +8088,7 @@ const MG = (() => {
     if (typeof PROFILE !== 'undefined') PROFILE.drawAvatar();
     if (typeof HOOD !== 'undefined') HOOD.syncLabel();
     updateSr();
+    if (typeof INVITE !== 'undefined') INVITE.init();
     requestAnimationFrame(() => { setHudTop(); if (typeof PROFILE !== 'undefined') PROFILE.drawAvatar(); });
     V.ready = true;
     requestAnimationFrame(loop);
