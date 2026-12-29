@@ -1026,6 +1026,78 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
 .rtBtnRow { display: flex; gap: 6px; margin-top: 8px; }
 .rtBtnRow .rtJoinBtn { flex: 1 1 0; min-height: 46px; }
 
+/* ═══════════════════════════════════════════════════════════════
+   v6.4 친구 미니룸 방문 · 친구 카드 · 동네 확장 · 사진 합성 개선
+   ═══════════════════════════════════════════════════════════════ */
+/* 친구 미니룸 방문 바 — 방문 중(body.room-visit)에만 표시, 내 방 꾸미기 UI 숨김 */
+.roomVisitBar { display: none; position: absolute; top: var(--hudTop); left: 10px; right: 10px; z-index: 18;
+  flex-direction: column; gap: 7px; pointer-events: auto;
+  background: var(--glass-strong); border: 1px solid var(--hair); border-radius: 18px; padding: 9px 10px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 4px 14px rgba(90, 60, 40, .14); }
+body.room-visit .roomVisitBar { display: flex; }
+body.room-visit #ui-room .roomTopRow,
+body.room-visit #ui-room .roomShelfBtn,
+body.room-visit #ui-room .roomShareBtn,
+body.room-visit #ui-room .slotDock { display: none; }
+.rvTop { display: flex; flex-direction: column; gap: 1px; }
+.rvTitle { font-family: var(--disp); font-size: 15px; color: var(--brown); text-align: center; line-height: 1.25; }
+.rvSub { font-size: 11px; font-weight: 700; color: #8A6A52; text-align: center; }
+.rvBtns { display: flex; gap: 6px; }
+.rvNoteBtn { flex: 1.25 1 0; min-height: 46px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .6);
+  background: linear-gradient(180deg, #FFB183, #FF8A54); color: #FFFFFF; font-family: var(--disp); font-size: 13.5px; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 8px rgba(214, 110, 60, .28); white-space: nowrap; }
+.rvNoteBtn:active { transform: translateY(1px) scale(.98); }
+.rvBtn { flex: 1 1 0; min-height: 46px; border-radius: 14px; border: 1px solid #F0DAC0; background: #FFFDF8; color: #5B3A28;
+  font-family: var(--disp); font-size: 13px; cursor: pointer; white-space: nowrap; padding: 0 4px; }
+.rvBtn.ghost { background: #FFF7EC; color: #7B5A45; }
+.rvBtn:active { transform: scale(.97); }
+
+/* 친구 액션 카드 */
+.fcTag { margin-top: -2px; }
+.fcActions { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 6px; }
+.fcInfoBox { background: #FFF7EC; border: 1.5px solid #FFE0BE; border-radius: 14px; padding: 9px 12px; margin: 4px 0 10px; }
+.fcInfoList { margin: 0; padding: 0 0 0 2px; list-style: none; display: flex; flex-direction: column; gap: 5px;
+  font-size: 12.5px; color: #5B3A28; font-weight: 600; line-height: 1.45; }
+
+/* 방명록 프리셋 모달 */
+.visitNoteGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.visitNoteBtn { min-height: 62px; border-radius: 16px; border: 1.5px solid #FFDCC0; background: #FFFDF8; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-family: var(--disp); color: #5B3A28; font-size: 13px; }
+.visitNoteBtn .vnEmoji { font-size: 24px; line-height: 1; }
+.visitNoteBtn:active { transform: scale(.96); background: #FFF1E0; }
+.visitNoteHint { font-size: 11px; font-weight: 600; color: #8A6A52; text-align: center; margin-bottom: 10px; }
+
+/* 동네 선택기 (그룹 탭 + 검색) */
+.hoodTools { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
+.hoodSearch { width: 100%; min-height: 44px; border-radius: 13px; border: 1.5px solid #F0DAC0; background: #FFFDF9; padding: 0 12px;
+  font-family: var(--read); font-size: 13px; font-weight: 600; color: var(--brown); }
+.hoodSearch::placeholder { color: #B39A83; }
+.hoodSearch:focus { outline: none; border-color: #FF9A78; box-shadow: 0 0 0 3px rgba(255, 154, 120, .16); }
+.hoodTabs { display: flex; gap: 4px; }
+.hoodTab { flex: 1 1 0; min-height: 44px; border-radius: 12px; border: 1px solid #F0DAC0; background: #FFF9F0; font-family: var(--disp);
+  font-size: 12.5px; color: #7B5A45; cursor: pointer; white-space: nowrap; padding: 0 4px; }
+.hoodTab.sel { background: linear-gradient(#FFE3B0, #FFC978); color: #5B3A28; border-color: #F0B45A; box-shadow: 0 2px 6px rgba(200, 140, 40, .22); }
+.hoodTab:active { transform: scale(.97); }
+.hoodChips { display: flex; flex-direction: column; gap: 7px; margin: 0 0 12px; }
+.hoodSec { display: flex; flex-direction: column; gap: 4px; }
+.hoodSecLbl { font-family: var(--disp); font-size: 11.5px; color: #9A7A62; letter-spacing: -.1px; }
+.hoodSecRow { gap: 6px; }
+.hoodChips .hoodChip { min-height: 44px; min-width: 0; padding: 0 11px; font-size: 12.5px; }
+.hoodScroll { max-height: 216px; overflow-y: auto; padding: 4px 5px 5px; margin: 0 0 6px; display: flex; flex-direction: column; gap: 5px;
+  border: 1px solid #F4E3CC; border-radius: 14px; background: #FFFCF6; }
+.hoodEmpty { padding: 12px 10px; text-align: center; }
+.stampItem.from-rtfriend { background: linear-gradient(#EFFAF5, #DFF5EC); }
+.stampItem.from-rtfriend .stampFrom { color: #1E6B58; }
+
+/* 크롭 중 실제 몸통 미리보기 */
+.cropDogRow { display: flex; align-items: center; gap: 9px; margin: 8px 0 4px; }
+.cropDogBox { position: relative; flex: 0 0 152px; width: 152px; border-radius: 16px; overflow: hidden; border: 1.5px solid #F3DDC0; background: #FFF9EE; }
+.cropDogBox canvas { display: block; width: 100%; height: auto; }
+.cropDogBox small { position: absolute; left: 0; right: 0; top: 4px; text-align: center; font-size: 9.5px; font-weight: 800; color: #9A7A62; }
+.cropDogTip { flex: 1 1 auto; font-size: 11.5px; font-weight: 600; color: #7B5A45; line-height: 1.5; word-break: keep-all; }
+.cropDogTip b { color: #C2553A; }
+.hoodGps { font-size: 10.5px; font-weight: 700; color: #A07F63; margin: 0 0 6px 2px; }
+
 </style>
 </head>
 <body>
@@ -1075,6 +1147,18 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
 
 <!-- 🏠 내 미니룸 UI -->
 <section id="ui-room" class="hidden" aria-label="내 미니룸">
+  <!-- v6.4 친구 미니룸 방문 바 (방문 중에만 표시 · 읽기 전용) -->
+  <div id="roomVisitBar" class="roomVisitBar" role="region" aria-label="친구 미니룸 방문" aria-live="polite">
+    <div class="rvTop">
+      <div class="rvTitle" id="rvTitle">🏠 친구네 미니룸</div>
+      <div class="rvSub" id="rvSub"></div>
+    </div>
+    <div class="rvBtns">
+      <button class="rvNoteBtn" id="rvNote">🐾 발자국 남기기</button>
+      <button class="rvBtn" id="rvHome">🏠 내 미니룸으로</button>
+      <button class="rvBtn ghost" id="rvPlaza">🏘️ 광장으로</button>
+    </div>
+  </div>
   <div class="roomTopRow">
     <div id="skySeg" role="group" aria-label="창밖 시간대">
       <button class="segBtn active" id="sky-day" data-sky="day">☀️ 아침</button>
@@ -1099,7 +1183,7 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
 <section id="ui-shop" class="hidden" aria-label="상점과 뽑기">
   <div class="shopScroll" id="shopScroll">
     <div class="shopHero">
-      <div class="demoBadge">🚧 상업화 베타 후보 v6.3 <small>실제 결제 없음</small></div>
+      <div class="demoBadge">🚧 상업화 베타 후보 v6.4 <small>실제 결제 없음</small></div>
       <h1>마을 상점<span>우리 강아지를 만나고 친구 강아지와 노는 디지털 마을 · 🦴 코인과 유료(출시 예정)는 분리</span></h1>
     </div>
 
@@ -1176,7 +1260,7 @@ body.shop .toast { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24
       </div>
     </div>
 
-    <p class="shopFoot">상업화 베타 후보 v6.3 (실제 결제 없음)<br>지금 누르는 건 모두 무료 체험이고 실제 결제는 없어요. 체험한 모습은 내 폰에만 저장돼요.<br>🔒 실시간 친구방에 들어갈 때만 이름·모습·위치가 친구에게 보여요 · 사진은 이 기기에서만 처리</p>
+    <p class="shopFoot">상업화 베타 후보 v6.4 (실제 결제 없음)<br>지금 누르는 건 모두 무료 체험이고 실제 결제는 없어요. 체험한 모습은 내 폰에만 저장돼요.<br>🔒 실시간 친구방에 들어갈 때만 이름·모습·위치가 친구에게 보여요 · 사진은 이 기기에서만 처리</p>
     <button class="infoChip shopInfoChip" id="btnInfoShop" aria-label="안내 · 개인정보 처리 안내와 데이터 삭제">ℹ️ 안내 · 개인정보</button>
   </div>
 </section>
@@ -1309,17 +1393,66 @@ const OPTIONS = {
     { name: '보라', color: '#AE8CFF', dark: '#8E6EE6' },
     { name: '노랑', color: '#FFC94D', dark: '#D9A326' },
   ],
-  /* ── 동네 채널 7곳 (GPS 없음 · 직접 선택) ── */
+  /* ── v6.4 동네 채널 28곳 (GPS 없음 · 직접 선택) — 그룹: nation(전국) · gyeonggi(경기·인천) · seoul(서울) · local(부산·지방)
+     기존 7곳 id(all/hwaseong/suwon/bundang/gangnam/mapo/haeundae)는 그대로 유지해 저장된 동네가 깨지지 않게 함 ── */
   hoods: [
-    { id: 'all', name: '전국 광장', emoji: '🏞️', pups: [ { name: '별이', hour: '18:00', st: 0 }, { name: '초코', hour: '20:00', st: 1 }, { name: '몽이', hour: '21:00', st: 2 } ] },
-    { id: 'hwaseong', name: '화성·동탄', emoji: '🏡', pups: [ { name: '콩이', hour: '18:00', st: 0 }, { name: '밤이', hour: '19:00', st: 1 }, { name: '두리', hour: '20:00', st: 3 } ] },
-    { id: 'suwon', name: '수원·광교', emoji: '🏙️', pups: [ { name: '호두', hour: '19:00', st: 1 }, { name: '모카', hour: '20:00', st: 2 }, { name: '구슬', hour: '21:00', st: 0 } ] },
-    { id: 'bundang', name: '성남·분당', emoji: '🌳', pups: [ { name: '라떼', hour: '18:00', st: 0 }, { name: '단추', hour: '19:00', st: 2 }, { name: '베리', hour: '20:00', st: 1 } ] },
-    { id: 'gangnam', name: '서울 강남', emoji: '✨', pups: [ { name: '루비', hour: '19:00', st: 2 }, { name: '밀크', hour: '20:00', st: 0 }, { name: '젤리', hour: '21:00', st: 1 } ] },
-    { id: 'mapo', name: '서울 마포', emoji: '🎨', pups: [ { name: '마루', hour: '18:00', st: 1 }, { name: '소금', hour: '20:00', st: 3 }, { name: '감자', hour: '21:00', st: 2 } ] },
-    { id: 'haeundae', name: '부산 해운대', emoji: '🌊', pups: [ { name: '파도', hour: '19:00', st: 0 }, { name: '조개', hour: '20:00', st: 2 }, { name: '해피', hour: '21:00', st: 3 } ] },
+    { id: 'all', name: '전국 광장', emoji: '🏞️', grp: 'nation', pups: [ { name: '별이', hour: '18:00', st: 0 }, { name: '초코', hour: '20:00', st: 1 }, { name: '몽이', hour: '21:00', st: 2 } ] },
+    { id: 'hwaseong', name: '화성·동탄', emoji: '🏡', grp: 'gyeonggi', pups: [ { name: '콩이', hour: '18:00', st: 0 }, { name: '밤이', hour: '19:00', st: 1 }, { name: '두리', hour: '20:00', st: 3 } ] },
+    { id: 'hwaseong_bd', name: '화성·봉담/병점', emoji: '🏘️', grp: 'gyeonggi', pups: [ { name: '뭉치', hour: '18:00', st: 1 }, { name: '솜이', hour: '19:00', st: 0 }, { name: '호두', hour: '20:00', st: 2 } ] },
+    { id: 'suwon', name: '수원·광교', emoji: '🏙️', grp: 'gyeonggi', pups: [ { name: '호두', hour: '19:00', st: 1 }, { name: '모카', hour: '20:00', st: 2 }, { name: '구슬', hour: '21:00', st: 0 } ] },
+    { id: 'yongin', name: '용인·수지/기흥', emoji: '🌲', grp: 'gyeonggi', pups: [ { name: '베리', hour: '18:00', st: 0 }, { name: '루비', hour: '19:00', st: 2 }, { name: '치즈', hour: '20:00', st: 1 } ] },
+    { id: 'bundang', name: '성남·분당', emoji: '🌳', grp: 'gyeonggi', pups: [ { name: '라떼', hour: '18:00', st: 0 }, { name: '단추', hour: '19:00', st: 2 }, { name: '베리', hour: '20:00', st: 1 } ] },
+    { id: 'goyang', name: '고양·일산', emoji: '🌷', grp: 'gyeonggi', pups: [ { name: '밀크', hour: '18:00', st: 1 }, { name: '젤리', hour: '19:00', st: 0 }, { name: '구름', hour: '20:00', st: 3 } ] },
+    { id: 'pyeongtaek', name: '평택·고덕', emoji: '🌾', grp: 'gyeonggi', pups: [ { name: '보리', hour: '18:00', st: 2 }, { name: '콩콩', hour: '19:00', st: 0 }, { name: '메이', hour: '20:00', st: 1 } ] },
+    { id: 'osan', name: '오산', emoji: '🚉', grp: 'gyeonggi', pups: [ { name: '봄이', hour: '18:00', st: 0 }, { name: '하늘이', hour: '19:00', st: 1 }, { name: '토리', hour: '20:00', st: 3 } ] },
+    { id: 'anyang', name: '안양·과천', emoji: '🎡', grp: 'gyeonggi', pups: [ { name: '여름', hour: '18:00', st: 1 }, { name: '뽀삐', hour: '19:00', st: 2 }, { name: '단풍', hour: '20:00', st: 0 } ] },
+    { id: 'bucheon', name: '부천', emoji: '🎬', grp: 'gyeonggi', pups: [ { name: '미소', hour: '18:00', st: 0 }, { name: '또리', hour: '19:00', st: 3 }, { name: '초코', hour: '20:00', st: 2 } ] },
+    { id: 'incheon', name: '인천·송도/청라', emoji: '✈️', grp: 'gyeonggi', pups: [ { name: '파랑', hour: '18:00', st: 0 }, { name: '조개', hour: '19:00', st: 2 }, { name: '하늘', hour: '20:00', st: 1 } ] },
+    { id: 'gangnam', name: '서울 강남·서초', emoji: '✨', grp: 'seoul', pups: [ { name: '루비', hour: '19:00', st: 2 }, { name: '밀크', hour: '20:00', st: 0 }, { name: '젤리', hour: '21:00', st: 1 } ] },
+    { id: 'songpa', name: '서울 송파·잠실', emoji: '🏟️', grp: 'seoul', pups: [ { name: '콩이', hour: '18:00', st: 0 }, { name: '몽이', hour: '19:00', st: 2 }, { name: '밤이', hour: '20:00', st: 3 } ] },
+    { id: 'mapo', name: '서울 마포·홍대', emoji: '🎨', grp: 'seoul', pups: [ { name: '마루', hour: '18:00', st: 1 }, { name: '소금', hour: '20:00', st: 3 }, { name: '감자', hour: '21:00', st: 2 } ] },
+    { id: 'yongsan', name: '서울 용산·한남', emoji: '🌉', grp: 'seoul', pups: [ { name: '호야', hour: '18:00', st: 0 }, { name: '루비', hour: '19:00', st: 1 }, { name: '뭉실', hour: '20:00', st: 2 } ] },
+    { id: 'yeongdeungpo', name: '서울 영등포·여의도', emoji: '🏢', grp: 'seoul', pups: [ { name: '사과', hour: '18:00', st: 1 }, { name: '포도', hour: '19:00', st: 0 }, { name: '복숭아', hour: '20:00', st: 2 } ] },
+    { id: 'seongdong', name: '서울 성동·서울숲', emoji: '🌳', grp: 'seoul', pups: [ { name: '그루', hour: '18:00', st: 0 }, { name: '도토리', hour: '19:00', st: 3 }, { name: '참이', hour: '20:00', st: 1 } ] },
+    { id: 'jongno', name: '서울 종로·성북', emoji: '🏯', grp: 'seoul', pups: [ { name: '순이', hour: '18:00', st: 0 }, { name: '탄이', hour: '19:00', st: 2 }, { name: '깜이', hour: '20:00', st: 1 } ] },
+    { id: 'nowon', name: '서울 노원·도봉', emoji: '⛰️', grp: 'seoul', pups: [ { name: '보솜', hour: '18:00', st: 1 }, { name: '단풍', hour: '19:00', st: 0 }, { name: '겨울', hour: '20:00', st: 2 } ] },
+    { id: 'haeundae', name: '부산 해운대·광안리', emoji: '🌊', grp: 'local', pups: [ { name: '파도', hour: '19:00', st: 0 }, { name: '조개', hour: '20:00', st: 2 }, { name: '해피', hour: '21:00', st: 3 } ] },
+    { id: 'busan_seomyeon', name: '부산 서면·동래', emoji: '🚇', grp: 'local', pups: [ { name: '토리', hour: '18:00', st: 0 }, { name: '콩콩', hour: '19:00', st: 1 }, { name: '단추', hour: '20:00', st: 2 } ] },
+    { id: 'daegu', name: '대구 수성·중구', emoji: '🌤️', grp: 'local', pups: [ { name: '복이', hour: '18:00', st: 1 }, { name: '사과', hour: '19:00', st: 0 }, { name: '호두', hour: '20:00', st: 2 } ] },
+    { id: 'daejeon', name: '대전 유성·둔산', emoji: '🔬', grp: 'local', pups: [ { name: '빛이', hour: '18:00', st: 0 }, { name: '메이', hour: '19:00', st: 2 }, { name: '치즈', hour: '20:00', st: 1 } ] },
+    { id: 'gwangju', name: '광주 상무·동구', emoji: '🌿', grp: 'local', pups: [ { name: '산이', hour: '18:00', st: 1 }, { name: '봄이', hour: '19:00', st: 0 }, { name: '포도', hour: '20:00', st: 3 } ] },
+    { id: 'ulsan', name: '울산 남구', emoji: '🐋', grp: 'local', pups: [ { name: '파랑', hour: '18:00', st: 0 }, { name: '조개', hour: '19:00', st: 1 }, { name: '해피', hour: '20:00', st: 2 } ] },
+    { id: 'sejong', name: '세종', emoji: '🏛️', grp: 'local', pups: [ { name: '새미', hour: '18:00', st: 1 }, { name: '두부', hour: '19:00', st: 0 }, { name: '구슬', hour: '20:00', st: 2 } ] },
+    { id: 'jeju', name: '제주·서귀포', emoji: '🍊', grp: 'local', pups: [ { name: '귤이', hour: '18:00', st: 0 }, { name: '바다', hour: '19:00', st: 2 }, { name: '꽃이', hour: '20:00', st: 1 } ] },
   ],
 };
+
+/* ── v6.4 동네 그룹 탭(전체 / 서울 / 경기·인천 / 부산·지방) · 기존 저장값(id 없는 인덱스) 이어받기 ── */
+const HOOD_GROUPS = [
+  { id: 'all', name: '전체' },
+  { id: 'seoul', name: '서울' },
+  { id: 'gyeonggi', name: '경기·인천' },
+  { id: 'local', name: '부산·지방' },
+];
+const HOOD_GRP_LABEL = { nation: '🇰🇷 전국', gyeonggi: '🏙️ 경기·인천', seoul: '🌆 서울', local: '🚌 부산·지방' };
+const HOOD_LEGACY_IDS = ['all', 'hwaseong', 'suwon', 'bundang', 'gangnam', 'mapo', 'haeundae'];
+function hoodIndexById(id) { return OPTIONS.hoods.findIndex(h => h.id === id); }
+function initHoodIndex() {
+  const sid = STORE.get('hood_id', '');
+  if (sid) { const i = hoodIndexById(sid); if (i >= 0) return i; }
+  const raw = STORE.get('hood', '');
+  if (raw !== '') {
+    const n = parseInt(raw, 10);
+    if (Number.isFinite(n) && n >= 0) {
+      if (n < HOOD_LEGACY_IDS.length) {   // v6.3 이하 저장값(0~6) → 기존 id 로 이어받기
+        const i = hoodIndexById(HOOD_LEGACY_IDS[n]);
+        if (i >= 0) { STORE.set('hood_id', HOOD_LEGACY_IDS[n]); STORE.set('hood', i); return i; }
+      }
+      if (n < OPTIONS.hoods.length) return n;
+    }
+  }
+  return 0;
+}
 
 const RSVP_STATUSES = [
   { emoji: '👋', label: '인사' },
@@ -1413,7 +1546,7 @@ const S = {
   guestbook: parseList(STORE.get('guestbook', '[]')).filter(x => x && typeof x.text === 'string'),
   billboard: STORE.get('billboard', 'normal') === 'mango' ? 'mango' : 'normal',
   themePack: pickIdx(STORE.get('themePack', '-1'), OPTIONS.theme.length, -1),
-  hood: pickIdx(STORE.get('hood', '0'), OPTIONS.hoods.length, 0),
+  hood: initHoodIndex(),
   rsvp: {
     on: STORE.get('rsvp_on', '0') === '1',
     status: pickIdx(STORE.get('rsvp_status', '0'), RSVP_STATUSES.length, 0),
@@ -1480,6 +1613,28 @@ V.weekKey = (d) => {
   const wn = 1 + Math.round(((dt.getTime() - week1.getTime()) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7);
   return `${dt.getFullYear()}-W${String(wn).padStart(2, '0')}`;
 };
+/* ── v6.4 동네 인덱스 저장(기존 odv_hood 인덱스 호환) ── */
+V.setHoodIndex = (i) => {
+  if (!Number.isFinite(i) || i < 0 || i >= OPTIONS.hoods.length) return false;
+  S.hood = i; STORE.set('hood', i); STORE.set('hood_id', OPTIONS.hoods[i].id);
+  return true;
+};
+/* ── v6.4 미니룸 스냅샷(실시간·초대 공유용 · JSON ≤ 500B) 정규화 ──
+   { v:1, th:벽지(0~3), sk:창밖(0 낮·1 노을·2 밤), fu/ru/to/fr:가구·러그·장난감·액자, li:조명,
+     gf/gy/gr/gfr:상자 가구 id, col:목걸이 색, fc:액자 커스텀 얼굴 가능(0/1) } */
+V.cleanRoomSnap = (r) => {
+  if (!r || typeof r !== 'object' || r.v !== 1) return null;
+  const n = (v, a, b, d) => { const x = parseInt(v, 10); return Number.isFinite(x) && x >= a && x <= b ? x : d; };
+  const gs = (v) => (typeof v === 'string' && /^[A-Za-z]{3,16}$/.test(v)) ? v : '';
+  return {
+    v: 1, th: n(r.th, 0, OPTIONS.theme.length - 1, 0), sk: n(r.sk, 0, 2, 0),
+    fu: n(r.fu, 0, OPTIONS.furniture.length - 1, 0), ru: n(r.ru, 0, OPTIONS.rug.length - 1, 0),
+    to: n(r.to, 0, OPTIONS.toy.length - 1, 0), fr: n(r.fr, 0, OPTIONS.frame.length - 1, 0), li: n(r.li, 0, OPTIONS.light.length - 1, 0),
+    gf: gs(r.gf), gy: gs(r.gy), gr: gs(r.gr), gfr: gs(r.gfr),
+    col: (typeof r.col === 'string' && /^#[0-9A-Fa-f]{6}$/.test(r.col)) ? r.col : '', fc: n(r.fc, 0, 1, 0),
+  };
+};
+
 /* 사진 등록/교체 요금 UX 정보 (첫 등록 무료 · 교체 300원 · 베타 무료 체험) */
 V.photoBilling = () => {
   const count = S.photoCount || 0;
@@ -1660,6 +1815,7 @@ V.sanitizeInvited = (o) => {
     acc: V.ACCESSORIES.includes(o.acc) ? o.acc : '',
     mask: preset === 'custom' && ['round', 'floppy', 'pointy'].includes(o.mask) ? o.mask : '',
     thumb: preset === 'custom' ? thumb : '',
+    room: V.cleanRoomSnap ? V.cleanRoomSnap(o.room || o.r) : null,
     ts: Number.isFinite(+o.ts) ? +o.ts : Date.now(),
   };
 };
@@ -2143,80 +2299,83 @@ const DOG = (() => {
     }
   }
 
-  /* ── v6.1: 마스크 컷아웃 머리 스프라이트 베이크 ──
-     예전에는 매 프레임 사진 drawImage + 실루엣 경로를 흰 5px·갈색 2.6px 로 두 번 stroke 했다(광장·미니룸·아바타마다).
-     그 결과 경로 안쪽에 흰 테두리가 한 겹 더 그려져(이중 외곽선) 귀·얼굴 경계가 어색했고,
-     프레임마다 비싼 경로 stroke 2회가 돌았다. 표시용 스프라이트를 1회 베이크해 drawImage 1회로 바꾸고
-     흰 스티커 헤일로는 실루엣 바깥쪽 절반만 남겨(silhouette destination-out) 외곽선을 또렷한 한 겹으로 정리. ── */
+  /* ── 마스크 컷아웃 머리 스프라이트 베이크 (v6.1 도입 → v6.4 흰 스티커 링 제거·페더 합성) ── */
   const customHeadCache = new Map();
   const CH_SPR = { L: 44, T: 46, W: 96, H: 88, ss: 2 };
-  function bakeCustomHead(o, img) {
-    const ol = (o.style || STYLE.mango).outline || '#7A5238';
+  /* v6.4 머리 비율·위치: 둥근 얼굴 지름 62 × 0.76 ≈ 47px = 몸통 너비(47px)와 같게.
+     dy 로 살짝 내려 턱이 목걸이·어깨 위에 자연스럽게 얹힌다. */
+  const CUSTOM_POSE = {
+    round:  { s: 0.76, dy: 1.5 },
+    floppy: { s: 0.76, dy: 4.0 },
+    pointy: { s: 0.76, dy: -2.0 },
+  };
+  function customPose(mask) { return CUSTOM_POSE[mask] || CUSTOM_POSE.round; }
+  /* ── v6.4 사진 얼굴 베이크 ──
+     · 두꺼운 흰 스티커 테두리(9px 스트로크 헤일로) 제거 — 털색 얇은 테두리(≈1px · 55%)만 남김
+     · 사진 가장자리는 작은 페더 마스크(≈1/3 해상도) 확대 방식으로 부드럽게 번지게 (ctx.filter 0 · 핫루프 비용 0)
+     · 스프라이트 중심 = 마스크 상자(±38) 중심 → 몸통 그리기·아바타 양쪽에서 그대로 정렬 */
+  function bakeCustomHead(mk, ol, img) {
     const S = CH_SPR, c = document.createElement('canvas');
     c.width = S.W * S.ss; c.height = S.H * S.ss;
     const g = c.getContext('2d');
-    g.scale(S.ss, S.ss); g.translate(S.L, S.T); g.translate(4, 0);
+    // 1) 얇은 털색 테두리 (실루엣 바깥쪽 절반만)
+    g.save(); g.scale(S.ss, S.ss); g.translate(S.L, S.T);
     g.lineJoin = 'round'; g.lineCap = 'round';
-    // 1) 흰 스티커 헤일로 — 실루엣 바깥쪽 절반만 남긴다
-    g.save(); maskPath(g, o.photoMask); g.strokeStyle = '#FFFFFF'; g.lineWidth = 9; g.stroke();
-    g.globalCompositeOperation = 'destination-out'; maskPath(g, o.photoMask); g.fill(); g.restore();
-    // 2) 한 겹 외곽선 — 바깥쪽 띠만 남겨 내부 이음선(얼굴 원 ∩ 귀 타원)을 지운다
-    g.save(); maskPath(g, o.photoMask); g.strokeStyle = ol; g.lineWidth = 5.6; g.stroke();
-    g.globalCompositeOperation = 'destination-out'; maskPath(g, o.photoMask); g.fill(); g.restore();
-    // 3) 사진(마스크 클립)
-    g.save(); maskPath(g, o.photoMask); g.clip(); g.drawImage(img, -38, -38, 76, 76); g.restore();
+    maskPath(g, mk); g.strokeStyle = ol; g.globalAlpha = 0.55; g.lineWidth = 2.2; g.stroke();
+    g.restore();
+    // 2) 사진층 — 마스크 클립
+    const pc = document.createElement('canvas'); pc.width = c.width; pc.height = c.height;
+    const pg = pc.getContext('2d'); pg.scale(S.ss, S.ss); pg.translate(S.L, S.T);
+    pg.save(); maskPath(pg, mk); pg.clip();
+    pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = 'high';
+    pg.drawImage(img, -38, -38, 76, 76); pg.restore();
+    // 3) 페더 알파 — 작은 마스크 캔버스를 확대해 가장자리 알파를 부드럽게
+    const fw = 32, fh = 29;
+    const mc = document.createElement('canvas'); mc.width = fw; mc.height = fh;
+    const mg = mc.getContext('2d');
+    mg.save(); mg.scale(fw / S.W, fh / S.H); mg.translate(S.L, S.T);
+    mg.fillStyle = '#FFFFFF'; maskPath(mg, mk); mg.fill(); mg.restore();
+    pg.save(); pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'destination-in';
+    pg.imageSmoothingEnabled = true; pg.imageSmoothingQuality = 'high';
+    pg.drawImage(mc, 0, 0, c.width, c.height); pg.restore();
+    // 4) 합성 — 얇은 테두리 위에 페더 사진
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(pc, 0, 0); g.restore();
     return c;
   }
-  function customHeadSprite(o, img) {
+  function customHeadSprite(mk, o, img) {
     const ol = (o.style || STYLE.mango).outline || '#7A5238';
-    const src = img.src || '';
-    const key = o.photoMask + '|' + ol + '|' + src.length + '|' + src.slice(-28);
+    const src = img._dogKey || img.src || '';
+    const key = mk + '|' + ol + '|' + src.length + '|' + src.slice(-28);
     let sp = customHeadCache.get(key);
     if (!sp) {
-      sp = bakeCustomHead(o, img);
+      sp = bakeCustomHead(mk, ol, img);
       customHeadCache.set(key, sp);
       if (customHeadCache.size > 12) customHeadCache.delete(customHeadCache.keys().next().value);
     }
     return sp;
   }
 
-  /* ── custom pup head ──
-     v6.1: 마스크 컷아웃 사진은 베이크 스프라이트 1회 drawImage,
-     구버전(v5) 원형 JPEG 사진이면 기존 원형 클립 + 처진 귀 그대로(호환) ── */
+  /* ── custom pup head (v6.4) ──
+     사진 얼굴: 스프라이트 1회 drawImage + 비율/위치 보정(턱이 목걸이 위로).
+     사진이 없으면 스타일리캐릭터 머리로 대체(흰 스티커 테두리 없음). */
   function drawCustomHead(ctx, o) {
     const st = o.style || STYLE.mango;
     const ol = st.outline || '#7A5238';
     const img = o.photoImg;
-    if (o.photoMask && img && img.naturalWidth) {
-      const S = CH_SPR;
-      ctx.drawImage(customHeadSprite(o, img), -S.L, -S.T, S.W, S.H);
+    const mk = o.photoMask && MASK_META[o.photoMask] ? o.photoMask : 'round';
+    if (img && img.naturalWidth) {
+      const S = CH_SPR, p = customPose(mk);
+      ctx.save();
+      ctx.translate(0, p.dy);
+      ctx.scale(p.s, p.s);
+      ctx.drawImage(customHeadSprite(mk, o, img), -S.L, -S.T, S.W, S.H);
+      ctx.restore();
       return;
     }
-    // floppy ears behind the portrait (legacy v5 round photo)
-    for (const sgn of [-1, 1]) {
-      ctx.save(); ctx.translate(4 + sgn * 23, -7); ctx.rotate(sgn * 0.52);
-      ctx.beginPath(); ctx.ellipse(sgn * 5, 15, 9.5, 16.5, 0, 0, 7);
-      ctx.fillStyle = o.ear || st.shade; ctx.fill();
-      ctx.strokeStyle = ol; ctx.lineWidth = 2.8; ctx.stroke();
-      ctx.restore();
-    }
     ctx.save();
-    ctx.beginPath(); ctx.arc(4, 0, 31, 0, 7); ctx.fillStyle = st.belly || '#FFF3DC'; ctx.fill();
-    ctx.clip();
-    if (img && img.naturalWidth) {
-      const s = Math.max(64 / img.naturalWidth, 64 / img.naturalHeight);
-      const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      ctx.drawImage(img, 4 - dw / 2, -dh / 2, dw, dh);
-    } else {
-      // fallback stylized head when a photo is missing
-      ctx.translate(3, 1); ctx.scale(0.82, 0.82);
-      drawStylizedHead(ctx, 'custom', o);
-    }
-    // soft gloss + bottom shade inside the circle
-    ctx.beginPath(); ctx.ellipse(4, -26, 18, 5.5, 0, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+    ctx.translate(1, -2); ctx.scale(0.87, 0.87);
+    drawStylizedHead(ctx, 'custom', Object.assign({}, o, { headCfg: o.headCfg || HEADCFG.coco, outline: ol }));
     ctx.restore();
-    ctx.beginPath(); ctx.arc(4, 0, 31, 0, 7); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(4, 0, 32.6, 0, 7); ctx.strokeStyle = ol; ctx.lineWidth = 2.6; ctx.stroke();
   }
 
   /* ── photo head (mango / toto) ── */
@@ -2537,15 +2696,22 @@ const DOG = (() => {
     const bg = ctx.createLinearGradient(px, py - r, px, py + r);
     bg.addColorStop(0, '#FFF7E6'); bg.addColorStop(1, '#FFE6C8');
     ctx.fillStyle = bg; ctx.fill();
-    const masked = look.kind === 'custom' && look.photoMask && look.photoImg && look.photoImg.naturalWidth;
+    const cimg = !!(look.kind === 'custom' && look.photoImg && look.photoImg.naturalWidth);
+    const mk = (look.photoMask && MASK_META[look.photoMask]) ? look.photoMask : 'round';
     ctx.save();
-    if (!masked) { ctx.beginPath(); ctx.arc(px, py, r - 0.5, 0, 7); ctx.clip(); }
-    const zoom = masked ? r / 37.5 : r / 31;
-    if (masked) ctx.translate(px - 4 * zoom, py + r * 0.04); else ctx.translate(px, py + r * 0.05);
-    ctx.scale(zoom, zoom);
-    if (look.kind === 'custom') drawCustomHead(ctx, Object.assign({ t }, look));
-    else if (look.kind === 'mango' || look.kind === 'toto') drawPhotoHead(ctx, look.kind, { happy: 0 });
-    else { ctx.translate(-3, 1); ctx.scale(0.88, 0.88); drawStylizedHead(ctx, look.kind, Object.assign({ t, seed: 0.5 }, look)); }
+    if (!cimg) { ctx.beginPath(); ctx.arc(px, py, r - 0.5, 0, 7); ctx.clip(); }
+    if (cimg) {
+      /* v6.4: 비율·위치 보정된 사진 머리(흰 스티커 링 없음) — 마스크 상자(±38×0.76)가 원 안에 차도록 zoom */
+      const p = customPose(mk), zoom = r / (37.5 * p.s);
+      ctx.translate(px, py + r * 0.04); ctx.scale(zoom, zoom); ctx.translate(0, -p.dy);
+      drawCustomHead(ctx, Object.assign({ t }, look, { photoMask: mk }));
+    } else {
+      const zoom = r / 31;
+      ctx.translate(px, py + r * 0.05); ctx.scale(zoom, zoom);
+      if (look.kind === 'custom') drawCustomHead(ctx, Object.assign({ t }, look));
+      else if (look.kind === 'mango' || look.kind === 'toto') drawPhotoHead(ctx, look.kind, { happy: 0 });
+      else { ctx.translate(-3, 1); ctx.scale(0.88, 0.88); drawStylizedHead(ctx, look.kind, Object.assign({ t, seed: 0.5 }, look)); }
+    }
     ctx.restore();
     ctx.beginPath(); ctx.arc(px, py, r - Math.max(1.1, r * 0.07), 0, 7);
     ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = Math.max(1.4, r * 0.12); ctx.stroke();
@@ -4187,6 +4353,9 @@ const PLAZA = (() => {
     const wasMoved = joy.moved, dt = performance.now() - joy.t0;
     joy.down = false; joy.moved = false; joy.dx = 0; joy.dy = 0;
     if (!wasMoved && dt < 500) {
+      /* v6.4 친구 강아지를 콕 탭하면 산책 대신 컴팩트 액션 카드(미니룸 놀러가기·인사·정보) */
+      const fr = friendAt(x, y);
+      if (fr) { hideHint(); V.sfx('tap'); openFriendCard(fr); return; }
       const w = unproj(x, y);
       const c = collide(w.wx, w.wy);
       P.target = { wx: c.wx, wy: c.wy };
@@ -4194,6 +4363,137 @@ const PLAZA = (() => {
     }
   }
   function cancel() { joy.down = false; joy.moved = false; joy.dx = 0; joy.dy = 0; }
+
+  /* ══════════ v6.4 친구 강아지 탭 → 미니룸 놀러가기 카드 ══════════ */
+  const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const FC_TAG = { ai: '🤖 로컬(AI) · 이 기기 안의 가상 친구', inv: '💌 초대 친구 · 친구가 보낸 초대 코드', rt: '🟢 실시간 친구 · 같은 방을 함께 노는 친구' };
+  /* AI 친구 미니룸 — 결정적 코지 프리셋 (th 벽지 0~3 · sk 0 낮/1 노을/2 밤 · fu/ru/to/fr/li 슬롯) */
+  const AI_ROOMS = {
+    coco:   { th: 1, sk: 1, fu: 2, ru: 2, to: 1, fr: 1, li: 2 },
+    dubu:   { th: 0, sk: 0, fu: 0, ru: 1, to: 2, fr: 0, li: 0 },
+    bori:   { th: 2, sk: 1, fu: 1, ru: 0, to: 0, fr: 2, li: 2 },
+    gureum: { th: 3, sk: 2, fu: 0, ru: 1, to: 2, fr: 2, li: 1 },
+    toto:   { th: 0, sk: 0, fu: 0, ru: 0, to: 0, fr: 0, li: 0 },
+    mango:  { th: 1, sk: 0, fu: 2, ru: 1, to: 1, fr: 1, li: 0 },
+  };
+  const INV_ROOMS = [
+    { th: 1, sk: 1, fu: 2, ru: 2, to: 1, fr: 1, li: 2 }, { th: 0, sk: 0, fu: 0, ru: 1, to: 2, fr: 0, li: 0 },
+    { th: 2, sk: 1, fu: 1, ru: 0, to: 0, fr: 2, li: 2 }, { th: 3, sk: 2, fu: 0, ru: 1, to: 2, fr: 2, li: 1 },
+    { th: 2, sk: 0, fu: 0, ru: 2, to: 1, fr: 0, li: 0 }, { th: 1, sk: 0, fu: 2, ru: 1, to: 1, fr: 1, li: 0 },
+  ];
+  function roomSnapOf(o) { return Object.assign({ v: 1, th: 0, sk: 0, fu: 0, ru: 0, to: 0, fr: 0, li: 0, gf: '', gy: '', gr: '', gfr: '', col: '', fc: 0 }, o); }
+  function aiRoomSnap(kind) { return roomSnapOf(AI_ROOMS[kind] || AI_ROOMS.coco); }
+  function invitedRoomSnap(name) {
+    let h = 0; const s = String(name || '');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return roomSnapOf(INV_ROOMS[Math.abs(h) % INV_ROOMS.length]);
+  }
+  /* 화면 좌표에서 친구 강아지 찾기(머리+몸통 박스 안에서 가장 가까운 한 마리) */
+  function friendAt(x, y) {
+    let best = null, bd = 1e9;
+    const hit = (scr, ref) => {
+      if (!scr) return;
+      const dx = x - scr.x, dy = y - scr.y;
+      if (Math.abs(dx) > 27 || dy < -80 || dy > 6) return;
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = ref; }
+    };
+    FRIENDS.forEach(f => hit(f._scr, { type: 'ai', f }));
+    INVITED.forEach(a => hit(a._scr, { type: 'inv', a }));
+    if (typeof RT !== 'undefined') RT.peers().forEach(a => hit(a._scr, { type: 'rt', a }));
+    return best;
+  }
+  function friendCardCfg(fr) {
+    if (fr.type === 'ai') {
+      const f = fr.f, lk = V.friendLook(f.kind), dm = DOGMETA[f.kind] || {};
+      return { key: 'ai:' + f.kind, type: 'ai', name: lk.name, look: lk, hour: dm.hour || '', accent: lk.accent, aiKind: f.kind, room: aiRoomSnap(f.kind), f };
+    }
+    if (fr.type === 'inv') {
+      const a = fr.a, d = V.invitedDesc(a.inv), lk = V.invitedLook(a.inv);
+      return { key: 'inv:' + a.name, type: 'inv', name: a.name, look: lk, hour: a.inv.time, accent: d.accent, inv: a.inv, desc: d, room: (a.inv.room && a.inv.room.v === 1) ? a.inv.room : invitedRoomSnap(a.name), a };
+    }
+    const a = fr.a;
+    return { key: 'rt:' + a.id, type: 'rt', name: a.name, look: a.look, hour: a.time, accent: a.accent || '#2FB9A2', peer: a, room: a.room || null };
+  }
+  function fcInfoHtml(c) {
+    const rows = [];
+    if (c.type === 'rt') {
+      const p = c.peer;
+      rows.push(`<li>🕐 산책 시간 <b>${escHtml(p.time)}</b></li>`);
+      rows.push(`<li>🎨 ${p.preset === 'custom' ? (OPTIONS.coats[p.coat] || OPTIONS.coats[0]).name + ' 털' : (p.preset === 'toto' ? '토토' : '망고')}${p.acc && V.ACC_NAMES[p.acc] ? ' · ' + escHtml(V.ACC_NAMES[p.acc]) : ''}${p.aura ? ' · 반짝이 오라' : ''}</li>`);
+      rows.push(`<li>🏠 미니룸 ${p.room ? '🟢 실시간 공유 중 — 지금 놀러 가면 친구가 꾸민 그대로 보여요' : '아직 공유 전 — 기본 코지 룸으로 놀러 가요'}</li>`);
+    } else if (c.type === 'inv') {
+      const d = c.desc;
+      rows.push(`<li>🕐 ${escHtml(c.inv.time)} 산책 · ${d.st.emoji} ${escHtml(d.st.label)}</li>`);
+      rows.push(`<li>🎨 ${escHtml(d.coatName)} 털 · ${escHtml(d.collarName)} 목걸이${d.accName ? ' · ' + escHtml(d.accName) : ''}</li>`);
+      rows.push(`<li>💬 “${escHtml(d.greet)}”</li>`);
+      rows.push(`<li>🏠 미니룸 ${c.inv.room && c.inv.room.v === 1 ? '초대 코드에 담긴 방으로 놀러 가요' : '코지 기본 룸으로 놀러 가요'}</li>`);
+    } else {
+      rows.push(`<li>🕐 ${escHtml(c.hour || '')} 산책</li>`);
+      rows.push('<li>🤖 이 기기 안의 가상 친구 — 가끔 인사하고 같이 걸어요</li>');
+      rows.push('<li>🏠 미니룸 코지 테마로 꾸며져 있어요</li>');
+    }
+    return `<ul class="fcInfoList">${rows.join('')}</ul>`;
+  }
+  function openFriendCard(fr) {
+    if (!fr) return null;
+    const c = friendCardCfg(fr);
+    V.lastFriendCard = { key: c.key, name: c.name, type: c.type };
+    V.ui.openModal(`
+      <h2 class="sheetTitle" id="fcTitle">🐶 ${escHtml(c.name)}</h2>
+      <p class="sheetSub fcTag" id="fcTag">${FC_TAG[c.type]}</p>
+      <div class="fcActions">
+        <button class="bigBtn mint" id="fcVisit">🏠 미니룸 놀러가기</button>
+        <div class="btnRow">
+          <button class="bigBtn ghost" id="fcGreet">👋 인사하기</button>
+          <button class="bigBtn ghost" id="fcInfo">ℹ️ 정보</button>
+        </div>
+      </div>
+      <div class="fcInfoBox hidden" id="fcInfoBox">${fcInfoHtml(c)}</div>
+      <button class="bigBtn ghost" id="fcClose">닫기</button>`, { name: 'friendcard' });
+    const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    on('fcClose', () => { V.sfx('tap'); V.ui.closeModal(); });
+    on('fcInfo', () => { const b = document.getElementById('fcInfoBox'); if (b) { b.classList.toggle('hidden'); V.sfx('tap'); } });
+    on('fcGreet', () => { V.ui.closeModal(); greetFriend(fr); });
+    on('fcVisit', () => { V.ui.closeModal(); visitFriend(fr); });
+    return c;
+  }
+  function greetFriend(fr) {
+    if (typeof RT !== 'undefined' && fr.type === 'rt') RT.sendAct('greet');
+    hideHint();
+    P.action = 'wave'; P.actT = 0; P.actDur = 1.9; P.target = null; P.bubble = '👋'; P.bubbleT = 0; V.stats.waves++;
+    if (fr.type === 'ai') {
+      const f = fr.f; f.state = 'wave'; f.timer = 1.6; f.wave = 0.01; f.bubble = '👋'; f.bubbleT = 0;
+      f.say = GREET_TEXTS[Math.floor(Math.random() * GREET_TEXTS.length)]; f.sayT = 1.9; f.happy = 1;
+    } else if (fr.type === 'inv') {
+      const a = fr.a; a.state = 'wave'; a.timer = 1.6; a.wave = 0.01; a.bubble = '👋'; a.bubbleT = 0;
+      a.say = invitedGreet(a.inv); a.sayT = 1.9; a.happy = 1;
+    }
+    spawnFx('ring', P.wx, P.wy, { col: '#FFE27A' });
+    V.sfx('happy');
+    if (typeof RET !== 'undefined' && RET.track) RET.track('greet');
+  }
+  function visitFriend(fr) {
+    if (typeof ROOM === 'undefined' || !ROOM.visitStart) return false;
+    const c = friendCardCfg(fr);
+    if (c.type === 'rt') {
+      return ROOM.visitStart({ kind: 'rt', id: c.peer.id, name: c.name, look: c.look || V.friendLook('coco'), room: c.peer.room || aiRoomSnap('coco') });
+    }
+    if (c.type === 'inv') {
+      return ROOM.visitStart({ kind: 'inv', id: 'inv:' + c.name, name: c.name, look: c.look, room: c.room });
+    }
+    return ROOM.visitStart({ kind: 'ai', id: 'ai:' + c.aiKind, name: c.name, look: c.look, room: c.room });
+  }
+  function findFriend(key) {
+    const k = String(key == null ? '' : key);
+    for (const f of FRIENDS) {
+      const lk = V.friendLook(f.kind);
+      if (k === 'ai:' + f.kind || k === f.kind || k === lk.name || k === 'ai:' + lk.name) return { type: 'ai', f };
+    }
+    for (const a of INVITED) { if (k === 'inv:' + a.name || k === a.name) return { type: 'inv', a }; }
+    if (typeof RT !== 'undefined') for (const a of RT.peers()) { if (k === 'rt:' + a.id || k === a.id || k === a.name) return { type: 'rt', a }; }
+    return null;
+  }
 
   /* ── v5: 광장 이모티콘 팝 (상자 뽑기 이모티콘 · 기본은 S.emote) ── */
   function popEmote() {
@@ -5286,12 +5586,15 @@ const PLAZA = (() => {
       says: ACTS().map(f => f.say).filter(Boolean),
       player: { name: V.playerName(), kind: V.playerLook().kind, hasPhoto: !!V.playerLook().photoImg, accent: V.playerLook().accent, aura: V.s.aura || '', accessory: V.s.accessory || '' },
       pEmote: { gEmote: V.s.gEmote || '', glyph: (V.s.gEmote && V.EMOTE_GLYPHS[V.s.gEmote]) ? V.EMOTE_GLYPHS[V.s.gEmote] : (V.s.emote || '🐶'), say: P.say || null, bubble: P.bubble || null },
-      hood: { index: V.s.hood, name: OPTIONS.hoods[V.s.hood].name },
+      hood: { index: V.s.hood, id: OPTIONS.hoods[V.s.hood].id, name: OPTIONS.hoods[V.s.hood].name },
       stats: Object.assign({}, V.stats),
+      friendCard: V.lastFriendCard || null,
     };
   }
 
-  return { init, resize, render, pointerDown, pointerMove, pointerUp, cancel, startAction, popEmote, project, signScreen, padScreen, padKey, state, onShow, refresh, SIGNS, ZONES, HALF, setTod, cycleTod, todInfo, landmark, bonesInfo, creekTest: inWater, bridgeTest: onBridge, BONE_SPOTS };
+  return { init, resize, render, pointerDown, pointerMove, pointerUp, cancel, startAction, popEmote, project, signScreen, padScreen, padKey, state, onShow, refresh, SIGNS, ZONES, HALF, setTod, cycleTod, todInfo, landmark, bonesInfo, creekTest: inWater, bridgeTest: onBridge, BONE_SPOTS,
+    friendCard: (key) => { const fr = findFriend(key); return fr ? openFriendCard(fr) : null; },
+    visitFriendBy: (key) => { const fr = findFriend(key); return fr ? visitFriend(fr) : false; } };
 })();
 
 
@@ -5354,8 +5657,10 @@ const PROFILE = (() => {
     `<button class="swatchChip" id="coat-${i}" data-coat="${i}" aria-label="털색 ${c.name}"><i class="dot" style="background:${c.dot}"></i>${c.name}</button>`).join('');
   const collarChipsHtml = () => OPTIONS.collars.map((c, i) =>
     `<button class="swatchChip" id="collar-${i}" data-collar="${i}" aria-label="목걸이 ${c.name}"><i class="dot" style="background:${c.color}"></i>${c.name}</button>`).join('');
-  const hoodChipsHtml = () => OPTIONS.hoods.map((h, i) =>
-    `<button class="pickChip hoodChip" id="hood-${i}" data-hood="${i}">${h.emoji} ${h.name}</button>`).join('');
+  /* v6.4: 동네 28곳을 그룹별로 (전국 / 경기·인천 / 서울 / 부산·지방) */
+  const hoodChipsHtml = () => '<div class="hoodScroll">' + ['nation', 'gyeonggi', 'seoul', 'local'].map(gr =>
+    `<div class="hoodSecLbl">${HOOD_GRP_LABEL[gr]}</div><div class="chipRow hoodSecRow">` +
+    OPTIONS.hoods.map((h, i) => h.grp === gr ? `<button class="pickChip hoodChip" id="hood-${i}" data-hood="${i}">${h.emoji} ${h.name}</button>` : '').join('') + '</div>').join('') + '</div>';
   const walkChipsHtml = () => OPTIONS.walkChips.map(h =>
     `<button class="pickChip" id="pwalk-${h.replace(':', '')}" data-walk="${h}">${h}</button>`).join('');
   const billNoteHtml = () => {
@@ -5397,6 +5702,10 @@ const PROFILE = (() => {
         <div class="cropCanvasWrap">
           <canvas id="cropCanvas" width="560" height="560" aria-label="사진 자르기·확대·회전 위치 맞추기"></canvas>
           <div class="cropMiniBox"><canvas id="cropMini" width="128" height="128" aria-label="확정 전 미리보기"></canvas><small>미리보기</small></div>
+        </div>
+        <div class="cropDogRow">
+          <div class="cropDogBox"><canvas id="cropDogCv" width="320" height="280" aria-label="내 강아지 몸통 위에 올린 얼굴 미리보기"></canvas><small>몸통에 올린 모습</small></div>
+          <div class="cropDogTip" id="cropDogTip">얼굴을 끌어 <b>목걸이 위</b>에 딱 붙여 보세요.<br>확대·회전하는 대로 여기 <b>진짜 몸통 위</b>에 바로 보여요!</div>
         </div>
         <div class="cropSliderRow"><label for="cropZoom">🔍 확대</label><input type="range" id="cropZoom" class="cropZoom" min="1" max="3" step="0.01" value="1" aria-label="사진 확대"><span class="cropVal" id="cropZoomVal">1.0×</span></div>
         <div class="cropSliderRow"><label for="cropRotate">🔄 회전</label><input type="range" id="cropRotate" class="cropZoom" min="-30" max="30" step="1" value="0" aria-label="사진 회전"><span class="cropVal" id="cropRotateVal">0°</span></div>
@@ -5604,7 +5913,7 @@ const PROFILE = (() => {
   }
   function setHood(i) {
     if (i < 0 || i >= OPTIONS.hoods.length || i === S.hood) { syncControls(); return; }
-    S.hood = i; STORE.set('hood', i);
+    V.setHoodIndex(i);
     V.sfx('cycle');
     syncControls();
     if (V.syncAll) V.syncAll();
@@ -5804,6 +6113,23 @@ const PROFILE = (() => {
     const m = $('cropMini'), cv = $('cropCanvas'); if (!m || !cv) return;
     const g = m.getContext('2d'); g.clearRect(0, 0, m.width, m.height);
     try { g.drawImage(cv, 0, 0, m.width, m.height); } catch (e) {}
+    drawCropDog();
+  }
+  /* ── v6.4: 크롭 중 실제 미니 강아지 몸통 + 목걸이 위에 합성된 모습을 실시간 미리보기 ── */
+  function drawCropDog() {
+    const cv = $('cropDogCv'); if (!cv) return;
+    const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0);
+    g.clearRect(0, 0, 160, 140);
+    g.beginPath(); rrPath(g, 0.5, 0.5, 159, 139, 18); g.fillStyle = '#FFF9EE'; g.fill();
+    g.strokeStyle = '#F1DCC0'; g.lineWidth = 1.5; g.stroke();
+    g.beginPath(); g.ellipse(80, 124, 56, 11, 0, 0, TAU); g.fillStyle = 'rgba(120,90,60,.14)'; g.fill();
+    if (!CR.img) return;
+    const face = renderFaceCanvas(144);
+    if (!face) return;
+    face.naturalWidth = face.width; face.naturalHeight = face.height;
+    face._dogKey = 'crop|' + CR.mask + '|' + Math.round(CR.zoom * 100) + '|' + Math.round(CR.x) + ',' + Math.round(CR.y) + ',' + Math.round(CR.rot) + ',' + Math.round(CR.feather) + ',' + (CR.bright ? 1 : 0);
+    const look = lookFor('custom', D.name, D.coat, D.collar, face, null, CR.mask);
+    DOG.draw(g, Object.assign({ x: 80, y: 132, s: 1.04, dir: 1, t: 0.7, walk: 0, phase: 0.5, happy: 0.8, seed: 0.5, shadow: false }, look, { accessory: null }));
   }
 
   function bindCropCanvas() {
@@ -6098,23 +6424,26 @@ const INVITE = (() => {
     return CANON;
   }
 
-  /* ── 64×64 초소형 썸네일 (WebP 우선, 실패 시 JPEG · 길이 보고 화질 자동 조절) ──
-     v5.1: 초대 링크를 2600자 이하로 유지하려고 썸네일은 크림 배경 위에 그대로 담아요(투명 알파 없음).
-     받는 쪽에서는 v5 스타일 둥근 얼굴로 그려져요. */
+  /* ── 64×64 초소형 썸네일 (WebP 우선 · 실패 시 PNG · 알파 유지) ──
+     v6.4: 크림 배경을 깔아 알파를 죽이던 방식을 버림 — 투명 배경 그대로 담아
+     받는 쪽 몸통에 페더 마스크로 자연스럽게 합성되게 한다. (JPEG 폴백 금지 = 알파 손실) */
   function makeThumb() {
     const src = S.profile.img;
     if (S.profile.preset !== 'custom' || !src || !src.naturalWidth) return '';
     try {
       const c = document.createElement('canvas'); c.width = 64; c.height = 64;
       const g = c.getContext('2d');
-      g.fillStyle = '#FFF3DF'; g.fillRect(0, 0, 64, 64);
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.clearRect(0, 0, 64, 64);
       g.drawImage(src, 0, 0, 64, 64);
       let best = '';
-      for (const q of [0.62, 0.5, 0.4, 0.32]) {
+      for (const q of [0.68, 0.55, 0.44, 0.34]) {
         let u = '';
         try { u = c.toDataURL('image/webp', q); } catch (e) {}
-        if (!u || u.indexOf('data:image/') !== 0) { try { u = c.toDataURL('image/jpeg', q); } catch (e) {} }
-        if (u && u.length > 40) { best = u; if (u.length <= 1300) break; }
+        if (u && u.indexOf('data:image/webp') === 0) { best = u; if (u.length <= 1300) break; }
+      }
+      if (!best) {
+        try { const p = c.toDataURL('image/png'); if (p.indexOf('data:image/png') === 0) best = p; } catch (e) {}
       }
       return best.length <= 12000 ? best : '';
     } catch (e) { return ''; }
@@ -6129,6 +6458,8 @@ const INVITE = (() => {
       s: S.rsvp.status, g: S.rsvp.greet, a: V.ACCESSORIES.includes(S.accessory) ? S.accessory : '',
     };
     if (preset === 'custom') { const th = makeThumb(); if (th) pay.th = th; }
+    /* v6.4: 내 미니룸 스냅샷도 함께 담아 초대 친구가 내 방에 놀러 올 수 있게 (≤ 500B) */
+    if (typeof ROOM !== 'undefined' && ROOM.snapshot) { try { const rs = ROOM.snapshot(); if (rs) pay.r = rs; } catch (e) {} }
     return pay;
   }
   function buildShare() {
@@ -6151,7 +6482,7 @@ const INVITE = (() => {
     let obj;
     try { obj = decodePayload(s); } catch (e) { return null; }
     if (!obj || typeof obj !== 'object' || obj.v !== 1) return null;
-    return V.sanitizeInvited({ name: obj.n, preset: obj.p, coat: obj.c, collar: obj.l, time: obj.t, status: obj.s, greet: obj.g, acc: obj.a, mask: obj.m, thumb: obj.th, ts: Date.now() });
+    return V.sanitizeInvited({ name: obj.n, preset: obj.p, coat: obj.c, collar: obj.l, time: obj.t, status: obj.s, greet: obj.g, acc: obj.a, mask: obj.m, thumb: obj.th, room: obj.r, ts: Date.now() });
   }
 
   /* ── 클립보드 복사 (실패 시 선택 가능한 textarea 유지) ── */
@@ -6441,6 +6772,8 @@ const HOOD = (() => {
   const FONT = 'Jua, Pretendard, "Noto Sans CJK KR", sans-serif';
   const INV = { W: 720, H: 900 };
   const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  /* v6.4 동네 선택기 — 그룹 탭(전체/서울/경기·인천/부산·지방) + 이름 검색 */
+  let hoodTab = 'all', hoodQuery = '';
 
   function syncLabel() {
     const el = $('hoodName'); if (!el) return;
@@ -6455,12 +6788,71 @@ const HOOD = (() => {
     syncLabel();
   }
 
+  /* ── v6.4 동네 칩(그룹) 렌더 ── */
+  function hoodSections() {
+    const q = hoodQuery.trim().toLowerCase();
+    const grps = ['nation', 'gyeonggi', 'seoul', 'local'].filter(g => hoodTab === 'all' || hoodTab === g);
+    const out = [];
+    grps.forEach(g => {
+      const items = [];
+      OPTIONS.hoods.forEach((x, i) => {
+        if (x.grp !== g) return;
+        if (q && x.name.toLowerCase().indexOf(q) < 0 && x.id.indexOf(q) < 0) return;
+        items.push(i);
+      });
+      if (items.length) out.push({ gr: g, items });
+    });
+    return out;
+  }
+  function hoodChipsInner() {
+    const secs = hoodSections();
+    if (!secs.length) return '<div class="emptyNote hoodEmpty">검색 결과가 없어요 — 다른 동네 이름으로 찾아 보세요</div>';
+    return secs.map(sec => `<div class="hoodSec" data-grp="${sec.gr}"><div class="hoodSecLbl">${HOOD_GRP_LABEL[sec.gr]}</div><div class="chipRow hoodSecRow">${sec.items.map(i => { const x = OPTIONS.hoods[i]; return `<button class="pickChip hoodChip ${i === S.hood ? 'sel' : ''}" id="hbHood-${i}" data-hood="${i}">${x.emoji} ${esc(x.name)}</button>`; }).join('')}</div></div>`).join('');
+  }
+  function hoodTabsInner() {
+    return HOOD_GROUPS.map(g => `<button class="hoodTab ${hoodTab === g.id ? 'sel' : ''}" id="hoodTab-${g.id}" data-htab="${g.id}" role="tab" aria-selected="${hoodTab === g.id ? 'true' : 'false'}">${g.name}</button>`).join('');
+  }
+  function refreshHoodChips() { const box = $('hbHoodChips'); if (box) { box.innerHTML = hoodChipsInner(); bindHoodChips(); } }
+  function bindHoodChips() {
+    document.querySelectorAll('#hbHoodChips [data-hood]').forEach(el => el.addEventListener('click', () => {
+      const i = parseInt(el.dataset.hood, 10);
+      if (i === S.hood) return;
+      V.setHoodIndex(i);
+      V.sfx('cycle');
+      syncLabel();
+      if (V.syncAll) V.syncAll();
+      renderBoard();
+      V.ui.toast(`📍 ${OPTIONS.hoods[i].emoji} ${OPTIONS.hoods[i].name} 동네 채널로 바꿨어요! (GPS 없음)`);
+    }));
+  }
+  function bindHoodPicker() {
+    const tabs = $('hoodTabs');
+    if (tabs) tabs.querySelectorAll('[data-htab]').forEach(el => el.addEventListener('click', () => {
+      hoodTab = el.dataset.htab;
+      tabs.querySelectorAll('[data-htab]').forEach(b => { const on = b.dataset.htab === hoodTab; b.classList.toggle('sel', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      refreshHoodChips();
+      V.sfx('cycle');
+    }));
+    const si = $('hoodSearch');
+    if (si) {
+      si.addEventListener('input', () => { hoodQuery = si.value.slice(0, 20); refreshHoodChips(); });
+      si.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); si.blur(); } });
+    }
+    bindHoodChips();
+  }
+
   /* ── board modal ── */
   function boardHtml() {
     const b = V.hoodBoard();
     const h = b.hood;
-    const hoodChips = OPTIONS.hoods.map((x, i) =>
-      `<button class="pickChip hoodChip ${i === S.hood ? 'sel' : ''}" id="hbHood-${i}" data-hood="${i}">${x.emoji} ${x.name}</button>`).join('');
+    const hoodPicker = `
+      <div class="secLabel">동네 채널 <small>${OPTIONS.hoods.length}곳 · 직접 선택</small></div>
+      <div class="hoodTools">
+        <input class="hoodSearch" id="hoodSearch" type="search" maxlength="20" placeholder="🔍 동네 이름 검색 (예: 화성, 강남)" aria-label="동네 이름 검색" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(hoodQuery)}">
+        <div class="hoodTabs" id="hoodTabs" role="tablist" aria-label="지역 묶음">${hoodTabsInner()}</div>
+      </div>
+      <div class="hoodGps" id="hoodGps">※ GPS 수집 없음 · 동네만 직접 선택</div>
+      <div class="hoodChips" id="hbHoodChips">${hoodChipsInner()}</div>`;
     const hourChips = OPTIONS.walkChips.map(hr =>
       `<button class="pickChip sm ${S.walkHour === hr ? 'sel' : ''}" id="rsvpHour-${hr.replace(':', '')}" data-hour="${hr}">${hr}</button>`).join('');
     const statusChips = RSVP_STATUSES.map((s, i) =>
@@ -6491,8 +6883,7 @@ const HOOD = (() => {
       ${typeof RT !== 'undefined' ? RT.sheetHtml() : ''}
       <div class="aiLegend" id="aiLegend"><span><b>🤖 로컬 친구(AI)</b> 기기 안의 가상 친구</span><span><b>💌 초대 친구</b> 실제 친구가 보낸 초대 코드</span><span><b>🟢 실시간</b> 링크로 같은 광장을 함께 노는 친구</span></div>
 
-      <div class="secLabel">동네 채널</div>
-      <div class="chipRow" id="hbHoodChips">${hoodChips}</div>
+      ${hoodPicker}
 
       <div class="rsvpBox ${b.on ? 'on' : ''}">
         <div class="rsvpHead">
@@ -6533,16 +6924,7 @@ const HOOD = (() => {
   }
 
   function bindBoard() {
-    document.querySelectorAll('#hbHoodChips [data-hood]').forEach(el => el.addEventListener('click', () => {
-      const i = parseInt(el.dataset.hood, 10);
-      if (i === S.hood) return;
-      S.hood = i; STORE.set('hood', i);
-      V.sfx('cycle');
-      syncLabel();
-      if (V.syncAll) V.syncAll();
-      renderBoard();
-      V.ui.toast(`📍 ${OPTIONS.hoods[i].emoji} ${OPTIONS.hoods[i].name} 동네 채널로 바꿨어요! (GPS 없음)`);
-    }));
+    bindHoodPicker();
     const tg = $('rsvpToggle');
     if (tg) tg.addEventListener('click', () => {
       S.rsvp.on = !S.rsvp.on; STORE.set('rsvp_on', S.rsvp.on ? '1' : '0');
@@ -6749,6 +7131,31 @@ const ROOM = (() => {
   let stars = [];       // twinkling window stars
   const fx = [];
   let tNow = 0;
+  /* ── v6.4 친구 미니룸 방문 모드 ──
+     visit = { name, kind:'rt'|'inv'|'ai', id, room:{theme,sky,furniture,rug,toy,frame,light,roomGacha,collar,frameCap}, look, key } */
+  let visit = null;
+  const SKY_KEYS = ['day', 'sunset', 'night'];
+  const DEFAULT_ROOM = { theme: 0, sky: 'day', furniture: 0, rug: 0, toy: 0, frame: 0, light: 0, roomGacha: { furniture: '', toy: '', rug: '', frame: '' }, collar: '', frameCap: 0 };
+  function normalizeSnap(snap) {
+    const s = V.cleanRoomSnap ? V.cleanRoomSnap(snap) : null;
+    if (!s) return Object.assign({}, DEFAULT_ROOM, { roomGacha: Object.assign({}, DEFAULT_ROOM.roomGacha) });
+    return {
+      theme: s.th, sky: SKY_KEYS[s.sk] || 'day',
+      furniture: s.fu, rug: s.ru, toy: s.to, frame: s.fr, light: s.li,
+      roomGacha: { furniture: s.gf, toy: s.gy, rug: s.gr, frame: s.gfr },
+      collar: s.col || '', frameCap: s.fc || 0,
+    };
+  }
+  function mySnap() {
+    return {
+      v: 1, th: S.theme | 0, sk: Math.max(0, SKY_KEYS.indexOf(S.sky)), fu: S.furniture | 0, ru: S.rug | 0, to: S.toy | 0, fr: S.frame | 0, li: S.light | 0,
+      gf: S.roomGacha.furniture || '', gy: S.roomGacha.toy || '', gr: S.roomGacha.rug || '', gfr: S.roomGacha.frame || '',
+      col: (OPTIONS.collars[S.profile.collar] || OPTIONS.collars[0]).color, fc: (S.frame === 1 && S.profile.preset === 'custom') ? 1 : 0,
+    };
+  }
+  /* 방문 중에는 친구 방 설정(rv) · 내 방이면 S 를 읽는다 */
+  function rv(k) { return visit ? visit.room[k] : S[k]; }
+  function rg(slot) { return visit ? (visit.room.roomGacha[slot] || '') : (S.roomGacha[slot] || ''); }
 
   const DOGS = [
     { kind: 'mango', role: 'player', x: 2.2, y: 3.7, tx: 3.0, ty: 3.2, dir: 1, state: 'idle', timer: 0.9, phase: 0, walk: 0, nap: 0, timer2: 0, steps: 0, seed: 0.5, napSpot: { x: 4.0, y: 1.98 } },
@@ -7128,9 +7535,9 @@ const ROOM = (() => {
   }
 
   function buildBase() {
-    const theme = S.theme, sky = S.sky, frame = S.frame, rug = S.rug;
+    const theme = rv('theme'), sky = rv('sky'), frame = rv('frame'), rug = rv('rug');
     const gRug = gachaEq('rug'), gFrame = gachaEq('frame');
-    const key = `${theme}|${sky}|${frame}|${rug}|${gRug}|${gFrame}|${V.profileSig()}`;
+    const key = `${theme}|${sky}|${frame}|${rug}|${gRug}|${gFrame}|` + (visit ? 'V:' + visit.key : V.profileSig());
     if (baseCv && baseKey === key) return;
     baseKey = key;
     const c = document.createElement('canvas'); c.width = BASE_W * BSC; c.height = BASE_H * BSC;
@@ -7150,7 +7557,7 @@ const ROOM = (() => {
 
   /* ── dynamic window details ── */
   function drawWindowDynamic(ctx, t) {
-    const sky = S.sky, M = RM;
+    const sky = rv('sky'), M = RM;
     const u0 = 2.15, v0 = 54, WU = 2.2, WV = 94;
     ctx.save(); wRect(ctx, M, u0, v0, WU, WV, 3); ctx.clip();
     if (sky === 'day' || sky === 'sunset') {
@@ -7186,7 +7593,7 @@ const ROOM = (() => {
   const MAIL = { x: P_MAIL.x, y: P_MAIL.y, depth: 5.35 + 4.6 };
 
   function drawFurniture(ctx, t) {
-    const f = S.furniture;
+    const f = rv('furniture');
     ctx.save(); ctx.translate(FURN.x, FURN.y);
     const gf = gachaEq('furniture');
     if (gf) { drawGachaFurn(ctx, gf, t); ctx.restore(); return; }
@@ -7251,7 +7658,7 @@ const ROOM = (() => {
   }
 
   function drawToy(ctx, t) {
-    const v = S.toy;
+    const v = rv('toy');
     ctx.save(); ctx.translate(TOY.x, TOY.y);
     const gt = gachaEq('toy');
     if (gt) { drawGachaToy(ctx, gt, t); ctx.restore(); return; }
@@ -7355,7 +7762,7 @@ const ROOM = (() => {
     rug: ['blossomRug'],
     frame: ['moonLamp', 'rainbowWindow'],
   };
-  const gachaEq = (slot) => (GACHA_SLOTS[slot] && GACHA_SLOTS[slot].includes(S.roomGacha[slot])) ? S.roomGacha[slot] : '';
+  const gachaEq = (slot) => (GACHA_SLOTS[slot] && GACHA_SLOTS[slot].includes(rg(slot))) ? rg(slot) : '';
 
   function drawGachaFurn(ctx, id, t) {
     if (id === 'starTent') {
@@ -7500,7 +7907,7 @@ const ROOM = (() => {
 
   /* ── v6.0 조명 슬롯: 방 위쪽에 매달린 작은 조명 (정적 도형만 · 그라디언트 생성 없음) ── */
   function drawRoomLight(c, t) {
-    const idx = S.light | 0;
+    const idx = rv('light') | 0;
     if (idx === 0) {
       /* 새벽 창가: 창가 쪽 옅은 빛줄기 */
       c.save(); c.globalAlpha = 0.15; c.fillStyle = '#EAF6FF';
@@ -7545,6 +7952,7 @@ const ROOM = (() => {
     V.sfx('cycle');
     const o = OPTIONS[slot][next];
     V.ui.toast(`${o.ico || ''} ${o.name}(으)로 바꿨어요!`.replace('  ', ' '));
+    if (typeof RT !== 'undefined' && RT.broadcastRoom) RT.broadcastRoom();   // v6.4 친구에게 내 방 변경 즉시 공유
     if (typeof MOMENTS !== 'undefined' && MOMENTS.onRoomChanged) MOMENTS.onRoomChanged();
     return next;
   }
@@ -7556,6 +7964,7 @@ const ROOM = (() => {
     V.sfx('cycle');
     const o = OPTIONS.sky.find(x => x.id === sky);
     V.ui.toast(`${o.ico} 창밖이 ${o.name}${sky === 'day' ? '으로' : '으로'} 바뀌었어요!`);
+    if (typeof RT !== 'undefined' && RT.broadcastRoom) RT.broadcastRoom();
     if (typeof MOMENTS !== 'undefined' && MOMENTS.onRoomChanged) MOMENTS.onRoomChanged();
   }
   function applyTheme(idx) {
@@ -7564,6 +7973,7 @@ const ROOM = (() => {
     STORE.set('theme', idx); STORE.set('themePack', idx);
     baseKey = ''; buildBase();
     V.ui.updateSlots();
+    if (typeof RT !== 'undefined' && RT.broadcastRoom) RT.broadcastRoom();
     if (typeof MOMENTS !== 'undefined' && MOMENTS.onRoomChanged) MOMENTS.onRoomChanged();
   }
 
@@ -7580,12 +7990,68 @@ const ROOM = (() => {
         V.sfx('pet'); return;
       }
     }
+    if (visit) return;   // v6.4 방문 모드 = 읽기 전용 — 친구 방 꾸미기를 바꾸지 않는다
     if (hit(MAIL.x, MAIL.y - 26, 34, 42)) { V.ui.openMailbox(); V.sfx('tap'); return; }
     if (hit(P_FURN.x, P_FURN.y - 22, 58, 48)) { cycle('furniture'); return; }
     if (hit(P_TOY.x, P_TOY.y - 8, 32, 26)) { cycle('toy'); return; }
     if (hit(P_FRAME.x, P_FRAME.y, 42, 46)) { cycle('frame'); return; }
     if (hit(P_WINDOW.x, P_WINDOW.y, 44, 56)) { const order = ['day', 'sunset', 'night']; setSky(order[(order.indexOf(S.sky) + 1) % 3]); return; }
     if (Math.abs(lx - P_RUG.x) < 66 && Math.abs(ly - (P_RUG.y - 2)) < 34) { cycle('rug'); return; }
+  }
+
+  /* ══════════ v6.4 친구 미니룸 방문 (읽기 전용 · 실시간 반영) ══════════ */
+  function visitStart(cfg) {
+    if (!cfg || !cfg.look) return false;
+    const room = normalizeSnap(cfg.room);
+    visit = { name: V.cleanInviteName(cfg.name) || '친구', kind: ['rt', 'inv', 'ai'].includes(cfg.kind) ? cfg.kind : 'ai', id: String(cfg.id || ''), room, look: cfg.look, key: '' };
+    visit.key = visit.kind + '|' + visit.id + '|' + visit.name + '|' + JSON.stringify(room);
+    baseKey = '';
+    if (V.ui && V.ui.setTab) V.ui.setTab('room', true);
+    if (typeof document !== 'undefined' && document.body) document.body.classList.add('room-visit');
+    syncVisitBar();
+    buildBase();
+    if (V.sfx) V.sfx('pop');
+    return true;
+  }
+  function visitEnd(to) {
+    if (!visit) return false;
+    visit = null; baseKey = '';
+    if (typeof document !== 'undefined' && document.body) document.body.classList.remove('room-visit');
+    syncVisitBar();
+    if (to === 'plaza' && V.ui && V.ui.setTab) V.ui.setTab('plaza');
+    else { buildBase(); if (V.ui && V.ui.updateSlots) V.ui.updateSlots(); if (V.ui && V.ui.updateSky) V.ui.updateSky(); }
+    if (V.sfx) V.sfx('tap');
+    return true;
+  }
+  function visitBarText() {
+    if (!visit) return { title: '', sub: '' };
+    const badge = visit.kind === 'rt' ? '🟢 실시간 친구' : visit.kind === 'inv' ? '💌 초대 친구' : '🤖 로컬(AI)';
+    const r = visit.room;
+    const th = OPTIONS.theme[r.theme] || OPTIONS.theme[0], sk = OPTIONS.sky.find(x => x.id === r.sky) || OPTIONS.sky[0], li = OPTIONS.light[r.light] || OPTIONS.light[0];
+    return { title: `🏠 ${visit.name}네 미니룸 · ${badge}`, sub: `${th.ico} ${th.name} · ${sk.ico} ${sk.name} · ${li.ico} ${li.name}` };
+  }
+  function syncVisitBar() {
+    if (typeof document === 'undefined') return;
+    const bar = document.getElementById('roomVisitBar'); if (!bar) return;
+    const t = visitBarText();
+    const tt = document.getElementById('rvTitle'), ss = document.getElementById('rvSub');
+    if (tt) tt.textContent = t.title;
+    if (ss) ss.textContent = t.sub;
+    bar.dataset.kind = visit ? visit.kind : '';
+  }
+  /* 친구가 room_upd 를 보내면 방문 중인 방을 즉시 다시 그린다 */
+  function updateVisitRoom(snap) {
+    if (!visit) return false;
+    const room = normalizeSnap(snap);
+    if (JSON.stringify(visit.room) === JSON.stringify(room)) return false;
+    visit.room = room;
+    visit.key = visit.kind + '|' + visit.id + '|' + visit.name + '|' + JSON.stringify(room);
+    baseKey = ''; buildBase(); syncVisitBar();
+    return true;
+  }
+  function visitInfo() {
+    if (!visit) return null;
+    return { name: visit.name, kind: visit.kind, id: visit.id, room: visit.room, look: visit.look, key: visit.key };
   }
 
   /* ── init / layout ── */
@@ -7607,19 +8073,20 @@ const ROOM = (() => {
      밤 반딧불의 원형 그라디언트 10회 생성도 사전 베이크 글로우 스프라이트 blit 로 교체. */
   let roomBgCache = {};
   let flyGlow = null;
-  function roomSkyBg(key, W, H) {
+  function roomSkyBg(sky, W, H) {
+    const key = sky + '|' + W + '|' + H + '|' + (V.dpr || 1);
     if (roomBgCache[key]) return roomBgCache[key];
-    const dpr = V.dpr || 1, bg = SKY_BG[S.sky];
+    const dpr = V.dpr || 1, bg = SKY_BG[sky] || SKY_BG.day;
     const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const g = c.getContext('2d'); g.scale(dpr, dpr);
     const grad = g.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, bg[0]); grad.addColorStop(0.55, bg[1]); grad.addColorStop(1, bg[2]);
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
-    if (S.sky === 'sunset') {
+    if (sky === 'sunset') {
       const sg = g.createRadialGradient(W * 0.75, 180, 10, W * 0.75, 180, 300);
       sg.addColorStop(0, 'rgba(255,220,160,.55)'); sg.addColorStop(1, 'rgba(255,220,160,0)');
       g.fillStyle = sg; g.fillRect(0, 0, W, H);
-    } else if (S.sky === 'day') {
+    } else if (sky === 'day') {
       const sg = g.createRadialGradient(W * 0.2, 150, 10, W * 0.2, 150, 280);
       sg.addColorStop(0, 'rgba(255,255,255,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = sg; g.fillRect(0, 0, W, H);
@@ -7638,11 +8105,14 @@ const ROOM = (() => {
   function render(t, dt) {
     dt = Math.min(dt, 0.05);
     tNow = t;
+    /* v6.4: 미니룸 탭에서도 실시간 tick 을 돌려 pos keepalive(마지막 광장 위치) + room_upd 감시
+       → 친구가 방을 꾸미는 동안에도 접속이 유지되고 꾸미기 변경이 즉시 나간다 */
+    if (typeof RT !== 'undefined' && RT.tick) RT.tick(dt, null);
     buildBase();
-    const ctx = V.ctx, W = V.W, H = V.H;
-    // sky mood background (v6.1: 베이크 blit)
-    ctx.drawImage(roomSkyBg(S.sky + '|' + W + '|' + H + '|' + (V.dpr || 1), W, H), 0, 0, W, H);
-    if (S.sky === 'night') {
+    const ctx = V.ctx, W = V.W, H = V.H, sky = rv('sky');
+    // sky mood background (v6.1: 베이크 blit · v6.4 방문 중이면 친구 방 창밖)
+    ctx.drawImage(roomSkyBg(sky, W, H), 0, 0, W, H);
+    if (sky === 'night') {
       // faint floating fireflies
       const fs = flyGlowSpr();
       for (let i = 0; i < 10; i++) {
@@ -7683,8 +8153,17 @@ const ROOM = (() => {
       { d: MAIL.depth, f: () => drawMailbox(ctx, t) },
     ];
     for (const d of DOGS) {
-      const lk = d.role === 'player' ? V.playerLook() : V.friendLook(d.kind);
-      items.push({ d: d.x + d.y + 0.03, f: () => DOG.draw(ctx, { kind: lk.kind, style: lk.style, headCfg: lk.headCfg, outline: lk.outline, ear: lk.ear, photoImg: lk.photoImg, photoMask: lk.photoMask || null, x: d._p.x, y: d._p.y, s: 0.8, dir: d.dir, t, walk: d.walk, phase: d.phase, nap: d.nap, seed: d.seed, happy: d.nap > 0.5 ? 0.3 : 0.6, accessory: d.role === 'player' ? (S.accessory || null) : null, aura: d.role === 'player' ? (lk.aura || null) : null }) });
+      let lk, acc = null, aura = null;
+      if (visit) {
+        /* 방문 모드: 친구 강아지가 이 방 주인(role player) · 내 강아지는 놀러 온 두 번째 강아지 */
+        if (d.role === 'player') { lk = visit.look || V.friendLook('toto'); acc = lk.accessory || null; }
+        else lk = V.playerLook();
+      } else {
+        lk = d.role === 'player' ? V.playerLook() : V.friendLook(d.kind);
+        acc = d.role === 'player' ? (S.accessory || null) : null;
+        aura = d.role === 'player' ? (lk.aura || null) : null;
+      }
+      items.push({ d: d.x + d.y + 0.03, f: () => DOG.draw(ctx, { kind: lk.kind, style: lk.style, headCfg: lk.headCfg, outline: lk.outline, ear: lk.ear, photoImg: lk.photoImg, photoMask: lk.photoMask || null, x: d._p.x, y: d._p.y, s: 0.8, dir: d.dir, t, walk: d.walk, phase: d.phase, nap: d.nap, seed: d.seed, happy: d.nap > 0.5 ? 0.3 : 0.6, accessory: acc, aura: aura }) });
     }
     items.sort((a, b) => a.d - b.d);
     for (const it of items) it.f();
@@ -7697,7 +8176,7 @@ const ROOM = (() => {
       ctx.save(); ctx.globalAlpha = a;
       if (e.kind === 'zzz') {
         ctx.font = `400 ${e.size + e.life * 4}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = S.sky === 'night' ? '#FFF3C0' : '#7B5A45';
+        ctx.fillStyle = sky === 'night' ? '#FFF3C0' : '#7B5A45';
         ctx.fillText(e.txt, e.x, e.y);
       } else if (e.kind === 'heart') {
         ctx.translate(e.x, e.y); ctx.scale(e.size / 10, e.size / 10);
@@ -7708,7 +8187,7 @@ const ROOM = (() => {
       ctx.restore();
     }
     // warm night lamp glow over the floor
-    if (S.sky === 'night') {
+    if (sky === 'night') {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       const g2 = ctx.createRadialGradient(0, 40, 10, 0, 40, 190);
       g2.addColorStop(0, 'rgba(255,190,110,.20)'); g2.addColorStop(1, 'rgba(255,190,110,0)');
@@ -7744,10 +8223,13 @@ const ROOM = (() => {
       layout: { cx: Math.round(cx), cy: Math.round(cy), rs: +RS.toFixed(2) },
       mailCount: S.guestbook.length,
       baseKey,
+      snapshot: mySnap(),
+      visiting: !!visit,
+      visit: visit ? { active: true, name: visit.name, kind: visit.kind, id: visit.id, room: visit.room, key: visit.key } : null,
     };
   }
 
-  return { init: () => { layout(); }, resize, onShow, render, pointerDown, cycle, setSky, applyTheme, screenOf, state, drawItemPreview, GACHA_SLOTS, invalidate: () => { baseKey = ''; buildBase(); } };
+  return { init: () => { layout(); }, resize, onShow, render, pointerDown, cycle, setSky, applyTheme, screenOf, state, drawItemPreview, GACHA_SLOTS, invalidate: () => { baseKey = ''; buildBase(); if (typeof RT !== 'undefined' && RT.broadcastRoom) RT.broadcastRoom(); }, snapshot: mySnap, sanitizeRoomSnap: (s) => V.cleanRoomSnap(s), normalizeSnap, visitStart, visitEnd, visitInfo, updateVisitRoom };
 })();
 
 
@@ -10385,7 +10867,7 @@ const MG = (() => {
   /* ── 💌 v6.0 발자국 우편함 (하트 · 정형 인사 스탬프) ── */
   function mailboxHtml() {
     const list = (typeof STAMPS !== 'undefined') ? STAMPS.list() : [];
-    const kinds = (typeof STAMPS !== 'undefined') ? Object.keys(STAMPS.KINDS) : [];
+    const kinds = (typeof STAMPS !== 'undefined') ? (STAMPS.MAIL_KINDS || Object.keys(STAMPS.KINDS)) : [];
     const stamps = kinds.map(k => `<button class="stampCard" id="stamp-${k}" data-stamp-kind="${k}"><span class="stampEmoji">${STAMPS.KINDS[k].emoji}</span><span class="stampLabel">${esc(STAMPS.KINDS[k].label)}</span><span class="stampAdd">남기기 ✉️</span></button>`).join('');
     const items = list.length
       ? list.map(s => `<div class="stampItem from-${esc(s.from)}" data-from="${esc(s.from)}"><span class="stampFrom">${esc(STAMPS.fromLabel(s))}</span><span class="stampTxt">${STAMPS.KINDS[s.kind].emoji} ${esc(STAMPS.KINDS[s.kind].label)}${s.note ? ` · “${esc(s.note)}”` : ''}</span><span class="stampT">${V.fmtTime(s.ts)}</span></div>`).join('')
@@ -10420,6 +10902,44 @@ const MG = (() => {
   function updateMailCount() {
     const el = $('mailCount'); if (!el) return;
     el.textContent = String((typeof STAMPS !== 'undefined') ? STAMPS.list().length : S.guestbook.length);
+  }
+
+  /* ── 🐾 v6.4 친구 미니룸 방명록 — 정형 프리셋만 (자유 채팅 없음) ── */
+  const VISIT_NOTES = [
+    { id: 'paw', emoji: '🐾', label: '발자국 남기기' },
+    { id: 'heart', emoji: '❤️', label: '사랑해요!' },
+    { id: 'bone', emoji: '🦴', label: '간식 줄게!' },
+    { id: 'party', emoji: '🎉', label: '축하해!' },
+  ];
+  function openVisitNote() {
+    if (typeof ROOM === 'undefined' || !ROOM.visitInfo) return null;
+    const vi = ROOM.visitInfo(); if (!vi) return null;
+    V.sfx('tap');
+    openModal(`
+      <h2 class="sheetTitle" id="visitNoteTitle">🐾 ${esc(vi.name)}네 미니룸에 발자국 남기기</h2>
+      <p class="sheetSub">정해진 인사만 골라요 · <b>자유 채팅 없음</b><br>${vi.kind === 'rt' ? '🟢 실시간 친구에게는 바로 전송돼요!' : '지금은 이 기기에만 저장돼요'}</p>
+      <div class="visitNoteGrid" id="visitNoteGrid">
+        ${VISIT_NOTES.map(n => `<button class="visitNoteBtn" id="vnote-${n.id}" data-vnote="${n.id}"><span class="vnEmoji">${n.emoji}</span><b>${esc(n.label)}</b></button>`).join('')}
+      </div>
+      <div class="visitNoteHint">❤️ · 🦴 · 🎉 · 🐾 중 하나를 고르면 친구 방명록(우편함)에 남아요</div>
+      <button class="bigBtn ghost" id="vnoteClose">닫기</button>`, { name: 'visitnote' });
+    const cl = $('vnoteClose'); if (cl) cl.addEventListener('click', () => { V.sfx('tap'); closeModal(); });
+    sheet.querySelectorAll('[data-vnote]').forEach(b => b.addEventListener('click', () => { sendVisitNote(b.dataset.vnote); }));
+    return true;
+  }
+  function sendVisitNote(kind) {
+    if (typeof ROOM === 'undefined' || !ROOM.visitInfo) return null;
+    const vi = ROOM.visitInfo(); if (!vi) return null;
+    const k = (typeof STAMPS !== 'undefined' && STAMPS.KINDS[kind]) ? kind : 'paw';
+    let sent = false;
+    if (vi.kind === 'rt' && typeof RT !== 'undefined' && RT.sendVisitNote) sent = RT.sendVisitNote(k);
+    const r = (typeof STAMPS !== 'undefined') ? STAMPS.addRoomNote(vi.name, k) : null;
+    if (V.sfx) V.sfx('pop');
+    const kk = (typeof STAMPS !== 'undefined' && STAMPS.KINDS[k]) ? STAMPS.KINDS[k] : { emoji: '🐾', label: '발자국' };
+    toast(vi.kind === 'rt' && sent ? `${kk.emoji} ${vi.name}네 미니룸에 발자국을 남겼어요! (실시간 전송)` : `${kk.emoji} ${vi.name}네 미니룸에 발자국을 남겼어요`);
+    V.lastVisitNote = { name: vi.name, kind: k, sent: !!sent, ts: Date.now() };
+    if (V.modal === 'visitnote') closeModal();
+    return { ok: !!(r && r.ok), kind: k, sent: !!sent, name: vi.name };
   }
 
   /* ── 📸 셀카 ── */
@@ -10554,6 +11074,10 @@ const MG = (() => {
       b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
     }));
     $('modalBackdrop').addEventListener('click', closeModal);
+    /* v6.4 친구 미니룸 방문 바 — 발자국 · 내 미니룸으로 · 광장으로 */
+    const rvHome = $('rvHome'); if (rvHome) rvHome.addEventListener('click', () => { if (typeof ROOM !== 'undefined') ROOM.visitEnd('room'); });
+    const rvPlaza = $('rvPlaza'); if (rvPlaza) rvPlaza.addEventListener('click', () => { if (typeof ROOM !== 'undefined') ROOM.visitEnd('plaza'); });
+    const rvNote = $('rvNote'); if (rvNote) rvNote.addEventListener('click', () => openVisitNote());
 
     const cv = V.canvas;
     const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -10652,7 +11176,7 @@ const MG = (() => {
       welcomeFriend: V.welcomeFriend || null,
       modal: V.modal, toast: V.toastText,
       v6: {
-        version: '6.3',
+        version: '6.4',
         flow: (typeof FLOW !== 'undefined' ? FLOW.state() : null),
         ret: (typeof RET !== 'undefined' ? RET.state() : null),
         cards: (typeof CARDS !== 'undefined' ? CARDS.state() : null),
@@ -10668,7 +11192,7 @@ const MG = (() => {
     };
   }
   window.__village = {
-    version: '6.3',
+    version: '6.4',
     state: fullState,
     inviteUrl: () => V.inviteUrl,
     inviteLink: () => (typeof INVITE !== 'undefined' ? INVITE.buildShare() : null),
@@ -10737,6 +11261,18 @@ const MG = (() => {
     rtPing: () => (typeof RT !== 'undefined' ? RT.heartbeat() : null),
     rtSendAct: (k) => (typeof RT !== 'undefined' ? RT.sendAct(k) : null),
     rtPeerHead: (id) => (typeof RT !== 'undefined' ? RT.peerHead(id) : ''),
+    /* ── v6.4 친구 미니룸 방문 · 발자국 · 동네 확장 ── */
+    friendCard: (key) => PLAZA.friendCard(key),
+    visitFriend: (key) => PLAZA.visitFriendBy(key),
+    leaveVisit: (to) => (typeof ROOM !== 'undefined' ? ROOM.visitEnd(to || 'room') : false),
+    openVisitNote: () => openVisitNote(),
+    roomVisitNote: (kind) => sendVisitNote(kind),
+    roomSnap: () => (typeof ROOM !== 'undefined' ? ROOM.snapshot() : null),
+    roomVisit: () => (typeof ROOM !== 'undefined' ? ROOM.visitInfo() : null),
+    rtRoomSnap: () => (typeof RT !== 'undefined' && RT.roomSnap ? RT.roomSnap() : null),
+    rtVisitNote: (k) => (typeof RT !== 'undefined' && RT.sendVisitNote ? RT.sendVisitNote(k) : false),
+    hoods: () => OPTIONS.hoods.map((h, i) => ({ i, id: h.id, name: h.name, emoji: h.emoji, grp: h.grp, pupCount: h.pups.length })),
+    setHood: (i) => { const ok = V.setHoodIndex(i); if (ok) { if (typeof HOOD !== 'undefined') { HOOD.syncLabel(); if (V.modal === 'hood') HOOD.refresh(); } if (V.syncAll) V.syncAll(); } return ok; },
   };
 
   async function boot() {
@@ -11035,7 +11571,7 @@ const INFO = (() => {
   function html() {
     return `
       <h2 class="sheetTitle" id="infoTitle">ℹ️ 안내 · 개인정보</h2>
-      <p class="sheetSub">우리집 강아지 마을 v6.3 상업화 베타 후보 이용 안내예요.</p>
+      <p class="sheetSub">우리집 강아지 마을 v6.4 상업화 베타 후보 이용 안내예요.</p>
 
       <div class="infoBlock" id="infoPrivacy">
         <h3>🔒 1. 개인정보 처리 안내</h3>
@@ -11045,6 +11581,7 @@ const INFO = (() => {
           <li><b>GPS 위치를 수집하지 않아요.</b> 동네는 직접 골라요.</li>
           <li>공유 카드·초대 코드·방 공유 코드는 <b>직접 눌러서 만들고 보낼 때만</b> 이 기기 밖으로 나가요.</li>
           <li>🔗 <b>실시간 친구방</b>에 들어간 동안에만 내 강아지의 이름·모습·위치·행동이 같은 방 친구들에게 실시간으로 보여요 (Supabase 실시간 중계 · 어디에도 저장되지 않고, 방을 나가면 즉시 끊켜요). 방에 들어가지 않으면 어떤 정보도 밖으로 나가지 않아요.</li>
+          <li>🏠 <b>미니룸 공유</b>는 실시간 친구방에 들어간 동안에만 <b>방 꾸미기(벽지·가구·조명·창밖)</b>가 같은 방 친구에게 보이고, 친구가 내 방에 놀러 와 <b>정형 발자국(🐾 ❤️ 🦴 🎉)</b>만 남길 수 있어요 (저장 안 됨 · 자유 채팅 없음 · 방을 나가면 보이지 않아요).</li>
         </ul>
       </div>
 
@@ -11604,13 +12141,19 @@ const STAMPS = (() => {
     hi: { emoji: '👋', label: '안녕!' },
     bone: { emoji: '🦴', label: '간식 줄게!' },
     cute: { emoji: '✨', label: '너무 예뻐!' },
+    /* v6.4 친구 미니룸 방문 발자국 · 축하 */
+    paw: { emoji: '🐾', label: '발자국 남기기' },
+    party: { emoji: '🎉', label: '축하해!' },
   };
+  /* 우편함 그리드에는 기존 4종만 (v6.4 방문 전용 paw·party 는 방명록에서) */
+  const MAIL_KINDS = ['heart', 'hi', 'bone', 'cute'];
+  const FROM_OK = ['local', 'invited', 'me', 'visit', 'rtfriend'];
   const MAX = 40;
   const read = (k) => { try { const a = JSON.parse(STORE.get(k, '[]')); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   const cleanName = (s) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
   function list() {
     return read('stamps').filter(x => x && KINDS[x.kind] && typeof x.ts === 'number').map(x => ({
-      id: String(x.id || '').slice(0, 40), kind: x.kind, from: ['local', 'invited', 'me', 'visit'].includes(x.from) ? x.from : 'local',
+      id: String(x.id || '').slice(0, 40), kind: x.kind, from: FROM_OK.includes(x.from) ? x.from : 'local',
       name: cleanName(x.name) || '친구', note: cleanName(x.note), ts: x.ts,
     })).slice(0, MAX);
   }
@@ -11619,7 +12162,7 @@ const STAMPS = (() => {
     if (!KINDS[kind]) return { ok: false, reason: 'invalid' };
     const o = opts || {};
     const arr = list();
-    const item = { id: 's' + Date.now() + Math.floor(Math.random() * 999), kind, from: ['local', 'invited', 'me', 'visit'].includes(o.from) ? o.from : 'me', name: cleanName(o.name) || '내 발자국', note: cleanName(o.note) || '', ts: Date.now() };
+    const item = { id: 's' + Date.now() + Math.floor(Math.random() * 999), kind, from: FROM_OK.includes(o.from) ? o.from : 'me', name: cleanName(o.name) || '내 발자국', note: cleanName(o.note) || '', ts: Date.now() };
     arr.unshift(item);
     save(arr);
     return { ok: true, item, count: arr.length };
@@ -11628,6 +12171,7 @@ const STAMPS = (() => {
     if (s.from === 'invited') return `💌 초대 친구 · ${s.name}`;
     if (s.from === 'local') return `🤖 로컬 친구(AI) · ${s.name}`;
     if (s.from === 'visit') return `📮 내가 남긴 발자국 · ${s.name}의 방`;
+    if (s.from === 'rtfriend') return `🟢 실시간 친구 · ${s.name}`;
     return '🐾 내가 남긴 발자국';
   }
   function seedLocal() {
@@ -11662,7 +12206,7 @@ const STAMPS = (() => {
     return { ok: true, item, count: arr.length };
   }
   function state() { return { count: list().length, list: list(), notes: roomNotes(), kinds: Object.keys(KINDS).map(k => ({ id: k, emoji: KINDS[k].emoji, label: KINDS[k].label })) }; }
-  return { list, add, seedLocal, syncInvitedStamps, fromLabel, roomNotes, addRoomNote, state, KINDS };
+  return { list, add, seedLocal, syncInvitedStamps, fromLabel, roomNotes, addRoomNote, state, KINDS, MAIL_KINDS };
 })();
 
 
@@ -12486,7 +13030,9 @@ const RT = (() => {
   let presenceSeen = {};         // key → 마지막으로 살아있음을 확인한 시각
   let lastHelloAt = 0, mySentSig = '';
   let lastReqHelloAt = 0;
-  const ST = { connects: 0, joins: 0, posSent: 0, actSent: 0, helloSent: 0, framesSent: 0, framesRecv: 0, bytesSent: 0, bytesRecv: 0, beats: 0, lastError: '' };
+  let myRoomSig = '', lastRoomSent = 0;
+  const liveNotes = [];          // v6.4 받은 실시간 발자국(visit_note) 최근 20
+  const ST = { connects: 0, joins: 0, posSent: 0, actSent: 0, helloSent: 0, framesSent: 0, framesRecv: 0, bytesSent: 0, bytesRecv: 0, beats: 0, lastError: '', roomSent: 0, roomRecv: 0, noteSent: 0, noteRecv: 0 };
 
   /* ══════════ config / url ══════════ */
   function sbCfg() {
@@ -12551,7 +13097,9 @@ const RT = (() => {
     const p = S.profile;
     return [p.preset, p.coat, p.collar, p.mask || '', S.accessory || '', S.aura || '', V.playerName(), S.walkHour, (p.photo || '').length, (p.img && p.img.naturalWidth) ? 1 : 0].join('|');
   }
-  /* 48×48 얼굴 썸네일 (WebP 우선 · ≤ 8KB 아니면 생략) */
+  /* 48×48 얼굴 썸네일 (v6.4 알파 보존 — WebP 우선 · 실패 시 PNG · JPEG 알파 손실 폴백 금지 · ≤ 8KB)
+     원본 얼굴은 이미 투명 알파 마스크(±38 상자를 144px에 담음)이므로 배경을 깔지 않고 그대로 48×48 로 줄인다.
+     → 흰 원형 링이 썸네일 안에 구워지지 않고, 받는 쪽 페더 합성에서 가장자리가 자연스럽게 번진다. */
   function makeHead() {
     const src = S.profile.img;
     if (S.profile.preset !== 'custom' || !src || !src.naturalWidth) return '';
@@ -12559,19 +13107,30 @@ const RT = (() => {
       const c = document.createElement('canvas'); c.width = 48; c.height = 48;
       const g = c.getContext('2d');
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      g.clearRect(0, 0, 48, 48);
       g.drawImage(src, 0, 0, 48, 48);
       let best = '';
-      for (const q of [0.7, 0.55, 0.4, 0.3]) {
+      for (const q of [0.72, 0.55, 0.42, 0.32]) {
         let u = '';
         try { u = c.toDataURL('image/webp', q); } catch (e) {}
-        if (!u || u.indexOf('data:image/') !== 0) { try { u = c.toDataURL('image/jpeg', q); } catch (e) {} }
-        if (u && u.length > 40) { best = u; if (u.length <= HEAD_MAX) return u; }
+        if (u && u.indexOf('data:image/webp') === 0) { best = u; if (u.length <= HEAD_MAX) return u; }
       }
-      return best.length <= HEAD_MAX ? best : '';
+      if (best) return best.length <= HEAD_MAX ? best : '';
+      try { const p = c.toDataURL('image/png'); if (p.indexOf('data:image/png') === 0 && p.length <= HEAD_MAX) return p; } catch (e) {}
+      return '';
     } catch (e) { return ''; }
   }
   function myCard() {
     return { id: clientId, name: myName(), time: S.walkHour, coat: myCoatStr(), outfit: myOutfitStr(), acc: myAcc(), aura: myAura() };
+  }
+  /* ── v6.4 내 미니룸 스냅샷 (hello · room_upd 공유 · JSON ≤ 500B) ── */
+  function myRoomSnap() {
+    if (typeof ROOM === 'undefined' || !ROOM.snapshot) return null;
+    try {
+      const s = ROOM.snapshot();
+      if (!s) return null;
+      return JSON.stringify(s).length <= 500 ? s : null;
+    } catch (e) { return null; }
   }
 
   /* ══════════ wire (Supabase Realtime protocol — vsn 1.0.0 JSON 오브젝트 / 2.0.0 JSON 배열) ══════════
@@ -12691,6 +13250,7 @@ const RT = (() => {
     pushFrame(topic(), 'presence', { type: 'presence', event: 'track', payload: myCard() }, joinRef);
     presenceSeen[clientId] = Date.now();
     mySentSig = lookSigNow();
+    myRoomSig = JSON.stringify(myRoomSnap() || '');
     sendHello(true);
     sendBroadcast('req_hello', { id: clientId });
     lastReqHelloAt = Date.now();
@@ -12734,6 +13294,8 @@ const RT = (() => {
       else if (name === 'act') onAct(p);
       else if (name === 'hello') onHello(p);
       else if (name === 'req_hello') onReqHello(p);
+      else if (name === 'room_upd') onRoomUpd(p);
+      else if (name === 'visit_note') onVisitNote(p);
       return;
     }
     if (ev === 'phx_error' || ev === 'phx_close') {
@@ -12834,6 +13396,7 @@ const RT = (() => {
       walk: 0, phase: (h % 70) / 10, hop: 0, air: 0, squash: 1, wave: 0, dance: 0, happy: 0, happyT: 0,
       action: null, actT: 0, actDur: 0, bubble: null, bubbleT: 0, say: null, sayT: 0,
       look: null, lookSig: '', seed: (h % 90) / 10, accent: '#2FB9A2', _scr: null, _s: 0.82,
+      room: null, roomAt: 0,
     };
   }
   function applyProfile(p, src) {
@@ -12908,10 +13471,51 @@ const RT = (() => {
     applyProfile(p, pl);
     const hd = (typeof pl.head === 'string' && pl.head.length <= HEAD_MAX && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(pl.head)) ? pl.head : '';
     p.head = hd;
+    if (pl.room && typeof ROOM !== 'undefined' && ROOM.sanitizeRoomSnap) {
+      const rs = ROOM.sanitizeRoomSnap(pl.room);
+      if (rs) { p.room = rs; p.roomAt = Date.now(); liveRoomSync(id, rs); }
+    }
     rebuildLook(p);
     p.seenAt = Date.now();
     touchPeer(id);
     if (Date.now() - lastHelloAt > 500) sendHello();
+  }
+  /* ── v6.4 room_upd — 친구가 미니룸을 꾸미면 바로 갱신(방문 중이면 실시간 반영) ── */
+  function liveRoomSync(id, rs) {
+    if (typeof ROOM !== 'undefined' && ROOM.visitInfo) {
+      const vi = ROOM.visitInfo();
+      if (vi && vi.kind === 'rt' && vi.id === id) ROOM.updateVisitRoom(rs);
+    }
+  }
+  function onRoomUpd(pl) {
+    const id = cleanId(pl.id); if (!id) return;
+    let p = peers[id];
+    if (!p) { p = newPeer(id); peers[id] = p; syncList(); }
+    if (typeof ROOM === 'undefined' || !ROOM.sanitizeRoomSnap) return;
+    const rs = ROOM.sanitizeRoomSnap(pl.room);
+    if (!rs) return;
+    p.room = rs; p.roomAt = Date.now(); p.seenAt = Date.now();
+    ST.roomRecv++;
+    touchPeer(id);
+    liveRoomSync(id, rs);
+  }
+  /* ── v6.4 visit_note — 실시간 친구가 내 미니룸에 남긴 정형 발자국 ── */
+  function onVisitNote(pl) {
+    const id = cleanId(pl.id); if (!id) return;
+    if (pl.to && pl.to !== clientId) return;
+    const kind = ['paw', 'heart', 'hi', 'bone', 'cute', 'party'].includes(pl.kind) ? pl.kind : 'paw';
+    const nm = V.cleanInviteName(pl.name) || (peers[id] ? peers[id].name : '친구');
+    if (typeof STAMPS !== 'undefined' && STAMPS.add) {
+      STAMPS.add(kind, { from: 'rtfriend', name: nm, note: '내 미니룸에 남긴 발자국' });
+      if (V.ui && V.ui.syncStamps) { try { V.ui.syncStamps(); } catch (e) {} }
+    }
+    liveNotes.unshift({ id, name: nm, kind, ts: Date.now() });
+    if (liveNotes.length > 20) liveNotes.length = 20;
+    ST.noteRecv++;
+    const kk = (typeof STAMPS !== 'undefined' && STAMPS.KINDS[kind]) ? STAMPS.KINDS[kind] : { emoji: '🐾', label: '발자국' };
+    if (V.ui && V.ui.toast) V.ui.toast(`${kk.emoji} ${nm} 강아지가 내 미니룸에 발자국을 남겼어요!`);
+    if (V.sfx) V.sfx('pop');
+    touchPeer(id);
   }
   function onReqHello(pl) {
     const id = cleanId(pl.id); if (!id) return;
@@ -12965,7 +13569,7 @@ const RT = (() => {
     lastHelloAt = now;
     const card = myCard();
     const ok = sendBroadcast('hello', {
-      id: clientId, name: card.name, time: card.time, coat: card.coat, outfit: card.outfit, acc: card.acc, aura: card.aura, head: makeHead()
+      id: clientId, name: card.name, time: card.time, coat: card.coat, outfit: card.outfit, acc: card.acc, aura: card.aura, head: makeHead(), room: myRoomSnap() || undefined
     });
     if (ok) ST.helloSent++;
     return ok;
@@ -12974,6 +13578,25 @@ const RT = (() => {
     if (!joined) return false;
     const ok = sendBroadcast('act', { id: clientId, kind: String(kind || '').slice(0, 24) });
     if (ok) ST.actSent++;
+    return ok;
+  }
+  /* v6.4 친구 미니룸에 정형 발자국 보내기 (자유 채팅 없음) */
+  function sendVisitNote(kind) {
+    if (!joined) return false;
+    const k = ['paw', 'heart', 'hi', 'bone', 'cute', 'party'].includes(kind) ? kind : 'paw';
+    const ok = sendBroadcast('visit_note', { id: clientId, name: myName(), kind: k, ts: Date.now() });
+    if (ok) ST.noteSent++;
+    return ok;
+  }
+  /* v6.4 내 미니룸 스냅샷 변경 → room_upd 즉시 브로드캐스트 (미니룸 탭·상자 가구 장착에서도 호출) */
+  function broadcastRoom(force) {
+    if (!joined) return false;
+    const snap = myRoomSnap();
+    const sig = JSON.stringify(snap || '');
+    if (sig === myRoomSig && !force) return false;
+    myRoomSig = sig; lastRoomSent = Date.now();
+    const ok = sendBroadcast('room_upd', { id: clientId, room: snap });
+    if (ok) ST.roomSent++;
     return ok;
   }
 
@@ -13010,17 +13633,22 @@ const RT = (() => {
         const im = peerHeadImg(p); if (im) p.look.photoImg = im;
       }
     }
-    /* 2) 내 pos 송신 (≈10Hz 스로틀 · 멈출 때 즉시 · 모습 바뀌면 hello 재전송) */
-    if (joined && P) {
+    /* 2) 내 pos 송신 (≈10Hz 스로틀 · 멈출 때 즉시 · 모습 바뀌면 hello 재전송)
+       v6.4: 미니룸 탭에 있어도(ROOM.render→tick, P=null) 마지막 광장 위치로 keepalive 를 보내 친구가 나를 놓치지 않게 */
+    const PP = P || lastP;
+    if (joined && PP) {
       const sig = lookSigNow();
       if (sig !== mySentSig) { mySentSig = sig; sendHello(true); posDirty = true; }
-      const x = Math.round(P.wx * 100) / 100, y = Math.round(P.wy * 100) / 100;
-      const dir = P.dir > 0 ? 1 : -1;
-      const anim = P.walk > 0.3 ? 'walk' : 'idle';
+      /* v6.4 미니룸 꾸미기 변경 → room_upd 즉시 브로드캐스트 (탭 전환·모달 중에는 broadcastRoom 직접 호출) */
+      const rj = JSON.stringify(myRoomSnap() || '');
+      if (rj !== myRoomSig && now - lastRoomSent >= 350) broadcastRoom(true);
+      const x = Math.round(PP.wx * 100) / 100, y = Math.round(PP.wy * 100) / 100;
+      const dir = PP.dir > 0 ? 1 : -1;
+      const anim = PP.walk > 0.3 ? 'walk' : 'idle';
       const key = x + ',' + y + ',' + dir + ',' + anim;
       const stopNow = lastAnim === 'walk' && anim === 'idle';
-      if (posDirty || stopNow || (key !== lastPosKey && now - lastPosSent >= POS_MS)) { sendPos(P); lastKeep = now; }
-      else if (now - lastKeep >= KEEP_MS) { sendPos(P); lastKeep = now; }   // 유휴 keepalive (3초마다 작은 pos)
+      if (posDirty || stopNow || (key !== lastPosKey && now - lastPosSent >= POS_MS)) { sendPos(PP); lastKeep = now; }
+      else if (now - lastKeep >= KEEP_MS) { sendPos(PP); lastKeep = now; }   // 유휴 keepalive (3초마다 작은 pos)
     }
   }
 
@@ -13204,6 +13832,8 @@ const RT = (() => {
       dir: a.dir, walk: +a.walk.toFixed(2), action: a.action, hop: Math.round(a.hop), bubble: a.bubble || null, say: a.say || null,
       preset: a.preset, coat: a.coat, collar: a.collar, mask: a.mask, acc: a.acc, aura: a.aura,
       hasHead: !!a.head, headLen: (a.head || '').length, lookKind: a.look ? a.look.kind : '', accent: a.accent, phase: +a.phase.toFixed(1), onScreen: !!a._scr,
+      sx: a._scr ? Math.round(a._scr.x) : null, sy: a._scr ? Math.round(a._scr.y) : null,
+      room: a.room || null, hasRoom: !!a.room,
       pill: `🟢 실시간 · ${a.name} · ${a.time}`,
     }));
   }
@@ -13215,15 +13845,16 @@ const RT = (() => {
       shareLink: room ? shareLink(room) : '', href: (typeof location !== 'undefined' ? String(location.href) : ''),
       posMs: POS_MS, heartbeatMs: HB_MS, headMax: HEAD_MAX,
       stats: Object.assign({}, ST), presenceReady: presenceReady,
+      myRoom: myRoomSnap(), visitNotes: liveNotes.slice(0, 10),
     };
   }
 
   return {
     init, tick, state, sheetHtml, bindSheet, renderChip,
-    createRoom, joinRoom, leaveRoom, sendAct,
+    createRoom, joinRoom, leaveRoom, sendAct, sendVisitNote, broadcastRoom,
     peers: () => peerList, sendHello: (f) => sendHello(f !== false), heartbeat,
     peerHead: (id) => (peers[id] ? peers[id].head : ''),
-    cfg: sbCfg, wsUrl, shareLink,
+    cfg: sbCfg, wsUrl, shareLink, roomSnap: myRoomSnap,
   };
 })();
 
