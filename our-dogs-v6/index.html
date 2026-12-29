@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#BFE7FF">
-<meta name="description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
+<meta name="description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·강아지 얼굴 오목·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="우리집 강아지 마을">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="🐾 우리집 강아지 마을">
-<meta property="og:description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
+<meta property="og:description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·강아지 얼굴 오목·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우리집 강아지 마을">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="🐾 우리집 강아지 마을">
-<meta name="twitter:description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
+<meta name="twitter:description" content="우리 강아지를 만나고 친구 강아지와 노는 매일 돌아오는 디지털 마을. 사진 한 장으로 강아지를 만들고, 오늘의 산책·우리 집 꾸미기·강아지 얼굴 오목·추억 앨범을 즐겨요. 친구방 링크로 실시간 같이 놀기 · 사진과 기록은 이 폰에만 저장돼요.">
 <title>우리집 강아지 마을</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════
@@ -1098,6 +1098,129 @@ body.room-visit #ui-room .slotDock { display: none; }
 .cropDogTip b { color: #C2553A; }
 .hoodGps { font-size: 10.5px; font-weight: 700; color: #A07F63; margin: 0 0 6px 2px; }
 
+/* ═══════════════════════════════════════════════════════════════
+   v6.5 ⚫⚪ 강아지 얼굴 오목 — 광장 입구 · 13×13 나무 오목판 · 결과 배너
+   ═══════════════════════════════════════════════════════════════ */
+/* 광장 입구 버튼 (미션 버튼 아래 · ≥44px) */
+.omokEntryBtn { pointer-events: auto; position: absolute; top: calc(var(--hudTop) + 134px); right: 10px;
+  min-height: 44px; border-radius: 999px; border: 1px solid var(--hair);
+  background: linear-gradient(160deg, rgba(255, 253, 248, .97), rgba(255, 233, 210, .95));
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 13px 0 11px;
+  font-family: var(--disp); font-size: 13px; color: #5A3A22; cursor: pointer; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), var(--sh-1); transition: transform .1s; }
+.omokEntryBtn:active { transform: scale(.95); }
+.omokEntryBtn .oeTxt { letter-spacing: -.2px; }
+
+/* 오목 모달 — 시트 폭을 살짝 넓혀 13줄 판을 여유 있게 (390px 화면 가로 넘침 0) */
+.modalRoot:has(#omokRoot) { padding: 8px; }
+.sheet:has(#omokRoot) { max-width: 386px; padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.omokRoot { display: flex; flex-direction: column; }
+.omokRoot .sheetTitle { font-size: 18px; margin-bottom: 3px; }
+.omokRoot .sheetSub { margin-bottom: 6px; padding-right: 42px; }
+.omokRoot.ingame .sheetSub { display: none; }
+
+.omokTabs { display: flex; gap: 6px; margin: 2px 0 8px; }
+.omokTab { flex: 1 1 0; min-height: 44px; border-radius: 14px; border: 1.5px solid #EFD9C0; background: #FFFDF9;
+  color: var(--brown2); font-family: var(--disp); font-size: 14px; cursor: pointer; white-space: nowrap;
+  transition: transform .1s, background .12s, border-color .12s, color .12s; }
+.omokTab.sel { border-color: #FF9A78; background: #FFEFE5; color: #C2553A; box-shadow: 0 3px 10px rgba(240, 140, 100, .22); }
+.omokTab:disabled { opacity: .55; cursor: default; }
+.omokTab:active:not(:disabled) { transform: scale(.97); }
+
+/* 혼자 하기 설정 */
+.omokSec { font-family: var(--disp); font-size: 12.5px; color: var(--brown2); margin: 6px 0 5px; }
+.omokAiRow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.omokAiChip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 5px 2px 4px; min-height: 64px; border-radius: 16px; border: 1.5px solid #F0DCC4; background: #FFFDF9;
+  cursor: pointer; font-family: var(--disp); font-size: 12px; color: var(--brown2);
+  transition: transform .1s, border-color .12s, background .12s; }
+.omokAiChip.sel { border-color: #FF9A78; background: #FFEFE5; color: #B5482A; box-shadow: 0 3px 10px rgba(240, 140, 100, .24); }
+.omokAiChip:active { transform: scale(.95); }
+.omokAiFace { width: 34px; height: 34px; display: block; }
+.omokDiffRow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.omokDiff { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 6px 10px; border-radius: 14px; border: 1.5px solid #F0DCC4; background: #FFFDF9;
+  font-family: var(--disp); font-size: 14px; color: var(--brown); cursor: pointer; text-align: left; }
+.omokDiff small { font-family: var(--read); font-weight: 700; font-size: 10.5px; color: var(--brown3); }
+.omokDiff.sel { border-color: #FF9A78; background: #FFEFE5; color: #B5482A; box-shadow: 0 3px 10px rgba(240, 140, 100, .22); }
+.omokDiff:active { transform: scale(.97); }
+.omokRecordLine { margin-top: 8px; font-size: 11.5px; color: var(--brown3); text-align: center; font-weight: 600; }
+.omokRetNote { font-size: 11.5px; color: var(--brown3); margin: 6px 0 0; line-height: 1.5; font-weight: 600; text-align: center; }
+
+/* 친구랑 1:1 (실시간) 패널 */
+.omokRtBox { background: linear-gradient(170deg, #F1FCF7, #E2F7EF); border: 1.5px solid #BFE8D9; border-radius: 18px; padding: 10px 11px 11px; }
+.omokRtBox.on { background: linear-gradient(170deg, #ECFBF4, #D6F4E8); border-color: #9FDCC7; }
+.omokRtBox[data-state="offline"] { background: linear-gradient(170deg, #F8F5F0, #EEE8DF); border-color: #E3D8C8; }
+.omokRtBox > b { display: block; font-family: var(--disp); font-weight: 400; font-size: 14.5px; color: #1E5E4E; margin-bottom: 4px; }
+.omokRtBox p { margin: 0 0 8px; font-size: 12px; color: #3E7A6A; line-height: 1.55; font-weight: 600; }
+.omokRtBox .bigBtn { margin-top: 4px; height: 48px; font-size: 14.5px; }
+.omokJoinRow { display: flex; gap: 6px; margin-top: 8px; }
+.omokRtNote { margin-top: 8px; font-size: 11px; color: #4A7D70; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
+.omokRoomRow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 7px; }
+.omokRoomRow span { font-size: 11px; font-weight: 800; color: #3E7A6A; }
+.omokRoomRow b { font-family: var(--disp); font-weight: 400; font-size: 20px; letter-spacing: 2px; color: #14564A;
+  background: #FFFFFF; border: 1.5px solid #9FDCC7; border-radius: 12px; padding: 2px 10px; }
+.omokRoomRow em { margin-left: auto; font-style: normal; font-family: var(--disp); font-size: 12px; color: #1F6B58;
+  background: #FFFFFF; border: 1px solid #BFE8D9; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.omokLinkRow { display: flex; gap: 6px; }
+.omokPeerList { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.omokPeerBtn { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 46px; padding: 0 12px;
+  border-radius: 14px; border: 1.5px solid #BFE8D9; background: #FFFFFF; font-family: var(--disp); font-size: 14px;
+  color: #1E5E4E; cursor: pointer; text-align: left; }
+.omokPeerBtn em { font-style: normal; font-size: 12px; color: #C2553A; background: #FFEFE5; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.omokPeerBtn:active { transform: scale(.98); }
+.omokRtFoot { display: flex; gap: 6px; margin-top: 8px; }
+.omokRtFoot .rtJoinBtn { flex: 1 1 0; }
+.omokWaitCard, .omokInviteCard { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  padding: 12px 10px 10px; border-radius: 18px; background: linear-gradient(170deg, #FFFBF2, #FFEEDB); border: 1.5px solid #F3DCC0; }
+.omokWaitIco { font-size: 26px; line-height: 1; }
+.omokWaitCard b, .omokInviteCard b { font-family: var(--disp); font-weight: 400; font-size: 15px; color: var(--brown); }
+.omokWaitCard p, .omokInviteCard p { margin: 0; font-size: 12px; color: var(--brown2); line-height: 1.5; font-weight: 600; }
+.omokInviteFace { width: 56px; height: 56px; display: block; }
+.omokInviteBtns { display: flex; flex-direction: column; width: 100%; }
+.omokInviteBtns .bigBtn { margin-top: 8px; }
+.omokWaitCard .bigBtn { width: 100%; }
+
+/* 게임 화면 */
+.omokGame { margin-top: 2px; }
+.omokVs { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+.omokSide { display: flex; align-items: center; gap: 5px; flex: 1 1 0; min-width: 0; padding: 3px 5px; border-radius: 14px;
+  border: 1.5px solid transparent; }
+.omokSide.opp { justify-content: flex-end; }
+.omokSide.turn { border-color: #FFC46E; background: #FFF6E4; box-shadow: 0 2px 8px rgba(240, 170, 80, .2); }
+.omokFace { width: 30px; height: 30px; flex: 0 0 30px; display: block; }
+.omokWho { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.omokSide.opp .omokWho { text-align: right; }
+.omokWho b { font-family: var(--disp); font-weight: 400; font-size: 13px; color: var(--brown); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; max-width: 76px; }
+.omokWho small { font-size: 9.5px; font-weight: 800; color: var(--brown2); white-space: nowrap; }
+.omokTurn { flex: 0 0 auto; font-family: var(--disp); font-size: 12px; color: var(--brown); background: #FFF3DF;
+  border: 1px solid #F0DAC0; border-radius: 999px; padding: 6px 10px; white-space: nowrap;
+  max-width: 138px; overflow: hidden; text-overflow: ellipsis; }
+.omokTurn[data-mine="1"] { background: #FFEFE5; border-color: #FF9A78; color: #B5482A; }
+.omokBoardWrap { width: 100%; display: flex; justify-content: center; }
+.omokBoardWrap canvas { display: block; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 18px; }
+.omokBar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.omokMiniBtn { min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1.5px solid #F0DAC0; background: #FFFDF9;
+  font-family: var(--disp); font-size: 12.5px; color: var(--brown2); cursor: pointer; white-space: nowrap; }
+.omokMiniBtn.on { border-color: #FF9A78; background: #FFEFE5; color: #B5482A; }
+.omokMiniBtn:active { transform: scale(.96); }
+.omokRecord { font-family: var(--disp); font-size: 12.5px; color: var(--brown3); text-align: right; }
+
+/* 결과 배너 */
+.omokResultCard { margin-top: 8px; padding: 10px 10px 12px; border-radius: 20px;
+  background: linear-gradient(170deg, #FFF9EE, #FFE9CF); border: 1.5px solid #F3D6AE;
+  box-shadow: 0 6px 18px rgba(120, 80, 40, .14); animation: pop .24s cubic-bezier(.2, 1.4, .4, 1); }
+.omokResTop { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.omokResFace { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2.5px solid #2b211a; background: #fff; flex: 0 0 44px; }
+.omokResFace.opp { border-color: #e8b25a; }
+.omokResFace canvas { width: 100%; height: 100%; display: block; }
+.omokResBadge { font-family: var(--disp); font-size: 18px; color: #B5482A; text-align: center; line-height: 1.25; word-break: keep-all; }
+.omokResSub { margin-top: 4px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--brown2); }
+.omokResRec { margin-top: 3px; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--brown3); }
+.omokResBtns { display: flex; gap: 8px; margin-top: 8px; }
+.omokResBtns .bigBtn { flex: 1 1 0; margin-top: 0; height: 48px; font-size: 15.5px; }
+
 </style>
 </head>
 <body>
@@ -1133,6 +1256,7 @@ body.room-visit #ui-room .slotDock { display: none; }
     <canvas id="minimap" width="148" height="148"></canvas>
   </div>
   <button id="btnMissions" class="missionBtn" aria-label="오늘의 미션과 출석 보상"><span class="mbIco">🎯</span><span class="mbLbl">미션</span><span class="dotBadge hidden" id="missionDot">0</span></button>
+  <button id="btnOmok" class="omokEntryBtn" aria-label="⚫⚪ 강아지 얼굴 오목"><span class="oeTxt">⚫⚪ 강아지 오목</span></button>
   <button id="btnEnterGame" class="enterBtn hidden" aria-label="미니게임 입장"></button>
   <button id="btnEmote" class="floatBtn emoteBtn" aria-label="광장 이모티콘 팝">😀 표정</button>
   <button id="btnWalkTime" class="floatBtn" aria-label="내 산책시간 정하기">🐕 내 산책시간</button>
@@ -1183,7 +1307,7 @@ body.room-visit #ui-room .slotDock { display: none; }
 <section id="ui-shop" class="hidden" aria-label="상점과 뽑기">
   <div class="shopScroll" id="shopScroll">
     <div class="shopHero">
-      <div class="demoBadge">🚧 상업화 베타 후보 v6.4 <small>실제 결제 없음</small></div>
+      <div class="demoBadge">🚧 상업화 베타 후보 v6.5 <small>실제 결제 없음</small></div>
       <h1>마을 상점<span>우리 강아지를 만나고 친구 강아지와 노는 디지털 마을 · 🦴 코인과 유료(출시 예정)는 분리</span></h1>
     </div>
 
@@ -1260,7 +1384,7 @@ body.room-visit #ui-room .slotDock { display: none; }
       </div>
     </div>
 
-    <p class="shopFoot">상업화 베타 후보 v6.4 (실제 결제 없음)<br>지금 누르는 건 모두 무료 체험이고 실제 결제는 없어요. 체험한 모습은 내 폰에만 저장돼요.<br>🔒 실시간 친구방에 들어갈 때만 이름·모습·위치가 친구에게 보여요 · 사진은 이 기기에서만 처리</p>
+    <p class="shopFoot">상업화 베타 후보 v6.5 (실제 결제 없음)<br>지금 누르는 건 모두 무료 체험이고 실제 결제는 없어요. 체험한 모습은 내 폰에만 저장돼요.<br>🔒 실시간 친구방에 들어갈 때만 이름·모습·위치가 친구에게 보여요 · 사진은 이 기기에서만 처리</p>
     <button class="infoChip shopInfoChip" id="btnInfoShop" aria-label="안내 · 개인정보 처리 안내와 데이터 삭제">ℹ️ 안내 · 개인정보</button>
   </div>
 </section>
@@ -1934,6 +2058,10 @@ V.sfx = (name) => {
   else if (name === 'super') { V.beep(784, 0.06, 'triangle', 0.055); V.beep(1046, 0.06, 'triangle', 0.055, 0.06); V.beep(1318, 0.14, 'triangle', 0.055, 0.12); }
   else if (name === 'tick') V.beep(880, 0.05, 'square', 0.035);
   else if (name === 'cheer') { V.beep(600, 0.05, 'triangle', 0.04); V.beep(760, 0.06, 'triangle', 0.04, 0.05); }
+  /* v6.5 오목 — 나무 돌 놓는 소리 · 승리/패배 부드러운 차임 (S.sound 끄면 V.beep 가 조용히 무시) */
+  else if (name === 'stone') { V.beep(340, 0.05, 'triangle', 0.055); V.beep(480, 0.035, 'sine', 0.03, 0.012); }
+  else if (name === 'omokwin') { V.beep(659, 0.13, 'triangle', 0.05); V.beep(784, 0.13, 'triangle', 0.05, 0.12); V.beep(988, 0.15, 'triangle', 0.05, 0.24); V.beep(1319, 0.32, 'triangle', 0.055, 0.37); }
+  else if (name === 'omoklose') { V.beep(523, 0.14, 'sine', 0.045); V.beep(440, 0.16, 'sine', 0.045, 0.14); V.beep(349, 0.24, 'sine', 0.04, 0.3); }
 };
 
 V.fmtTime = (ts) => {
@@ -4444,6 +4572,7 @@ const PLAZA = (() => {
       <p class="sheetSub fcTag" id="fcTag">${FC_TAG[c.type]}</p>
       <div class="fcActions">
         <button class="bigBtn mint" id="fcVisit">🏠 미니룸 놀러가기</button>
+        ${c.type === 'rt' ? '<button class="bigBtn" id="fcOmok">⚫⚪ 오목 한 판!</button>' : ''}
         <div class="btnRow">
           <button class="bigBtn ghost" id="fcGreet">👋 인사하기</button>
           <button class="bigBtn ghost" id="fcInfo">ℹ️ 정보</button>
@@ -4456,6 +4585,8 @@ const PLAZA = (() => {
     on('fcInfo', () => { const b = document.getElementById('fcInfoBox'); if (b) { b.classList.toggle('hidden'); V.sfx('tap'); } });
     on('fcGreet', () => { V.ui.closeModal(); greetFriend(fr); });
     on('fcVisit', () => { V.ui.closeModal(); visitFriend(fr); });
+    /* v6.5 실시간 친구 카드 → ⚫⚪ 강아지 얼굴 오목 한 판 (같은 ?room= 채널로 초대) */
+    on('fcOmok', () => { V.sfx('tap'); V.ui.closeModal(); if (typeof OMOK !== 'undefined') OMOK.open({ mode: 'rt', inviteId: c.peer.id }); });
     return c;
   }
   function greetFriend(fr) {
@@ -10830,6 +10961,8 @@ const MG = (() => {
   }
   function closeModal() {
     if (V.modal === 'invite-welcome') V.welcomeFriend = null;
+    /* v6.5: 오목 모달이 닫히면 진행 중인 실시간 판이면 상대에게 omok_leave 전송 + 상태 정리 */
+    if (V.modal === 'omok' && typeof OMOK !== 'undefined') OMOK.onModalClose();
     V.modal = null;
     if (modalRoot) modalRoot.classList.add('hidden');
     if (sheet) sheet.innerHTML = '';
@@ -11140,8 +11273,9 @@ const MG = (() => {
     frames++; acc += dt;
     if (acc >= 1) { V.fps = Math.round(frames / acc); frames = 0; acc = 0; }
     // v5.2: 모달/시트가 광장·방을 덮고 있으면 캔버스 렌더를 완전히 쉰다 (안 보이는 배경에 CPU/GPU 낭비 방지)
+    // v6.5: 오목 모달이 열려 있으면 광장 캔버스는 그대로 쉬고, 오목판만 OMOK.frame 으로 그린다 (+ RT keepalive)
     if (MG.active()) { MG.render(t, dt); }
-    else if (V.modal) { /* covered by sheet — skip scene render */ }
+    else if (V.modal) { if (V.modal === 'omok' && typeof OMOK !== 'undefined' && OMOK.active()) OMOK.frame(t, dt); }
     else if (S.tab === 'plaza') { V.ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); PLAZA.render(t, dt); }
     else if (S.tab === 'room') { V.ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); ROOM.render(t, dt); }
     srAcc += dt;
@@ -11176,7 +11310,7 @@ const MG = (() => {
       welcomeFriend: V.welcomeFriend || null,
       modal: V.modal, toast: V.toastText,
       v6: {
-        version: '6.4',
+        version: '6.5',
         flow: (typeof FLOW !== 'undefined' ? FLOW.state() : null),
         ret: (typeof RET !== 'undefined' ? RET.state() : null),
         cards: (typeof CARDS !== 'undefined' ? CARDS.state() : null),
@@ -11189,10 +11323,11 @@ const MG = (() => {
       },
       pills: V.pills(), billboard: V.billboard(), stats: Object.assign({}, V.stats),
       plaza: PLAZA.state(), room: ROOM.state(), shop: SHOP.state(), mg: MG.state(),
+      omok: (typeof OMOK !== 'undefined' ? OMOK.state() : null),
     };
   }
   window.__village = {
-    version: '6.4',
+    version: '6.5',
     state: fullState,
     inviteUrl: () => V.inviteUrl,
     inviteLink: () => (typeof INVITE !== 'undefined' ? INVITE.buildShare() : null),
@@ -11273,6 +11408,24 @@ const MG = (() => {
     rtVisitNote: (k) => (typeof RT !== 'undefined' && RT.sendVisitNote ? RT.sendVisitNote(k) : false),
     hoods: () => OPTIONS.hoods.map((h, i) => ({ i, id: h.id, name: h.name, emoji: h.emoji, grp: h.grp, pupCount: h.pups.length })),
     setHood: (i) => { const ok = V.setHoodIndex(i); if (ok) { if (typeof HOOD !== 'undefined') { HOOD.syncLabel(); if (V.modal === 'hood') HOOD.refresh(); } if (V.syncAll) V.syncAll(); } return ok; },
+    /* ── v6.5 ⚫⚪ 강아지 얼굴 오목 ── */
+    omok: {
+      open: (o) => (typeof OMOK !== 'undefined' ? OMOK.open(o || {}) : false),
+      close: () => (typeof OMOK !== 'undefined' ? OMOK.close() : false),
+      state: () => (typeof OMOK !== 'undefined' ? OMOK.state() : null),
+      cell: (x, y) => (typeof OMOK !== 'undefined' ? OMOK.cellScreen(x, y) : null),
+      startSolo: (k, d) => (typeof OMOK !== 'undefined' ? OMOK.startSolo(k, d) : false),
+      place: (x, y) => (typeof OMOK !== 'undefined' ? OMOK.place(x, y) : null),
+      invite: (id) => (typeof OMOK !== 'undefined' ? OMOK.invite(id) : false),
+      accept: () => (typeof OMOK !== 'undefined' ? OMOK.accept() : false),
+      decline: () => (typeof OMOK !== 'undefined' ? OMOK.decline() : false),
+      rematch: () => (typeof OMOK !== 'undefined' ? OMOK.rematch() : false),
+      quick: () => (typeof OMOK !== 'undefined' ? OMOK.toggleQuick() : false),
+      aiChoose: (bd, me, diff) => (typeof OMOK !== 'undefined' ? OMOK.aiChoose(bd, me, diff) : null),
+      _winFrom: (bd, x, y, c) => (typeof OMOK !== 'undefined' ? OMOK.winFrom(bd, x, y, c) : null),
+      _setBoard: (bd, turn) => (typeof OMOK !== 'undefined' ? OMOK.setBoard(bd, turn) : false),
+      _net: (name, p) => { if (typeof OMOK !== 'undefined') OMOK.onNet(name, p); },
+    },
   };
 
   async function boot() {
@@ -11282,6 +11435,7 @@ const MG = (() => {
       syncStamps: () => { if (typeof STAMPS !== 'undefined') { STAMPS.syncInvitedStamps(); updateMailCount(); } } };
     await V.loadAssets();
     PLAZA.init(); ROOM.init(); SHOP.init(); MG.init();
+    if (typeof OMOK !== 'undefined') OMOK.init();
     if (typeof HOOD !== 'undefined') HOOD.init();
     updateSlots(); updateSky();
     bindUI();
@@ -11571,7 +11725,7 @@ const INFO = (() => {
   function html() {
     return `
       <h2 class="sheetTitle" id="infoTitle">ℹ️ 안내 · 개인정보</h2>
-      <p class="sheetSub">우리집 강아지 마을 v6.4 상업화 베타 후보 이용 안내예요.</p>
+      <p class="sheetSub">우리집 강아지 마을 v6.5 상업화 베타 후보 이용 안내예요.</p>
 
       <div class="infoBlock" id="infoPrivacy">
         <h3>🔒 1. 개인정보 처리 안내</h3>
@@ -12019,6 +12173,9 @@ const RET = (() => {
       ${themeHtml()}
       <div class="secLabel">🏅 개인 최고 기록</div>
       <div class="bestBox" id="bestBox">${bestLine}</div>
+      <div class="secLabel">🎮 미니게임 한 판 더</div>
+      <button class="bigBtn mint" id="retOmokBtn">⚫⚪ 강아지 얼굴 오목</button>
+      <p class="omokRetNote">우리 강아지 얼굴이 오목돌! 친구 강아지(AI)와 혼자 두거나, 실시간 친구랑 1:1로 둘 수 있어요.</p>
       ${trophyHtml()}
       ${albumHtml()}
       <button class="bigBtn ghost" id="retClose">닫기</button>`;
@@ -12086,6 +12243,8 @@ const RET = (() => {
     }));
     const cb = $('retCompareBtn');
     if (cb) cb.addEventListener('click', () => { if (typeof CARDS !== 'undefined') CARDS.openCompare(); });
+    const ob = $('retOmokBtn');
+    if (ob) ob.addEventListener('click', () => { if (typeof OMOK !== 'undefined') OMOK.open({ mode: 'solo' }); });
     const gb = $('retGroupBtn');
     if (gb) gb.addEventListener('click', () => { if (typeof CARDS !== 'undefined') CARDS.openGroup(); });
     const rb = $('retRoomBtn');
@@ -13288,8 +13447,14 @@ const RT = (() => {
     if (ev === 'broadcast') {
       if (!pl || typeof pl !== 'object' || !pl.payload || typeof pl.payload !== 'object') return;
       const p = pl.payload;
-      if (p.id === clientId) return;
       const name = pl.event;
+      /* v6.5 강아지 얼굴 오목 — 같은 ?room= 채널의 전용 이벤트 (OMOK.onNet 으로 전달) */
+      if (name === 'omok_invite' || name === 'omok_accept' || name === 'omok_decline' || name === 'omok_move' || name === 'omok_reset' || name === 'omok_leave') {
+        if (p.from === clientId || p.id === clientId) return;
+        if (typeof OMOK !== 'undefined' && OMOK.onNet) OMOK.onNet(name, p);
+        return;
+      }
+      if (p.id === clientId) return;
       if (name === 'pos') onPos(p);
       else if (name === 'act') onAct(p);
       else if (name === 'hello') onHello(p);
@@ -13855,6 +14020,1253 @@ const RT = (() => {
     peers: () => peerList, sendHello: (f) => sendHello(f !== false), heartbeat,
     peerHead: (id) => (peers[id] ? peers[id].head : ''),
     cfg: sbCfg, wsUrl, shareLink, roomSnap: myRoomSnap,
+    /* ── v6.5 오목 연동 (같은 ?room= Broadcast 채널) ── */
+    me: () => clientId,
+    room: () => room,
+    roomInfo: () => ({ room, conn, joined, liveCount: liveCount() }),
+    peerInfo: (id) => peers[id] || null,
+    send: (name, payload) => sendBroadcast(name, Object.assign({ id: clientId }, payload || {})),
+    copy: copyText,
+  };
+})();
+
+
+/* ── 72-omok.js ── */
+/* ══════════════════════════════════════════════════════════════
+   ⚫⚪ v6.5 강아지 얼굴 오목 — 13×13 · 혼자(vs AI 강아지) / 실시간 친구 1:1
+   · 돌 = 실제 강아지 얼굴 (검은 팀 = #2b211a 다크 링 · 흰 팀 = #fffdf8 + 따뜻한 골드 림)
+   · 혼자: 마을 친구 강아지(토토·코코·두부·보리·구름) 맞수 · 순한맛 / 매운맛
+     매운맛 휴리스틱: 즉시 승리 → 즉시 차단 → 열린 4 → 열린 3 → 중앙 선호
+   · 실시간: 기존 ?room= Supabase Broadcast 채널 그대로 재사용 (새 DB 없음)
+     omok_invite · omok_accept · omok_decline · omok_move · omok_reset · omok_leave
+   · 두 번 탭 미리보기(기본) / ⚡ 한 번에 놓기 토글 · 마지막 수 글로우
+   · 5목 승리: 빛나는 승리 라인 + 색종이 + 부드러운 Web Audio 차임 (소리 끄기 존중)
+   · localStorage odv_omok_stats { wins, losses, draws, streak } · 승리 🦴 +15 · 비김/패 🦴 +5
+   · rAF 루프 추가 0 — 기존 main loop 의 OMOK.frame(t, dt) 으로만 그려요 (광장 캔버스는 정지)
+   ══════════════════════════════════════════════════════════════ */
+
+const OMOK = (() => {
+  const N = 13;
+  const B = 1, W = 2;
+  const AI_DELAY_MS = 420;
+  const INVITE_TIMEOUT_MS = 30000;
+  const PEER_GRACE_MS = 1500;
+  const DARK_RING = '#2b211a';
+  const LIGHT_RING = '#fffdf8';
+  const GOLD_RIM = '#e8b25a';
+  const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const inB = (x, y) => x >= 0 && x < N && y >= 0 && y < N;
+
+  function emptyBoard() {
+    const b = [];
+    for (let y = 0; y < N; y++) { const r = []; for (let x = 0; x < N; x++) r.push(0); b.push(r); }
+    return b;
+  }
+  function loadStats() {
+    let o = null;
+    try { o = JSON.parse(STORE.get('omok_stats', '') || 'null'); } catch (e) {}
+    const n = (v) => Math.max(0, parseInt(v, 10) || 0);
+    return { wins: n(o && o.wins), losses: n(o && o.losses), draws: n(o && o.draws), streak: n(o && o.streak) };
+  }
+  function saveStats(s) {
+    STORE.set('omok_stats', JSON.stringify({ wins: s.wins, losses: s.losses, draws: s.draws, streak: s.streak }));
+  }
+  function cleanId(s) { return (typeof s === 'string' && /^[A-Za-z0-9_-]{4,24}$/.test(s)) ? s : ''; }
+
+  /* ── runtime state ── */
+  const G = {
+    open: false, mode: 'solo', phase: 'idle',   // idle | invited_out | invited_in | playing | over
+    board: emptyBoard(), moves: [], turn: B, myColor: B, seq: 0,
+    lastMove: null, winLine: null, winner: null, endReason: '', winAt: 0,
+    aiKind: 'toto', aiDiff: 'spicy', aiDue: 0,
+    preview: null, hover: null, quick: STORE.get('omok_quick', '0') === '1',
+    stats: { wins: 0, losses: 0, draws: 0, streak: 0 },
+    peerId: '', peerName: '', peerLook: null,
+    inviteFrom: '', inviteName: '', inviteLook: null, invitedAt: 0,
+    peerLeftAt: 0, peerGone: false, reward: 0, result: null,
+    canvasCss: 0, dpr: 1, pad: 0, gap: 0, R: 0,
+    particles: [], netLog: [], lastMode: 'solo', lastPanelSig: '', lastPanelAt: 0,
+    roomRef: '', winPts: [],
+  };
+
+  function nlog(ev, extra) {
+    const o = Object.assign({ ev, t: Date.now() % 1000000 }, extra || {});
+    G.netLog.unshift(o);
+    if (G.netLog.length > 40) G.netLog.length = 40;
+  }
+  function stats() { return G.stats; }
+  function recordText() {
+    const s = G.stats;
+    let t = `${s.wins}승 ${s.losses}패 ${s.draws}무`;
+    if (s.streak > 1) t += ` · 🔥${s.streak}연승`;
+    return t;
+  }
+
+  /* ── looks ── */
+  function myInfo() {
+    const lk = V.playerLook();
+    return { name: V.playerName() || lk.name || '내 강아지', look: lk };
+  }
+  function peerObj(id) {
+    if (typeof RT === 'undefined' || !RT.peerInfo) return null;
+    try { return RT.peerInfo(id) || null; } catch (e) { return null; }
+  }
+  function oppInfo() {
+    if (G.mode === 'solo') {
+      const lk = V.friendLook(G.aiKind) || V.friendLook('coco');
+      return { name: lk.name || '친구', look: lk };
+    }
+    const p = peerObj(G.peerId);
+    if (p && p.look) return { name: p.name || G.peerName || '친구', look: p.look };
+    const lk = G.peerLook || V.friendLook('coco');
+    return { name: G.peerName || lk.name || '친구', look: lk };
+  }
+  function lookKey(look) {
+    if (!look) return 'none';
+    const src = (look.photoImg && look.photoImg.naturalWidth) ? (look.photoImg.src || '') : '';
+    return [look.kind || '', look.name || '', look.accent || '', look.photoMask || '', look.headCfg ? (look.headCfg.id || '') : '', src.length, src.slice(-18)].join('|');
+  }
+
+  /* ══════════ rules / engine ══════════ */
+  function winFrom(bd, x, y, color) {
+    for (let d = 0; d < 4; d++) {
+      const dx = DIRS[d][0], dy = DIRS[d][1];
+      const cells = [{ x, y }];
+      for (let s = -1; s <= 1; s += 2) {
+        let cx = x + dx * s, cy = y + dy * s;
+        while (inB(cx, cy) && bd[cy][cx] === color) { cells.push({ x: cx, y: cy }); cx += dx * s; cy += dy * s; }
+      }
+      if (cells.length >= 5) { cells.sort((a, b) => (a.x - b.x) || (a.y - b.y)); return cells; }
+    }
+    return null;
+  }
+  function resetBoard() {
+    G.board = emptyBoard(); G.moves = []; G.turn = B; G.seq = 0;
+    G.lastMove = null; G.winLine = null; G.winner = null; G.endReason = ''; G.winAt = 0;
+    G.preview = null; G.hover = null; G.aiDue = 0; G.particles = []; G.winPts = [];
+    G.peerLeftAt = 0; G.peerGone = false; G.reward = 0; G.result = null;
+  }
+  function applyMove(x, y, color, seq) {
+    if (!inB(x, y) || G.board[y][x] !== 0) return false;
+    G.board[y][x] = color;
+    const mv = { x, y, color, seq };
+    G.moves.push(mv); G.lastMove = mv; G.preview = null; G.seq = seq;
+    const wl = winFrom(G.board, x, y, color);
+    if (wl) { G.winLine = wl; endGame(color, 'five'); }
+    else if (G.moves.length >= N * N) { endGame('draw', 'draw'); }
+    else {
+      G.turn = 3 - color;
+      if (G.mode === 'solo' && G.turn !== G.myColor) G.aiDue = performance.now() + AI_DELAY_MS;
+    }
+    V.sfx('stone');
+    return true;
+  }
+  function endGame(winner, reason) {
+    G.phase = 'over'; G.winner = winner; G.endReason = reason; G.aiDue = 0;
+    if (reason === 'left') {
+      G.result = { badge: '🚪 상대가 나갔어요', sub: '기록은 그대로예요 · 친구에게 다시 초대해 보면 돼요', rec: recordText(), gain: 0, again: false, winner: null };
+      G.peerGone = true;
+      V.sfx('err');
+      syncDom();
+      return;
+    }
+    /* record + economy (한 판당 1회) */
+    const s = G.stats, st = stats();
+    const win = winner === G.myColor, draw = winner === 'draw';
+    if (draw) { st.draws++; st.streak = 0; }
+    else if (win) { st.wins++; st.streak = (st.streak > 0 ? st.streak : 0) + 1; }
+    else { st.losses++; st.streak = 0; }
+    saveStats(st);
+    const gain = win ? 15 : 5;
+    G.reward = gain;
+    V.addCoins(gain);
+    if (win) {
+      spawnWinFx();
+      V.sfx('omokwin');
+    } else if (draw) {
+      V.sfx('pop');
+    } else {
+      V.sfx('omoklose');
+    }
+    const me = myInfo(), op = oppInfo();
+    let badge, sub;
+    if (draw) { badge = '🤝 무승부!'; sub = `🦴 +${gain} · 169칸을 꽉 채웠어요!`; }
+    else if (win) { badge = `🏆 ${me.name} 승리!`; sub = `🦴 +${gain} · 이겼어요!${st.streak > 1 ? ` 🔥 ${st.streak}연승` : ''}`; }
+    else { badge = `🏆 ${op.name} 승리!`; sub = `🦴 +${gain} · 다음 판은 이겨요!`; }
+    G.result = { badge, sub, rec: recordText(), gain, again: !(G.mode === 'rt' && G.peerGone), winner };
+    syncDom();
+  }
+  function spawnWinFx() {
+    G.winAt = performance.now();
+    G.particles = [];
+    const cols = ['#FFD166', '#FF8FB4', '#7FD8FF', '#9BE38E', '#FFB27A', '#FFFFFF', '#C9A7FF'];
+    const wl = G.winLine || [{ x: 6, y: 6 }];
+    for (let i = 0; i < 84; i++) {
+      const c = wl[i % wl.length];
+      const p = cellCenter(c.x, c.y);
+      G.particles.push({
+        x: p.x + (Math.random() - 0.5) * 8, y: p.y + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 190, vy: -70 - Math.random() * 190, g: 250,
+        life: 0, max: 1.15 + Math.random() * 0.75, size: 2.6 + Math.random() * 3.6,
+        col: cols[i % cols.length], rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 11, shape: i % 3, delay: Math.random() * 0.12,
+      });
+    }
+  }
+
+  /* ══════════ AI (순한맛 / 매운맛) ══════════ */
+  function patternScore(cnt, opened, gapped) {
+    if (cnt >= 5) return 10000000;
+    let s;
+    if (cnt === 4) s = opened === 2 ? 1000000 : (opened === 1 ? 120000 : 0);
+    else if (cnt === 3) s = opened === 2 ? 12000 : (opened === 1 ? 1200 : 0);
+    else if (cnt === 2) s = opened === 2 ? 400 : (opened === 1 ? 60 : 0);
+    else s = opened === 2 ? 30 : (opened === 1 ? 6 : 0);
+    if (gapped) s = Math.round(s * 0.6);
+    return s;
+  }
+  function evalPointFor(bd, x, y, color) {
+    let total = 0;
+    for (let d = 0; d < 4; d++) {
+      const dx = DIRS[d][0], dy = DIRS[d][1];
+      let cnt = 1, openF = false, gapF = false, openB = false, gapB = false;
+      let cx = x + dx, cy = y + dy;
+      while (inB(cx, cy) && bd[cy][cx] === color) { cnt++; cx += dx; cy += dy; }
+      if (inB(cx, cy) && bd[cy][cx] === 0) {
+        openF = true;
+        if (inB(cx + dx, cy + dy) && bd[cy + dy][cx + dx] === color) { gapF = true; cnt++; }
+      }
+      cx = x - dx; cy = y - dy;
+      while (inB(cx, cy) && bd[cy][cx] === color) { cnt++; cx -= dx; cy -= dy; }
+      if (inB(cx, cy) && bd[cy][cx] === 0) {
+        openB = true;
+        if (inB(cx - dx, cy - dy) && bd[cy - dy][cx - dx] === color) { gapB = true; cnt++; }
+      }
+      total += patternScore(cnt, (openF ? 1 : 0) + (openB ? 1 : 0), gapF || gapB);
+    }
+    return total;
+  }
+  function candidates(bd) {
+    let any = false;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (bd[y][x]) any = true;
+    if (!any) return [{ x: 6, y: 6 }];
+    const seen = new Uint8Array(N * N), out = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (!bd[y][x]) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        if (Math.abs(dx) + Math.abs(dy) > 3) continue;
+        const nx = x + dx, ny = y + dy;
+        if (!inB(nx, ny) || bd[ny][nx]) continue;
+        const k = ny * N + nx;
+        if (seen[k]) continue;
+        seen[k] = 1; out.push({ x: nx, y: ny });
+      }
+    }
+    return out.length ? out : [{ x: 6, y: 6 }];
+  }
+  function centerBias(c) { return (6 - Math.max(Math.abs(c.x - 6), Math.abs(c.y - 6))) * 3; }
+  function aiChoose(bd, me, diff) {
+    const opp = 3 - me;
+    const cand = candidates(bd);
+    /* 1) 즉시 승리 */
+    for (const c of cand) if (evalPointFor(bd, c.x, c.y, me) >= 10000000) return c;
+    if (diff === 'spicy') {
+      /* 매운맛: 공격 점수 + 상대 위협 차단(0.92 배) + 중앙 선호 */
+      let best = null, bs = -Infinity;
+      for (const c of cand) {
+        const a = evalPointFor(bd, c.x, c.y, me);
+        const d = evalPointFor(bd, c.x, c.y, opp);
+        const s = a + d * 0.92 + centerBias(c) + Math.random() * 0.01;
+        if (s > bs) { bs = s; best = c; }
+      }
+      return best || { x: 6, y: 6 };
+    }
+    /* 순한맛: 공격 위주 + 약한 수비 + 넉넉한 무작위성 (가끔 큰 위협도 놓침) */
+    const scored = cand.map(c => {
+      const a = evalPointFor(bd, c.x, c.y, me);
+      const d = evalPointFor(bd, c.x, c.y, opp);
+      const def = Math.random() < 0.55 ? d * 0.32 : 0;
+      return { c, s: a + def + centerBias(c) * 0.5 + Math.random() * 900 };
+    });
+    scored.sort((p, q) => q.s - p.s);
+    const top = scored.slice(0, Math.min(3, scored.length));
+    const pick = top[Math.floor(Math.random() * top.length)];
+    return pick ? pick.c : cand[0];
+  }
+  function aiMove() {
+    if (G.phase !== 'playing' || G.mode !== 'solo' || G.turn === G.myColor) return null;
+    const c = aiChoose(G.board, G.turn, G.aiDiff);
+    if (!c) return null;
+    applyMove(c.x, c.y, G.turn, G.seq + 1);
+    return c;
+  }
+
+  /* ══════════ realtime (RT Broadcast) ══════════ */
+  function rtSend(name, payload) {
+    if (typeof RT === 'undefined' || !RT.send) return false;
+    const ok = RT.send(name, Object.assign({ from: RT.me ? RT.me() : '', name: myInfo().name }, payload || {}));
+    nlog('send:' + name, { ok });
+    return ok;
+  }
+  function rtInfo() {
+    if (typeof RT === 'undefined' || !RT.roomInfo) return { room: '', conn: 'idle', joined: false, liveCount: 1 };
+    try { return RT.roomInfo(); } catch (e) { return { room: '', conn: 'idle', joined: false, liveCount: 1 }; }
+  }
+  function invite(peerId) {
+    if (G.phase === 'playing' || G.phase === 'invited_out' || G.phase === 'invited_in') return false;
+    const id = cleanId(peerId);
+    if (!id) return false;
+    const info = rtInfo();
+    if (!info.room) { G.mode = 'rt'; G.phase = 'idle'; syncDom(); V.ui.toast('👥 먼저 실시간 친구방에 들어가 주세요'); return false; }
+    if (!info.joined) { G.mode = 'rt'; G.phase = 'idle'; syncDom(); V.ui.toast('🟠 친구방 연결을 기다리는 중이에요 — 잠시 후 다시!'); return false; }
+    const p = peerObj(id);
+    G.mode = 'rt'; G.peerId = id;
+    G.peerName = (p && p.name) || '친구';
+    G.peerLook = (p && p.look) || null;
+    G.phase = 'invited_out'; G.invitedAt = Date.now();
+    resetBoard();
+    const ok = rtSend('omok_invite', { ts: Date.now() });
+    syncDom();
+    if (ok) { V.sfx('pop'); V.ui.toast(`⚫⚪ ${G.peerName}에게 오목 초대를 보냈어요!`); }
+    else V.ui.toast('초대를 보내지 못했어요 — 연결을 확인해 주세요');
+    return ok;
+  }
+  function cancelInvite() {
+    if (G.phase !== 'invited_out') return false;
+    rtSend('omok_leave', { name: myInfo().name });
+    G.phase = 'idle'; G.peerId = ''; G.peerName = ''; G.peerLook = null;
+    V.sfx('tap'); syncDom();
+    return true;
+  }
+  function accept() {
+    if (G.phase !== 'invited_in') return false;
+    const from = G.inviteFrom;
+    G.mode = 'rt'; G.peerId = from; G.peerName = G.inviteName || '친구'; G.peerLook = G.inviteLook || null;
+    G.myColor = W;
+    resetBoard(); G.phase = 'playing'; G.turn = B;
+    rtSend('omok_accept', { name: myInfo().name });
+    V.sfx('happy');
+    V.ui.toast(`⚫⚪ 오목 시작! 내가 ⚪ 흰 돌이에요`);
+    syncDom();
+    return true;
+  }
+  function decline() {
+    if (G.phase !== 'invited_in') return false;
+    const from = G.inviteFrom;
+    rtSend('omok_decline', { to: from, reason: 'decline' });
+    G.phase = 'idle'; G.inviteFrom = ''; G.inviteName = ''; G.inviteLook = null;
+    V.sfx('tap'); V.ui.toast('오목 신청을 거절했어요');
+    syncDom();
+    return true;
+  }
+  function rematch() {
+    if (G.phase !== 'over') return false;
+    if (G.mode === 'solo') {
+      resetBoard(); G.phase = 'playing'; G.turn = B; G.myColor = B;
+      V.sfx('pop'); syncDom();
+      return true;
+    }
+    if (G.endReason === 'left' || G.peerGone) { V.ui.toast('상대가 없어요 — 친구에게 다시 초대해 보세요'); return false; }
+    /* 실시간: 색 교대 (진 쪽이 다음 판 검은 돌 선공) */
+    G.myColor = 3 - G.myColor;
+    resetBoard(); G.phase = 'playing'; G.turn = B;
+    rtSend('omok_reset', { rematch: true });
+    V.sfx('pop'); V.ui.toast('🔄 한 판 더! 색이 바뀌었어요');
+    syncDom();
+    return true;
+  }
+  function rtPlace(x, y) {
+    if (G.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (G.turn !== G.myColor) return { ok: false, reason: 'not_your_turn' };
+    if (G.board[y][x] !== 0) return { ok: false, reason: 'occupied' };
+    const seq = G.seq + 1;
+    applyMove(x, y, G.myColor, seq);
+    rtSend('omok_move', { x, y, color: G.myColor, seq });
+    return { ok: true, x, y, seq };
+  }
+  function onNet(name, p) {
+    try {
+      if (!p || typeof p !== 'object') return;
+      const from = cleanId(p.from) || cleanId(p.id);
+      if (!from) return;
+      if (typeof RT !== 'undefined' && RT.me && from === RT.me()) return;
+      if (name === 'omok_invite') return onInvite(from, p);
+      if (name === 'omok_accept') return onAccept(from, p);
+      if (name === 'omok_decline') return onDecline(from, p);
+      if (name === 'omok_move') return onMove(from, p);
+      if (name === 'omok_reset') return onReset(from, p);
+      if (name === 'omok_leave') return onLeave(from, p);
+    } catch (e) { nlog('err:' + name, { err: String(e && e.message || e) }); }
+  }
+  function onInvite(from, p) {
+    nlog('recv:omok_invite', { from });
+    const nm = V.cleanInviteName(p.name) || '';
+    const po = peerObj(from);
+    const name = nm || (po && po.name) || '친구';
+    if (G.open && (G.phase === 'playing' || G.phase === 'invited_out' || G.phase === 'invited_in')) {
+      rtSend('omok_decline', { to: from, reason: 'busy' });
+      nlog('ignore:busy', { from });
+      return;
+    }
+    G.open = true; G.mode = 'rt'; G.lastMode = 'rt';
+    G.phase = 'invited_in'; G.inviteFrom = from; G.inviteName = name;
+    G.inviteLook = (po && po.look) || G.inviteLook || null;
+    resetBoard();
+    V.ui.openModal(shellHtml(), { name: 'omok' });
+    bindRoot();
+    syncDom();
+    V.sfx('pop');
+    V.ui.toast(`⚫⚪ ${name} 강아지가 오목을 신청했어요!`);
+  }
+  function onAccept(from, p) {
+    nlog('recv:omok_accept', { from });
+    if (G.mode === 'rt' && G.phase === 'invited_out' && from === G.peerId) {
+      const po = peerObj(from);
+      if (po) { G.peerName = po.name || G.peerName; G.peerLook = po.look || G.peerLook; }
+      G.myColor = B;   // 초대한 사람 = 검은 돌 선공
+      resetBoard(); G.phase = 'playing'; G.turn = B;
+      V.sfx('happy');
+      V.ui.toast(`⚫⚪ ${G.peerName} 수락! 내가 ⚫ 검은 돌 · 먼저 놓으세요!`);
+      syncDom();
+    } else if (G.open && G.mode === 'rt' && G.phase !== 'playing' && G.phase !== 'invited_in') {
+      rtSend('omok_decline', { to: from, reason: 'cancel' });
+    }
+  }
+  function onDecline(from, p) {
+    nlog('recv:omok_decline', { from, reason: p.reason || '' });
+    if (G.mode !== 'rt' || from !== G.peerId) return;
+    if (G.phase === 'invited_out') {
+      G.phase = 'idle'; G.peerId = ''; G.peerName = ''; G.peerLook = null;
+      V.sfx('err');
+      V.ui.toast(p.reason === 'busy' ? '지금 상대가 다른 판 중이에요 😅' : '상대가 이번엔 사양했어요 😅');
+      syncDom();
+    } else if (G.phase === 'invited_in' && G.inviteFrom === from) {
+      G.phase = 'idle'; G.inviteFrom = ''; G.inviteName = '';
+      V.ui.toast('초대가 취소됐어요'); syncDom();
+    }
+  }
+  function onMove(from, p) {
+    const x = parseInt(p.x, 10), y = parseInt(p.y, 10), color = parseInt(p.color, 10), seq = parseInt(p.seq, 10);
+    const res = { from, x, y, color, seq };
+    if (G.mode !== 'rt' || !G.open) { nlog('ignore:no_game', res); return; }
+    if (from !== G.peerId) { nlog('ignore:other_peer', res); return; }
+    if (G.phase !== 'playing') { nlog('ignore:not_playing', res); return; }
+    if (!inB(x, y)) { nlog('ignore:bounds', res); return; }
+    if (color !== 3 - G.myColor || color !== G.turn) { nlog('ignore:turn', res); return; }
+    if (seq !== G.seq + 1) { nlog('ignore:seq', res); return; }
+    if (G.board[y][x] !== 0) { nlog('ignore:occupied', res); return; }
+    nlog('apply:move', res);
+    applyMove(x, y, color, seq);
+  }
+  function onReset(from, p) {
+    nlog('recv:omok_reset', { from });
+    if (G.mode !== 'rt' || from !== G.peerId) return;
+    if (G.phase !== 'over') { nlog('ignore:reset_phase', { phase: G.phase }); return; }
+    if (G.endReason === 'left') return;
+    G.myColor = 3 - G.myColor;
+    resetBoard(); G.phase = 'playing'; G.turn = B;
+    V.sfx('pop'); V.ui.toast('🔄 한 판 더! 색이 바뀌었어요');
+    syncDom();
+  }
+  function onLeave(from, p) {
+    nlog('recv:omok_leave', { from });
+    if (G.mode !== 'rt' || from !== G.peerId) return;
+    if (G.phase === 'playing') {
+      endGame(null, 'left');
+      V.ui.toast('🚪 상대 강아지가 나갔어요');
+    } else if (G.phase === 'invited_out') {
+      G.phase = 'idle'; G.peerId = ''; G.peerName = '';
+      G.peerGone = true; G.inviteFrom = ''; G.inviteName = '';
+      V.ui.toast('초대가 취소됐어요');
+      syncDom();
+    } else if (G.phase === 'invited_in') {
+      /* 무시 — 내가 거절/수락 결정 */
+    } else if (G.phase === 'over') {
+      G.peerGone = true;
+      if (G.result) { G.result.again = false; renderResult(); }
+      V.ui.toast('상대가 오목을 나갔어요');
+    }
+  }
+  function peerVanished() {
+    G.peerLeftAt = 0;
+    if (G.phase === 'playing') { endGame(null, 'left'); V.ui.toast('🚪 상대 강아지가 나갔어요'); }
+    else if (G.phase === 'invited_out') { G.phase = 'idle'; G.peerId = ''; G.peerGone = true; syncDom(); V.ui.toast('상대가 방을 나갔어요'); }
+    else if (G.phase === 'over') { G.peerGone = true; if (G.result) { G.result.again = false; renderResult(); } }
+  }
+
+  /* ══════════ setup / DOM ══════════ */
+  function shellHtml() {
+    return `<div id="omokRoot" class="omokRoot">
+      <h2 class="sheetTitle" id="omokTitle">⚫⚪ 강아지 얼굴 오목</h2>
+      <p class="sheetSub" id="omokSub">우리 강아지 얼굴이 오목돌! 13×13 판에서 먼저 <b>5개</b>를 이어 보세요.</p>
+      <div class="omokTabs" id="omokTabs" role="tablist" aria-label="오목 모드">
+        <button class="omokTab" id="omokTabSolo" data-omode="solo" data-omok="tab-solo" role="tab">🤖 혼자 하기</button>
+        <button class="omokTab" id="omokTabRt" data-omode="rt" data-omok="tab-rt" role="tab">👥 친구랑 1:1</button>
+      </div>
+      <div class="omokSetup" id="omokSetup"></div>
+      <div class="omokGame hidden" id="omokGame">
+        <div class="omokVs" id="omokVs">
+          <div class="omokSide me" id="omokSideMe"><canvas class="omokFace" id="omokFaceMe" width="96" height="96"></canvas><div class="omokWho"><b id="omokNameMe">나</b><small id="omokRoleMe">⚫ 검은 돌</small></div></div>
+          <div class="omokTurn" id="omokTurn">내 차례!</div>
+          <div class="omokSide opp" id="omokSideOpp"><div class="omokWho"><b id="omokNameOpp">토토</b><small id="omokRoleOpp">⚪ 흰 돌</small></div><canvas class="omokFace" id="omokFaceOpp" width="96" height="96"></canvas></div>
+        </div>
+        <div class="omokBoardWrap" id="omokBoardWrap"><canvas id="omokCanvas" aria-label="강아지 얼굴 오목판 13 곱하기 13"></canvas></div>
+        <div class="omokBar" id="omokBar">
+          <button class="omokMiniBtn" id="omokQuick" data-omok="quick" aria-pressed="false">👆 두 번 탭 확인</button>
+          <span class="omokRecord" id="omokRecord">0승 0패 0무</span>
+        </div>
+      </div>
+      <div class="omokResultCard hidden" id="omokResult"></div>
+    </div>`;
+  }
+  function setupHtml() {
+    const s = G.stats;
+    if (G.mode === 'solo') {
+      const kinds = V.friendKinds();
+      if (!kinds.includes(G.aiKind)) G.aiKind = kinds[0];
+      const chips = kinds.map(k => {
+        const lk = V.friendLook(k);
+        return `<button class="omokAiChip ${k === G.aiKind ? 'sel' : ''}" id="omokAi-${k}" data-omok="pick-ai" data-kind="${k}" aria-pressed="${k === G.aiKind}"><canvas class="omokAiFace" width="64" height="64" data-face="${k}"></canvas><span>${esc(lk.name)}</span></button>`;
+      }).join('');
+      return `
+        <div class="omokSec">맞수 강아지 고르기</div>
+        <div class="omokAiRow" id="omokAiRow">${chips}</div>
+        <div class="omokSec">난이도</div>
+        <div class="omokDiffRow" id="omokDiffRow" role="group" aria-label="AI 난이도">
+          <button class="omokDiff ${G.aiDiff === 'mild' ? 'sel' : ''}" id="omokDiffMild" data-omok="pick-diff" data-diff="mild" aria-pressed="${G.aiDiff === 'mild'}">🍬 순한맛<small>천천히 · 입문용</small></button>
+          <button class="omokDiff ${G.aiDiff === 'spicy' ? 'sel' : ''}" id="omokDiffSpicy" data-omok="pick-diff" data-diff="spicy" aria-pressed="${G.aiDiff === 'spicy'}">🌶️ 매운맛<small>막을 건 막아요</small></button>
+        </div>
+        <button class="bigBtn" id="omokStart" data-omok="start-solo">⚫⚪ ${esc(V.friendLook(G.aiKind).name)}랑 한 판 시작!</button>
+        <div class="omokRecordLine" id="omokRecordLine">전적 ${esc(recordText())} · 이기면 🦴 +15 · 지거나 비기면 🦴 +5</div>`;
+    }
+    return rtPanelHtml();
+  }
+  function rtPanelHtml() {
+    if (G.phase === 'invited_out') {
+      return `<div class="omokWaitCard" id="omokWaitOut">
+        <div class="omokWaitIco">⏳</div>
+        <b>${esc(G.peerName)} 강아지에게 초대를 보냈어요</b>
+        <p>상대가 <b>수락</b>을 누르면 바로 시작해요.<br>상대 화면에도 초대 카드가 떠요!</p>
+        <button class="bigBtn ghost" id="omokCancelInvite" data-omok="cancel-invite">초대 취소</button>
+      </div>`;
+    }
+    if (G.phase === 'invited_in') {
+      return `<div class="omokInviteCard" id="omokInviteIn">
+        <canvas class="omokInviteFace" id="omokInviteFace" width="112" height="112"></canvas>
+        <b>🐶 ${esc(G.inviteName)} 강아지가 오목 한 판 어때요?</b>
+        <p>수락하면 내가 <b>⚪ 흰 돌</b>, ${esc(G.inviteName)} 강아지가 <b>⚫ 검은 돌</b>로 먼저 놓아요.</p>
+        <div class="omokInviteBtns">
+          <button class="bigBtn mint" id="omokAccept" data-omok="accept">수락하고 시작!</button>
+          <button class="bigBtn ghost" id="omokDecline" data-omok="decline">거절</button>
+        </div>
+      </div>`;
+    }
+    if (typeof RT === 'undefined') return '<div class="omokRtNote">실시간 기능을 쓸 수 없어요.</div>';
+    const info = rtInfo();
+    if (!info.room) {
+      return `<div class="omokRtBox" id="omokRtNoRoom">
+        <b>👥 친구랑 1:1 오목</b>
+        <p>친구와 오목을 두려면 먼저 <b>실시간 친구방</b>이 필요해요.<br>방을 만들면 <b>초대 링크(?room=코드)</b>가 복사돼요 — 친구에게 보내고 같이 둬요!</p>
+        <button class="bigBtn mint" id="omokRtCreate" data-omok="rt-create">🔗 실시간 친구방 만들기 (초대 링크 복사)</button>
+        <div class="omokJoinRow">
+          <input class="rtInput" id="omokRtCode" maxlength="10" placeholder="친구방 코드" aria-label="친구방 코드" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="rtJoinBtn" id="omokRtJoin" data-omok="rt-join">참가</button>
+        </div>
+        <div class="omokRtNote">기존 마을 광장의 <b>?room=코드</b> 실시간 채널을 그대로 써요 · 새 서버 없음</div>
+      </div>`;
+    }
+    const link = RT.shareLink ? RT.shareLink(info.room) : '';
+    const peers = RT.peers ? RT.peers() : [];
+    const chat = peers.length
+      ? peers.map(p => `<button class="omokPeerBtn" id="omokInvite-${esc(p.id)}" data-omok="invite-peer" data-peer="${esc(p.id)}"><span>🐶 ${esc(p.name)}</span><em>오목 신청 ⚫⚪</em></button>`).join('')
+      : '<div class="omokRtNote">아직 방에 다른 친구가 없어요 — 초대 링크를 보내 친구를 불러 주세요!</div>';
+    const stt = info.conn === 'joined' ? `🟢 연결됨 · ${info.liveCount}명` : (info.conn === 'connecting' ? '🟡 연결 중…' : (info.conn === 'reconnecting' ? '🟠 다시 연결 중…' : (info.conn === 'error' ? '🔴 연결 실패' : '⚪ 오프라인')));
+    return `<div class="omokRtBox on" id="omokRtRoom" data-state="${esc(info.conn)}">
+      <div class="omokRoomRow"><span>방 코드</span><b id="omokRoomCode">${esc(info.room)}</b><em id="omokRtStat">${esc(stt)}</em></div>
+      <div class="omokLinkRow"><input class="rtInput rtLinkInput" id="omokLinkInput" readonly aria-label="친구방 초대 링크" value="${esc(link)}"><button class="rtJoinBtn" id="omokCopyLink" data-omok="rt-copy">복사</button></div>
+      <div class="omokPeerList" id="omokPeerList">${chat}</div>
+      <div class="omokRtNote">광장에서 친구 강아지를 콕 탭 → <b>⚫⚪ 오목 한 판!</b> 로도 초대할 수 있어요.</div>
+      <div class="omokRtFoot"><button class="rtJoinBtn ghost" id="omokShareLink" data-omok="rt-share">📤 링크 공유</button><button class="rtJoinBtn danger" id="omokLeaveRoom" data-omok="rt-leave">방 나가기</button></div>
+    </div>`;
+  }
+  function refreshSetup() {
+    const box = document.getElementById('omokSetup'); if (!box) return;
+    const prevCode = (function () { const i = document.getElementById('omokRtCode'); return i ? i.value : ''; })();
+    box.innerHTML = setupHtml();
+    if (prevCode) { const i = document.getElementById('omokRtCode'); if (i) i.value = prevCode; }
+    drawSetupFaces();
+    bindSetupInputs();
+  }
+  function bindSetupInputs() {
+    const inp = document.getElementById('omokRtCode');
+    if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = document.getElementById('omokRtJoin'); if (b) b.click(); } });
+  }
+  function drawFaceInto(cv, look) {
+    if (!cv) return;
+    try {
+      const L = cv.width / 2;      // logical CSS size (attr 는 2x)
+      const g = cv.getContext('2d');
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, L, L);
+      DOG.drawHeadPortrait(g, L / 2, L / 2, L / 2 - 2, 0, look || { kind: 'coco' });
+    } catch (e) {}
+  }
+  function drawSetupFaces() {
+    const box = document.getElementById('omokSetup'); if (!box) return;
+    box.querySelectorAll('canvas[data-face]').forEach(cv => drawFaceInto(cv, V.friendLook(cv.dataset.face)));
+    const iv = document.getElementById('omokInviteFace');
+    if (iv) drawFaceInto(iv, G.inviteLook || V.friendLook('coco'));
+  }
+  function drawFaceCanvases() {
+    const me = myInfo(), op = oppInfo();
+    drawFaceInto(document.getElementById('omokFaceMe'), me.look);
+    drawFaceInto(document.getElementById('omokFaceOpp'), op.look);
+  }
+  function setText(id, t) { const el = document.getElementById(id); if (el && el.textContent !== t) el.textContent = t; }
+
+  let lastTurnTxt = '';
+  function updateTurnText() {
+    let t = '';
+    if (G.phase === 'playing') {
+      if (G.mode === 'solo') t = G.turn === G.myColor ? '🎯 내 차례!' : `🐶 ${oppInfo().name} 생각 중…`;
+      else {
+        const info = rtInfo();
+        if (info.conn === 'reconnecting') t = '🟠 다시 연결 중…';
+        else if (info.conn === 'error' || info.conn === 'offline') t = '🔴 연결이 끊겼어요';
+        else t = G.turn === G.myColor ? '🎯 내 차례!' : `🐶 ${oppInfo().name} 차례…`;
+      }
+    } else if (G.phase === 'over') t = '게임 끝!';
+    if (t !== lastTurnTxt) {
+      lastTurnTxt = t;
+      setText('omokTurn', t);
+      const te = document.getElementById('omokTurn'); if (te) te.dataset.mine = (G.phase === 'playing' && G.turn === G.myColor) ? '1' : '0';
+    }
+    const tm = G.phase === 'playing' && G.turn === G.myColor;
+    const sm = document.getElementById('omokSideMe'), so = document.getElementById('omokSideOpp');
+    if (sm) sm.classList.toggle('turn', !!tm);
+    if (so) so.classList.toggle('turn', G.phase === 'playing' && !tm);
+  }
+  function renderResult() {
+    const box = document.getElementById('omokResult'); if (!box) return;
+    if (G.phase !== 'over' || !G.result) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+    const r = G.result;
+    const me = myInfo(), op = oppInfo();
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div class="omokResTop">
+        <div class="omokResFace me"><canvas width="96" height="96" data-rface="me"></canvas></div>
+        <div class="omokResBadge" id="omokResBadge">${esc(r.badge)}</div>
+        <div class="omokResFace opp"><canvas width="96" height="96" data-rface="opp"></canvas></div>
+      </div>
+      <div class="omokResSub" id="omokResSub">${esc(r.sub)}</div>
+      <div class="omokResRec" id="omokResRec">전적 ${esc(r.rec)}</div>
+      <div class="omokResBtns">
+        ${r.again ? '<button class="bigBtn" id="omokAgain" data-omok="again">한 판 더!</button>' : ''}
+        <button class="bigBtn ghost" id="omokCloseBtn" data-omok="close">닫기</button>
+      </div>`;
+    drawFaceInto(box.querySelector('[data-rface="me"]'), me.look);
+    drawFaceInto(box.querySelector('[data-rface="opp"]'), op.look);
+  }
+  function syncDom() {
+    if (!G.open) return;
+    const root = document.getElementById('omokRoot'); if (!root) return;
+    const idle = G.phase === 'idle';
+    ['solo', 'rt'].forEach(m => {
+      const b = document.getElementById(m === 'solo' ? 'omokTabSolo' : 'omokTabRt');
+      if (!b) return;
+      b.classList.toggle('sel', G.mode === m);
+      b.setAttribute('aria-selected', G.mode === m ? 'true' : 'false');
+      b.disabled = !idle;
+    });
+    const showSetup = idle || G.phase === 'invited_out' || G.phase === 'invited_in';
+    const setup = document.getElementById('omokSetup');
+    if (setup) {
+      setup.classList.toggle('hidden', !showSetup);
+      if (showSetup) refreshSetup();
+    }
+    const game = document.getElementById('omokGame');
+    const showGame = G.phase === 'playing' || G.phase === 'over';
+    root.classList.toggle('ingame', showGame);
+    if (game) game.classList.toggle('hidden', !showGame);
+    const bar = document.getElementById('omokBar');
+    if (bar) bar.classList.toggle('hidden', G.phase !== 'playing');
+    const qb = document.getElementById('omokQuick');
+    if (qb) {
+      const label = G.quick ? '⚡ 한 번에 놓기' : '👆 두 번 탭 확인';
+      if (qb.textContent !== label) qb.textContent = label;
+      qb.setAttribute('aria-pressed', G.quick ? 'true' : 'false');
+      qb.classList.toggle('on', G.quick);
+    }
+    setText('omokRecord', recordText());
+    if (showGame) {
+      const me = myInfo(), op = oppInfo();
+      setText('omokNameMe', me.name); setText('omokNameOpp', op.name);
+      setText('omokRoleMe', (G.myColor === B ? '⚫ 검은 돌 · 나' : '⚪ 흰 돌 · 나'));
+      const oppRole = G.myColor === B ? '⚪ 흰 돌' : '⚫ 검은 돌';
+      setText('omokRoleOpp', oppRole + ' · ' + (G.mode === 'solo' ? (G.aiDiff === 'spicy' ? '🌶️ 매운맛' : '🍬 순한맛') : '친구'));
+      drawFaceCanvases();
+      resizeBoard();
+      lastTurnTxt = '';
+      updateTurnText();
+    }
+    renderResult();
+  }
+
+  /* ══════════ board geometry / sprites ══════════ */
+  let boardCv = null, boardKey = '';
+  const spriteCache = new Map();
+  function resizeBoard() {
+    const wrap = document.getElementById('omokBoardWrap'); const cv = document.getElementById('omokCanvas');
+    if (!wrap || !cv) return;
+    if (wrap.classList.contains('hidden') || wrap.clientWidth <= 0) return;
+    const w = Math.round(wrap.clientWidth * 10) / 10;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (Math.abs(G.canvasCss - w) < 0.4 && G.dpr === dpr && cv.width === Math.round(w * dpr)) return;
+    G.canvasCss = w; G.dpr = dpr;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
+    cv.style.width = w + 'px'; cv.style.height = w + 'px';
+    G.pad = Math.max(10, Math.round(w * 0.03 * 10) / 10);
+    G.gap = (w - 2 * G.pad) / (N - 1);
+    G.R = G.gap * 0.46;
+    boardCv = null; boardKey = '';
+    spriteCache.clear();
+  }
+  function cellCenter(x, y) { return { x: G.pad + x * G.gap, y: G.pad + y * G.gap }; }
+  function cellScreen(x, y) {
+    const cv = document.getElementById('omokCanvas');
+    if (!cv || !G.gap) return null;
+    const r = cv.getBoundingClientRect();
+    const c = cellCenter(x, y);
+    return { x: r.left + c.x, y: r.top + c.y, size: r.width, gap: G.gap };
+  }
+  function cellAt(lx, ly) {
+    if (!G.gap) return null;
+    const gx = Math.round((lx - G.pad) / G.gap), gy = Math.round((ly - G.pad) / G.gap);
+    if (!inB(gx, gy)) return null;
+    const c = cellCenter(gx, gy);
+    if (Math.hypot(lx - c.x, ly - c.y) > G.gap * 0.86) return null;
+    return { x: gx, y: gy };
+  }
+  function roundRect(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+    g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+    g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+    g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r);
+    g.closePath();
+  }
+  function buildBoardCache() {
+    const Wd = G.canvasCss, dpr = G.dpr;
+    if (Wd <= 0) return;
+    boardKey = Wd + '|' + dpr;
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(Wd * dpr); cv.height = cv.width;
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rad = Math.min(22, Wd * 0.06);
+    roundRect(g, 0.5, 0.5, Wd - 1, Wd - 1, rad);
+    const grad = g.createLinearGradient(0, 0, Wd * 0.35, Wd);
+    grad.addColorStop(0, '#F6DDAF'); grad.addColorStop(0.45, '#ECC792'); grad.addColorStop(1, '#DDAE74');
+    g.fillStyle = grad; g.fill();
+    g.save(); roundRect(g, 0.5, 0.5, Wd - 1, Wd - 1, rad); g.clip();
+    /* wood grain — 결정적(시드 고정) */
+    const rnd = rng(2026065);
+    for (let i = 0; i < 26; i++) {
+      const y0 = rnd() * Wd, amp = 1.5 + rnd() * 3.2, wl = Wd * (0.45 + rnd() * 0.6), ph = rnd() * 6.28;
+      g.beginPath();
+      for (let x = -4; x <= Wd + 4; x += 10) {
+        const y = y0 + Math.sin(x / wl * 6.28 + ph) * amp + Math.sin(x / 37 + ph * 2) * 1.1;
+        if (x === -4) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.strokeStyle = i % 3 === 0 ? 'rgba(150,98,52,0.13)' : 'rgba(150,98,52,0.07)';
+      g.lineWidth = 0.8 + rnd() * 1.2;
+      g.stroke();
+    }
+    for (let k = 0; k < 2; k++) {
+      const kx = Wd * (0.14 + rnd() * 0.72), ky = Wd * (0.14 + rnd() * 0.72);
+      for (let rr = 1; rr <= 3; rr++) { g.beginPath(); g.ellipse(kx, ky, rr * 2.4, rr * 1.5, 0.5, 0, TAU); g.strokeStyle = 'rgba(140,90,48,0.10)'; g.lineWidth = 1; g.stroke(); }
+    }
+    const vg = g.createRadialGradient(Wd / 2, Wd / 2, Wd * 0.32, Wd / 2, Wd / 2, Wd * 0.74);
+    vg.addColorStop(0, 'rgba(120,70,30,0)'); vg.addColorStop(1, 'rgba(120,70,30,0.17)');
+    g.fillStyle = vg; g.fillRect(0, 0, Wd, Wd);
+    g.restore();
+    roundRect(g, 1, 1, Wd - 2, Wd - 2, rad - 1);
+    g.strokeStyle = 'rgba(110,70,38,.48)'; g.lineWidth = 2; g.stroke();
+    roundRect(g, 4, 4, Wd - 8, Wd - 8, Math.max(4, rad - 3));
+    g.strokeStyle = 'rgba(255,246,224,.42)'; g.lineWidth = 1; g.stroke();
+    /* grid */
+    const p0 = G.pad, p1 = G.pad + (N - 1) * G.gap;
+    g.strokeStyle = 'rgba(88,56,34,.42)'; g.lineWidth = 1;
+    for (let i = 0; i < N; i++) {
+      const q = Math.round((G.pad + i * G.gap) * 2) / 2;
+      g.beginPath(); g.moveTo(p0, q); g.lineTo(p1, q); g.stroke();
+      g.beginPath(); g.moveTo(q, p0); g.lineTo(q, p1); g.stroke();
+    }
+    g.strokeStyle = 'rgba(88,56,34,.62)'; g.lineWidth = 1.6;
+    g.strokeRect(p0, p0, p1 - p0, p1 - p0);
+    /* 5 star points (화점) */
+    for (const s of [[3, 3], [9, 3], [6, 6], [3, 9], [9, 9]]) {
+      const c = cellCenter(s[0], s[1]);
+      g.beginPath(); g.arc(c.x, c.y, Math.max(2.6, G.gap * 0.11), 0, TAU);
+      g.fillStyle = 'rgba(88,56,34,.68)'; g.fill();
+    }
+    boardCv = cv;
+  }
+  function stoneSprite(look, color) {
+    const key = lookKey(look) + '|' + color + '|' + G.R.toFixed(2) + '|' + G.dpr;
+    const hit = spriteCache.get(key);
+    if (hit) return hit;
+    const R = G.R, dpr = G.dpr;
+    const m = Math.max(2.5, R * 0.24);
+    const cssSize = (R + m) * 2;
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(cssSize * dpr); cv.height = cv.width;
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const c = cssSize / 2;
+    /* soft contact shadow */
+    g.beginPath(); g.ellipse(c, c + R * 0.16, R * 0.98, R * 0.9, 0, 0, TAU);
+    g.fillStyle = 'rgba(60,38,20,0.26)'; g.fill();
+    if (color === B) {
+      /* 검은 팀 — 다크 에스프레소 링 (#2b211a) */
+      g.beginPath(); g.arc(c, c, R, 0, TAU); g.fillStyle = DARK_RING; g.fill();
+      g.lineWidth = Math.max(1, R * 0.1); g.strokeStyle = '#17100b'; g.stroke();
+      g.beginPath(); g.arc(c, c, R * 0.9, Math.PI * 1.08, Math.PI * 1.46);
+      g.strokeStyle = 'rgba(255,255,255,.24)'; g.lineWidth = Math.max(1, R * 0.11); g.stroke();
+    } else {
+      /* 흰 팀 — 크림/화이트 링 (#fffdf8) + 따뜻한 골드 림 */
+      g.beginPath(); g.arc(c, c, R, 0, TAU); g.fillStyle = LIGHT_RING; g.fill();
+      g.lineWidth = Math.max(1.4, R * 0.17); g.strokeStyle = GOLD_RIM; g.stroke();
+      g.beginPath(); g.arc(c, c, R * 0.84, 0, TAU); g.strokeStyle = 'rgba(210,160,80,.28)'; g.lineWidth = 1; g.stroke();
+    }
+    const Rin = R * 0.75;
+    g.save(); g.beginPath(); g.arc(c, c, Rin, 0, TAU); g.clip();
+    try { DOG.drawHeadPortrait(g, c, c, Rin, 0, look || { kind: 'coco' }); } catch (e) {}
+    g.restore();
+    g.beginPath(); g.arc(c, c, Rin, 0, TAU);
+    g.strokeStyle = color === B ? 'rgba(43,33,26,.6)' : 'rgba(232,178,90,.6)'; g.lineWidth = 1; g.stroke();
+    const sp = { cv, cssSize };
+    spriteCache.set(key, sp);
+    if (spriteCache.size > 90) { const k0 = spriteCache.keys().next().value; spriteCache.delete(k0); }
+    return sp;
+  }
+
+  /* ══════════ board render (per frame from main loop) ══════════ */
+  function sparkleShape(ctx, x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4, rr = (i % 2 === 0) ? r : r * 0.34;
+      const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  function drawReticle(ctx, x, y, t, strong) {
+    const r = G.R + 4.4, len = Math.max(5, G.R * 0.5);
+    ctx.save();
+    ctx.strokeStyle = strong ? '#FF7A4D' : 'rgba(255,122,77,.72)';
+    ctx.lineWidth = strong ? 2.6 : 2; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(x + sx * r, y + sy * (r - len)); ctx.lineTo(x + sx * r, y + sy * r); ctx.lineTo(x + sx * (r - len), y + sy * r);
+      ctx.stroke();
+    }
+    if (strong) {
+      const a = 0.5 + 0.4 * Math.sin(t * 6);
+      ctx.beginPath(); ctx.arc(x, y, G.R + 1.8, 0, TAU);
+      ctx.strokeStyle = 'rgba(255,170,90,' + a.toFixed(3) + ')'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawWinLine(ctx, t) {
+    const wl = G.winLine;
+    if (!wl || wl.length < 2) return;
+    const a = cellCenter(wl[0].x, wl[0].y), b = cellCenter(wl[wl.length - 1].x, wl[wl.length - 1].y);
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    const ux = dx / d, uy = dy / d, ext = G.R * 0.72;
+    const x0 = a.x - ux * ext, y0 = a.y - uy * ext, x1 = b.x + ux * ext, y1 = b.y + uy * ext;
+    const prog = clamp((performance.now() - G.winAt) / 420, 0, 1);
+    const ex = x0 + (x1 - x0) * prog, ey = y0 + (y1 - y0) * prog;
+    const pulse = 0.72 + 0.28 * Math.sin(t * 6);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ex, ey);
+    ctx.strokeStyle = 'rgba(255,208,88,0.30)'; ctx.lineWidth = G.R * 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ex, ey);
+    ctx.strokeStyle = 'rgba(255,226,122,' + (0.62 * pulse).toFixed(3) + ')'; ctx.lineWidth = G.R * 0.78; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ex, ey);
+    ctx.strokeStyle = 'rgba(255,250,220,0.95)'; ctx.lineWidth = Math.max(1.5, G.R * 0.26); ctx.stroke();
+    /* 반짝이 스파클 */
+    ctx.fillStyle = 'rgba(255,250,215,0.92)';
+    for (let i = 0; i < wl.length; i++) {
+      const c = cellCenter(wl[i].x, wl[i].y);
+      const tw = 0.65 + 0.35 * Math.sin(t * 5.2 + i * 1.3);
+      const ox = Math.cos(t * 1.7 + i * 2.1) * G.R * 0.72, oy = Math.sin(t * 1.9 + i) * G.R * 0.72;
+      sparkleShape(ctx, c.x + ox, c.y + oy, G.R * 0.36 * tw);
+    }
+    ctx.restore();
+  }
+  function updateParticles(dt) {
+    const ps = G.particles;
+    for (let i = ps.length - 1; i >= 0; i--) {
+      const p = ps[i];
+      if (p.delay > 0) { p.delay -= dt; continue; }
+      p.life += dt;
+      if (p.life >= p.max) { ps.splice(i, 1); continue; }
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    }
+  }
+  function drawParticles(ctx) {
+    const ps = G.particles;
+    if (!ps.length) return;
+    ctx.save();
+    for (const p of ps) {
+      if (p.delay > 0) continue;
+      const a = clamp(1 - p.life / p.max, 0, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.col;
+      if (p.shape === 0) {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+        ctx.restore();
+      } else if (p.shape === 1) {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.42, 0, TAU); ctx.fill();
+      } else {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        sparkleShape(ctx, 0, 0, p.size * 0.8);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  function drawBoard(t, dt) {
+    const cv = document.getElementById('omokCanvas');
+    if (!cv || !G.canvasCss) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const Wd = G.canvasCss, dpr = G.dpr;
+    updateParticles(dt);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!boardCv || boardKey !== Wd + '|' + dpr) buildBoardCache();
+    ctx.clearRect(0, 0, Wd, Wd);
+    if (boardCv) ctx.drawImage(boardCv, 0, 0, Wd, Wd);
+    const me = myInfo(), op = oppInfo();
+    for (const mv of G.moves) {
+      const look = mv.color === G.myColor ? me.look : op.look;
+      const sp = stoneSprite(look, mv.color);
+      const p = cellCenter(mv.x, mv.y);
+      ctx.drawImage(sp.cv, p.x - sp.cssSize / 2, p.y - sp.cssSize / 2, sp.cssSize, sp.cssSize);
+    }
+    /* 마지막 수 글로우 */
+    if (G.lastMove && !G.winLine) {
+      const p = cellCenter(G.lastMove.x, G.lastMove.y);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 5.4);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(p.x, p.y, G.R + 4.2, 0, TAU);
+      ctx.strokeStyle = 'rgba(255,214,102,' + (0.15 + 0.13 * pulse).toFixed(3) + ')'; ctx.lineWidth = 4.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, G.R + 2.2, 0, TAU);
+      ctx.strokeStyle = 'rgba(255,206,84,' + (0.55 + 0.35 * pulse).toFixed(3) + ')'; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.restore();
+    }
+    /* 미리보기 고스트 / 호버 레티클 */
+    if (G.phase === 'playing' && G.turn === G.myColor) {
+      const pc = G.preview || G.hover;
+      if (pc && inB(pc.x, pc.y) && G.board[pc.y][pc.x] === 0) {
+        const p = cellCenter(pc.x, pc.y);
+        if (G.preview) {
+          const sp = stoneSprite(me.look, G.myColor);
+          ctx.save(); ctx.globalAlpha = 0.55;
+          ctx.drawImage(sp.cv, p.x - sp.cssSize / 2, p.y - sp.cssSize / 2, sp.cssSize, sp.cssSize);
+          ctx.restore();
+        }
+        drawReticle(ctx, p.x, p.y, t, !!G.preview);
+      }
+    }
+    if (G.winLine) drawWinLine(ctx, t);
+    drawParticles(ctx);
+  }
+
+  /* ══════════ input ══════════ */
+  function place(x, y) {
+    x = parseInt(x, 10); y = parseInt(y, 10);
+    if (!inB(x, y)) return { ok: false, reason: 'bounds' };
+    if (G.mode === 'rt') return rtPlace(x, y);
+    if (G.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (G.turn !== G.myColor) return { ok: false, reason: 'not_your_turn' };
+    if (G.board[y][x] !== 0) return { ok: false, reason: 'occupied' };
+    applyMove(x, y, G.myColor, G.seq + 1);
+    return { ok: true, x, y };
+  }
+  function onBoardDown(e) {
+    if (G.phase !== 'playing') return;
+    e.preventDefault();
+    const cv = document.getElementById('omokCanvas');
+    const r = cv.getBoundingClientRect();
+    const c = cellAt(e.clientX - r.left, e.clientY - r.top);
+    if (!c) { G.preview = null; return; }
+    if (G.turn !== G.myColor) { V.sfx('tick'); return; }
+    if (G.board[c.y][c.x] !== 0) { G.preview = null; V.sfx('tick'); return; }
+    if (G.quick) { place(c.x, c.y); G.preview = null; return; }
+    if (G.preview && G.preview.x === c.x && G.preview.y === c.y) { G.preview = null; place(c.x, c.y); }
+    else { G.preview = { x: c.x, y: c.y }; V.sfx('tap'); }
+  }
+  function toggleQuick() {
+    G.quick = !G.quick;
+    STORE.set('omok_quick', G.quick ? '1' : '0');
+    V.sfx('tap');
+    const qb = document.getElementById('omokQuick');
+    if (qb) { qb.textContent = G.quick ? '⚡ 한 번에 놓기' : '👆 두 번 탭 확인'; qb.setAttribute('aria-pressed', G.quick ? 'true' : 'false'); qb.classList.toggle('on', G.quick); }
+    V.ui.toast(G.quick ? '⚡ 한 번 탭으로 바로 놓아요' : '👆 첫 탭=미리보기 · 같은 곳 한 번 더 탭=놓기');
+    return G.quick;
+  }
+  function onRootClick(e) {
+    const el = e.target && e.target.closest ? e.target.closest('[data-omok]') : null;
+    if (!el) return;
+    const act = el.dataset.omok;
+    if (act === 'tab-solo' || act === 'tab-rt') {
+      if (G.phase !== 'idle') return;
+      G.mode = act === 'tab-rt' ? 'rt' : 'solo'; G.lastMode = G.mode;
+      G.preview = null; V.sfx('tap'); syncDom();
+    } else if (act === 'pick-ai') {
+      G.aiKind = el.dataset.kind; V.sfx('tap'); refreshSetup();
+    } else if (act === 'pick-diff') {
+      G.aiDiff = el.dataset.diff === 'mild' ? 'mild' : 'spicy'; V.sfx('tap'); refreshSetup();
+    } else if (act === 'start-solo') {
+      V.sfx('tap'); startSolo(G.aiKind, G.aiDiff);
+    } else if (act === 'quick') {
+      toggleQuick();
+    } else if (act === 'again') {
+      V.sfx('tap'); rematch();
+    } else if (act === 'close') {
+      V.sfx('tap'); close();
+    } else if (act === 'accept') {
+      accept();
+    } else if (act === 'decline') {
+      decline();
+    } else if (act === 'cancel-invite') {
+      cancelInvite();
+    } else if (act === 'invite-peer') {
+      V.sfx('tap'); invite(el.dataset.peer);
+    } else if (act === 'rt-create') {
+      onRtCreate();
+    } else if (act === 'rt-join') {
+      onRtJoin();
+    } else if (act === 'rt-copy') {
+      onRtCopy();
+    } else if (act === 'rt-share') {
+      onRtShare();
+    } else if (act === 'rt-leave') {
+      onRtLeave();
+    }
+  }
+  function onRtCreate() {
+    if (typeof RT === 'undefined') return;
+    const r = RT.createRoom();
+    V.sfx('pop');
+    if (r && r.link && RT.copy) {
+      RT.copy(r.link).then(ok => { V.ui.toast(ok ? `🔗 친구방 ${r.room} 만들었어요! 초대 링크를 복사했어요` : `🔗 친구방 ${r.room} 만들었어요! 링크를 복사해서 보내세요`); });
+    }
+    syncDom();
+  }
+  function onRtJoin() {
+    if (typeof RT === 'undefined') return;
+    const inp = document.getElementById('omokRtCode');
+    const r = RT.joinRoom(inp ? inp.value : '');
+    if (!r || !r.ok) { V.sfx('err'); V.ui.toast('방 코드를 확인해 주세요 (영문·숫자 4~10자)'); return; }
+    V.sfx('pop');
+    V.ui.toast(`🔗 친구방 ${r.room}에 들어왔어요!`);
+    syncDom();
+  }
+  function onRtCopy() {
+    if (typeof RT === 'undefined') return;
+    RT.copy(RT.shareLink(rtInfo().room)).then(ok => { V.sfx(ok ? 'pop' : 'tap'); V.ui.toast(ok ? '🔗 초대 링크를 복사했어요!' : '링크를 길게 눌러 복사해 주세요'); });
+  }
+  function onRtShare() {
+    if (typeof RT === 'undefined') return;
+    const url = RT.shareLink(rtInfo().room);
+    if (navigator.share) { try { navigator.share({ title: '🐾 우리집 강아지 마을 · 강아지 얼굴 오목', text: `같이 오목 한 판! 방 코드 ${rtInfo().room}`, url }).catch(() => {}); return; } catch (e) {} }
+    onRtCopy();
+  }
+  function onRtLeave() {
+    if (typeof RT === 'undefined') return;
+    if (G.phase !== 'idle') return;
+    RT.leaveRoom();
+    G.peerId = ''; G.peerName = ''; G.peerLook = null;
+    V.sfx('tap'); V.ui.toast('🔗 친구방에서 나왔어요');
+    syncDom();
+  }
+  function bindRoot() {
+    const root = document.getElementById('omokRoot'); if (!root) return;
+    if (!root._omokBound) { root._omokBound = true; root.addEventListener('click', onRootClick); }
+    const cv = document.getElementById('omokCanvas');
+    if (cv && !cv._omokBound) {
+      cv._omokBound = true;
+      cv.addEventListener('pointerdown', onBoardDown);
+      cv.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        if (G.phase !== 'playing') { G.hover = null; return; }
+        const r = cv.getBoundingClientRect();
+        G.hover = cellAt(e.clientX - r.left, e.clientY - r.top);
+      });
+      cv.addEventListener('pointerleave', () => { G.hover = null; });
+    }
+    bindSetupInputs();
+  }
+
+  /* ══════════ open / close / modes ══════════ */
+  function open(opts) {
+    opts = opts || {};
+    V.sfx('tap');
+    G.stats = loadStats();
+    G.open = true;
+    G.mode = opts.mode === 'rt' ? 'rt' : (opts.mode === 'solo' ? 'solo' : (G.lastMode || 'solo'));
+    G.lastMode = G.mode;
+    G.phase = 'idle';
+    G.peerId = ''; G.peerName = ''; G.peerLook = null;
+    G.inviteFrom = ''; G.inviteName = ''; G.inviteLook = null; G.peerGone = false;
+    resetBoard();
+    V.ui.openModal(shellHtml(), { name: 'omok' });
+    bindRoot();
+    if (opts.mode === 'rt' && opts.inviteId) {
+      const ok = invite(opts.inviteId);
+      if (!ok) syncDom();
+    } else {
+      syncDom();
+    }
+    return true;
+  }
+  function onModalClose() {
+    if (!G.open) return;
+    if (G.mode === 'rt' && G.peerId && (G.phase === 'playing' || G.phase === 'invited_out')) {
+      rtSend('omok_leave', { name: myInfo().name });
+    }
+    G.open = false; G.phase = 'idle'; G.preview = null; G.hover = null; G.aiDue = 0;
+    G.particles = []; G.winLine = null; G.lastMove = null; G.result = null;
+    G.inviteFrom = ''; G.inviteName = ''; G.inviteLook = null;
+    G.peerLeftAt = 0; lastTurnTxt = ''; G.lastPanelSig = '';
+  }
+  function close() {
+    if (V.modal === 'omok') V.ui.closeModal();
+    else onModalClose();
+  }
+  function startSolo(kind, diff) {
+    const kinds = V.friendKinds();
+    if (kind && kinds.includes(kind)) G.aiKind = kind;
+    if (diff === 'mild' || diff === 'spicy') G.aiDiff = diff;
+    G.mode = 'solo'; G.myColor = B; G.peerId = ''; G.peerName = ''; G.peerLook = null;
+    resetBoard(); G.phase = 'playing'; G.turn = B;
+    V.sfx('pop');
+    syncDom();
+    return true;
+  }
+
+  /* ══════════ watchdog / per-frame ══════════ */
+  function checkRtWatchdog() {
+    if (G.mode !== 'rt' || !G.peerId) return;
+    const info = rtInfo();
+    const now = performance.now();
+    if (G.phase === 'playing') {
+      const p = peerObj(G.peerId);
+      if (info.conn === 'joined' && !p) {
+        if (!G.peerLeftAt) G.peerLeftAt = now;
+        else if (now - G.peerLeftAt > PEER_GRACE_MS) peerVanished();
+      } else if (p) G.peerLeftAt = 0;
+      if (info.conn === 'offline' || info.conn === 'error') {
+        if (!G.peerLeftAt) G.peerLeftAt = now;
+        else if (now - G.peerLeftAt > PEER_GRACE_MS * 2) { endGame(null, 'left'); G.result.sub = '연결이 끊겼어요 · 다시 연결되면 초대해 보세요'; renderResult(); V.ui.toast('🔴 연결이 끊겼어요'); }
+      }
+    } else if (G.phase === 'invited_out') {
+      if (info.conn === 'joined' && !peerObj(G.peerId)) {
+        if (!G.peerLeftAt) G.peerLeftAt = now;
+        else if (now - G.peerLeftAt > PEER_GRACE_MS) peerVanished();
+      } else if (peerObj(G.peerId)) G.peerLeftAt = 0;
+    } else if (G.phase === 'over' && !G.peerGone) {
+      if (info.conn === 'joined' && !peerObj(G.peerId)) {
+        if (!G.peerLeftAt) G.peerLeftAt = now;
+        else if (now - G.peerLeftAt > PEER_GRACE_MS) { G.peerLeftAt = 0; G.peerGone = true; if (G.result) { G.result.again = false; renderResult(); } }
+      } else if (peerObj(G.peerId)) G.peerLeftAt = 0;
+    }
+  }
+  function panelSig() {
+    const info = rtInfo();
+    let ps = '';
+    try { ps = (RT.peers ? RT.peers() : []).map(p => p.id + ':' + p.name + ':' + (p.head ? p.head.length : 0) + ':' + (p.look && p.look.photoImg ? 1 : 0)).join(','); } catch (e) {}
+    return [info.room, info.conn, info.joined ? info.liveCount : 0, ps].join('|');
+  }
+  function frame(t, dt) {
+    if (!G.open) return;
+    if (typeof RT !== 'undefined' && RT.tick) RT.tick(dt, null);
+    /* 혹시 모달이 다른 것으로 바뀌었으면 정리 */
+    if (V.modal !== 'omok') { onModalClose(); return; }
+    const wrap = document.getElementById('omokBoardWrap');
+    if (wrap && !wrap.classList.contains('hidden') && wrap.clientWidth > 0 && Math.abs(Math.round(wrap.clientWidth) - G.canvasCss) > 0.6) resizeBoard();
+    if (G.phase === 'playing' && G.mode === 'solo' && G.turn !== G.myColor && performance.now() >= G.aiDue) aiMove();
+    if (G.phase === 'invited_out' && Date.now() - G.invitedAt > INVITE_TIMEOUT_MS) {
+      G.phase = 'idle'; G.peerId = ''; G.peerName = ''; G.peerLook = null;
+      V.ui.toast('초대 응답이 없어요 — 다시 초대해 보세요');
+      syncDom();
+    }
+    if (G.mode === 'rt' && G.phase !== 'idle') checkRtWatchdog();
+    if (G.mode === 'rt' && G.phase === 'idle' && t - G.lastPanelAt > 0.4) {
+      G.lastPanelAt = t;
+      const sig = panelSig();
+      if (sig !== G.lastPanelSig) { G.lastPanelSig = sig; refreshSetup(); }
+    }
+    updateTurnText();
+    drawBoard(t, dt);
+  }
+
+  /* ══════════ state / init ══════════ */
+  /* 테스트 훅: 13×13 판을 직접 세팅해 승리/무승부/리매치 시나리오를 결정적으로 검증 */
+  function setBoard(bd, turn) {
+    if (!Array.isArray(bd) || bd.length !== N) return false;
+    const nb = emptyBoard();
+    for (let y = 0; y < N; y++) {
+      if (!Array.isArray(bd[y]) || bd[y].length !== N) return false;
+      for (let x = 0; x < N; x++) { const v = parseInt(bd[y][x], 10); nb[y][x] = (v === 1 || v === 2) ? v : 0; }
+    }
+    G.board = nb; G.moves = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (nb[y][x]) G.moves.push({ x, y, color: nb[y][x], seq: G.moves.length + 1 });
+    G.seq = G.moves.length;
+    G.turn = turn === W ? W : B;
+    G.lastMove = G.moves.length ? G.moves[G.moves.length - 1] : null;
+    G.winLine = null; G.winner = null; G.endReason = ''; G.phase = 'playing';
+    G.preview = null; G.aiDue = 0; G.result = null; G.particles = []; G.peerLeftAt = 0; G.peerGone = false; G.reward = 0;
+    if (G.mode === 'solo' && G.turn !== G.myColor) G.aiDue = performance.now() + AI_DELAY_MS;
+    syncDom();
+    return true;
+  }
+  function state() {
+    return {
+      open: G.open, mode: G.mode, phase: G.phase,
+      board: G.board.map(r => r.slice()), moves: G.moves.map(m => ({ x: m.x, y: m.y, color: m.color, seq: m.seq })),
+      turn: G.turn, myColor: G.myColor, seq: G.seq,
+      lastMove: G.lastMove ? { x: G.lastMove.x, y: G.lastMove.y, color: G.lastMove.color, seq: G.lastMove.seq } : null,
+      winLine: G.winLine ? G.winLine.map(c => ({ x: c.x, y: c.y })) : null,
+      winner: G.winner, endReason: G.endReason, aiKind: G.aiKind, aiDiff: G.aiDiff,
+      preview: G.preview ? { x: G.preview.x, y: G.preview.y } : null, quick: G.quick,
+      stats: { wins: G.stats.wins, losses: G.stats.losses, draws: G.stats.draws, streak: G.stats.streak },
+      record: recordText(), reward: G.reward, result: G.result ? Object.assign({}, G.result) : null,
+      peer: { id: G.peerId, name: G.peerName, gone: G.peerGone },
+      invite: { from: G.inviteFrom, name: G.inviteName },
+      canvas: { css: G.canvasCss, dpr: G.dpr, pad: G.pad, gap: G.gap, R: G.R },
+      lastNet: G.netLog.slice(0, 12), modal: V.modal,
+      myName: myInfo().name, oppName: oppInfo().name,
+    };
+  }
+  function init() {
+    G.stats = loadStats();
+    const btn = document.getElementById('btnOmok');
+    if (btn && !btn._omokBound) {
+      btn._omokBound = true;
+      btn.addEventListener('click', () => { V.sfx('tap'); open({ mode: 'solo' }); });
+    }
+  }
+
+  return {
+    init, open, close, frame, onModalClose, onNet, state, place, cellScreen, startSolo, invite, accept, decline, rematch,
+    toggleQuick, aiChoose, winFrom, setBoard, active: () => G.open,
   };
 })();
 
